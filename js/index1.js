@@ -419,7 +419,8 @@ function rabShow() {
   const p = document.getElementById("bP");
   p.innerHTML = plan.rab ? `Preis: <s>${eur(plan.value)}</s><b>${eur(plan.pay)}</b>, einmalig, kein Auto-Abo.` : `Preis: ${eur(plan.value)}, einmalig, kein Auto-Abo.`;
 }
-document.getElementById("bRabGo").onclick = async () => {
+document.getElementById("bRabGo").onclick = async ev => {
+  const still = ev && ev.still;   // automatisch beim Tippen: nur bei gueltigem Code etwas zeigen, keine Fehlermeldung
   const c = document.getElementById("bRab").value.trim().toUpperCase(), m = document.getElementById("bRabMsg");
   const tag = document.getElementById("bRabTag"); m.className = "rbm"; plan.rab = ""; plan.pay = ""; tag.hidden = true; tag.parentNode.classList.remove("on");
   if (!c) { rabShow(); render(); m.textContent = ""; return }
@@ -427,19 +428,27 @@ document.getElementById("bRabGo").onclick = async () => {
   // bekannter Rabatt (Cache oder laufende Aktion): sofort anzeigen, im Hintergrund still pruefen
   const kp = RABC[c] || (promoOn() && c === PROMO.code && PROMO.pct) || 0;
   if (kp) { rabAp(c, kp); rabShow(); render(); }
-  else m.textContent = "Wird geprüft …";
+  else m.textContent = still ? "" : "Wird geprüft …";
   try {
     const r = await (await fetch(SHOP_API + "/api/rabatt?c=" + encodeURIComponent(c))).json();
     if (r.ok && r.code && r.code !== c) { document.getElementById("bRab").value = r.code; rabAp(r.code, r.pct); m.className = "rbm"; m.textContent = r.hinweis || ""; rabShow(); render(); return; }
     if (r.ok) { RABC[c] = r.pct; try { localStorage.setItem("gbRab", JSON.stringify(RABC)) } catch (e) {} if (kp === r.pct) return; rabAp(c, r.pct); }
-    else { delete RABC[c]; try { localStorage.setItem("gbRab", JSON.stringify(RABC)) } catch (e) {} plan.rab = ""; plan.pay = ""; tag.hidden = true; tag.parentNode.classList.remove("on"); m.className = "rbm no"; m.textContent = r.msg || "Code ungültig"; }
-  } catch (e) { if (kp) return; m.textContent = ""; srvOk = false; gate(); }   // Hinweis steht einmal unten beim Bezahlen
+    else { delete RABC[c]; try { localStorage.setItem("gbRab", JSON.stringify(RABC)) } catch (e) {} plan.rab = ""; plan.pay = ""; tag.hidden = true; tag.parentNode.classList.remove("on"); if (!still) { m.className = "rbm no"; m.textContent = r.msg || "Code ungültig"; } }
+  } catch (e) { if (kp || still) return; m.textContent = ""; srvOk = false; gate(); }   // Hinweis steht einmal unten beim Bezahlen
   rabShow(); render();
 };
 // Creator-Link (?c=CODE): Code merken und beim Kauf automatisch eintragen
 const REF = (() => { try { const c = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
   if (c) sessionStorage.setItem("gbRef", c); return c || sessionStorage.getItem("gbRef") || "" } catch (e) { return "" } })();
-document.getElementById("bRab").onkeydown = e => { if (e.key === "Enter") document.getElementById("bRabGo").click() };
+document.getElementById("bRab").onkeydown = e => { if (e.key === "Enter") { clearTimeout(rabT); document.getElementById("bRabGo").click() } };
+// Rabatt automatisch pruefen, sobald kurz nicht mehr getippt wird (ab 4 Zeichen; schont das Server-Limit)
+let rabT = 0;
+document.getElementById("bRab").addEventListener("input", () => {
+  clearTimeout(rabT);
+  const v = document.getElementById("bRab").value.trim();
+  if (v.length < 4) { if (plan.rab) document.getElementById("bRabGo").click(); else document.getElementById("bRabMsg").textContent = ""; return; }
+  rabT = setTimeout(() => document.getElementById("bRabGo").onclick({ still: true }), 600);
+});
 const close = () => buy.classList.remove("on");
 document.getElementById("bX").onclick = close; document.getElementById("bClose").onclick = close;
 buy.onclick = e => { if (e.target === buy) close() };
