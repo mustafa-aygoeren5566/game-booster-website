@@ -28,6 +28,16 @@
     t.style.display = "";
     an.className = "ann pa pf-weihnacht gsk";
   }
-  leiste();
-  setTimeout(leiste, 1500);   // nach dem Laden der Aktionen vom Server nochmal pruefen
+  // Banner-Bild im Aktions-Bereich (gleicher Platz wie das Black-Friday-Bild), Klick oeffnet den Kauf
+  function banner() {
+    if (aktion() || document.getElementById("prBild")) return;
+    var el = document.getElementById("promo");
+    if (!el) return;
+    var a = document.createElement("a");
+    a.id = "prBild"; a.href = "#preise"; a.className = "pbild";
+    a.innerHTML = '<img src="img/aktion-geschenk.webp?v=1" alt="Game-VPN verschenken: 15 % mit Code GESCHENK15" width="1983" height="793" decoding="async">';
+    el.parentNode.insertBefore(a, el);
+  }
+  leiste(); banner();
+  setTimeout(function () { leiste(); banner(); }, 1500);   // nach dem Laden der Aktionen vom Server nochmal pruefen
 })();
