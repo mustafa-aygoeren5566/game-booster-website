@@ -21,7 +21,7 @@
     var flocke = '<svg class="gsk-s{r}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2 2.2M12 2l2 2.2M12 22l-2-2.2M12 22l2-2.2M3.3 7l.6 2.9M3.3 7l2.9-.9M20.7 17l-.6-2.9M20.7 17l-2.9.9M3.3 17l2.9.9M3.3 17l.6-2.9M20.7 7l-2.9-.9M20.7 7l-.6 2.9"/></svg>';
     var paket = '<svg class="gsk-b" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9.5" width="18" height="11.5" rx="2" fill="#dc2626"/><rect x="2.2" y="7.2" width="19.6" height="4" rx="1.3" fill="#ef4444"/><rect x="10.6" y="7.2" width="2.8" height="13.8" fill="#fbbf24"/><rect x="3" y="12.6" width="18" height="1.6" fill="#b91c1c" opacity=".5"/><path d="M12 7.2C10.4 3.6 6.4 3 6.1 5.6c-.2 1.7 2.6 1.6 5.9 1.6zm0 0c1.6-3.6 5.6-4.2 5.9-1.6.2 1.7-2.6 1.6-5.9 1.6z" fill="#fbbf24"/></svg>';
     t.innerHTML = flocke.replace("{r}", "") + paket +
-      '<span class="gsk-t"><span class="gsk-l">Das Geschenk für jeden CoD-Spieler – </span>Game-VPN verschenken ab 1,49 €</span>' + paket + flocke.replace("{r}", " r");
+      '<span class="gsk-t"><span class="gsk-l">Das Geschenk für jeden CoD-Spieler – </span>Game-VPN verschenken</span><span class="gsk-p">ab 1,49 €</span>' + paket + flocke.replace("{r}", " r");
     t.style.display = "";
     an.className = "ann pa pf-weihnacht gsk";
   }
