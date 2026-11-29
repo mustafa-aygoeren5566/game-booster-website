@@ -512,6 +512,27 @@ details{position:relative}details[open]{border-color:#2f4f8a}
 .gsk-h b{display:block;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15px;background:linear-gradient(100deg,#f5c451,#fff6d6 45%,#e8a92c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gsk-h .gsk-i{flex:none;width:22px;height:22px;filter:drop-shadow(0 0 6px rgba(220,38,38,.5))}
 .gsk-h>span{font-weight:400;position:relative}
+.gsk-ban{max-width:1000px;margin:0 auto}
+.gsk-ti{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 10px;font-size:clamp(20px,3vw,30px);font-weight:800;letter-spacing:.01em;text-align:center}
+.gsk-ti span{background:linear-gradient(100deg,#f5c451 0%,#fff6d6 22%,#f0b53a 40%,#fff6d6 58%,#e8a92c 76%,#fff6d6 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(245,196,81,.35));animation:gskGlanz 6s linear infinite}
+.gsk-tb{flex:none;width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(220,38,38,.55))}
+.gsk-lk{height:14px;margin:0 auto 16px;max-width:520px;background:radial-gradient(circle,#fcd34d 0 2.4px,transparent 3.2px) 0 50%/42px 14px repeat-x,radial-gradient(circle,#ef4444 0 2.4px,transparent 3.2px) 14px 50%/42px 14px repeat-x,radial-gradient(circle,#22c55e 0 2.4px,transparent 3.2px) 28px 50%/42px 14px repeat-x;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);filter:drop-shadow(0 0 4px rgba(252,211,77,.8));animation:gskLk 2.4s ease-in-out infinite}
+@keyframes gskLk{50%{opacity:.55}}
+.gsk-bb{position:relative}
+.gsk-kr{position:absolute;left:-3.4%;width:106.8%;height:auto;top:50%;transform:translateY(-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.gsk-pb.pbild{border:1px solid rgba(251,191,36,.45)!important;box-shadow:0 0 0 1px rgba(251,191,36,.12),0 0 40px rgba(251,191,36,.18),0 22px 60px -20px rgba(220,38,38,.55)!important}
+.gsk-pb.pbild:hover{box-shadow:0 0 0 1px rgba(251,191,36,.25),0 0 52px rgba(251,191,36,.28),0 26px 70px -18px rgba(220,38,38,.65)!important}
+.gsk-d{position:absolute;color:#fcd34d;pointer-events:none;filter:drop-shadow(0 0 6px rgba(252,211,77,.6));animation:gskFunk 3.2s ease-in-out infinite}
+.gsk-d.d1{width:26px;height:26px;left:-34px;top:8%;animation-delay:0s}
+.gsk-d.d2{width:14px;height:14px;left:-18px;top:46%;animation-delay:.8s}
+.gsk-d.d3{width:20px;height:20px;left:-30px;bottom:6%;animation-delay:1.6s}
+.gsk-d.d4{width:16px;height:16px;right:-22px;top:6%;animation-delay:.4s}
+.gsk-d.d5{width:26px;height:26px;right:-36px;top:40%;animation-delay:1.2s}
+.gsk-d.d6{width:13px;height:13px;right:-18px;bottom:10%;animation-delay:2s}
+@keyframes gskFunk{0%,100%{opacity:.35;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.08) rotate(25deg)}}
+@media(max-width:1100px){.gsk-d{display:none}}
+@media(max-width:600px){.gsk-ti{font-size:16px;gap:8px;white-space:nowrap}.gsk-tb{width:20px;height:20px}.gsk-lk{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.gsk-ti span,.gsk-lk,.gsk-d{animation:none}}
 .gsk-m{display:inline-block;vertical-align:-4px;margin-left:4px;padding:4px;border:0;border-radius:50%;background:rgba(251,191,36,.2);color:#fcd34d;line-height:0;cursor:pointer;overflow:hidden;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
 .gsk-m svg{width:12px;height:12px}
 .gsk-m:hover{background:rgba(251,191,36,.34);transform:rotate(45deg)}
@@ -861,6 +882,6 @@ details{position:relative}details[open]{border-color:#2f4f8a}
 <script src="js/features.js?v=9"></script>
 <script src="js/sync.js?v=1"></script>
 <script src="js/ruhig.js?v=5"></script>
-<script src="js/geschenk.js?v=8"></script>
+<script src="js/geschenk.js?v=12"></script>
 </body>
 </html>

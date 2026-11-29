@@ -33,10 +33,15 @@
     if (aktion() || document.getElementById("prBild")) return;
     var el = document.getElementById("promo");
     if (!el) return;
-    var a = document.createElement("a");
-    a.id = "prBild"; a.href = "#preise"; a.className = "pbild";
-    a.innerHTML = '<img src="img/aktion-geschenk.webp?v=1" alt="Game-VPN verschenken: 15 % mit Code GESCHENK15" width="1983" height="793" decoding="async">';
-    el.parentNode.insertBefore(a, el);
+    var pk = '<svg class="gsk-tb" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9.5" width="18" height="11.5" rx="2" fill="#dc2626"/><rect x="2.2" y="7.2" width="19.6" height="4" rx="1.3" fill="#ef4444"/><rect x="10.6" y="7.2" width="2.8" height="13.8" fill="#fbbf24"/><path d="M12 7.2C10.4 3.6 6.4 3 6.1 5.6c-.2 1.7 2.6 1.6 5.9 1.6zm0 0c1.6-3.6 5.6-4.2 5.9-1.6.2 1.7-2.6 1.6-5.9 1.6z" fill="#fbbf24"/></svg>';
+    var w = document.createElement("div");
+    w.className = "gsk-ban";
+    w.innerHTML =
+      '<h2 class="gsk-ti">' + pk + '<span>Das Geschenk für jeden CoD-Spieler</span>' + pk + '</h2>' +
+      '<div class="gsk-lk" aria-hidden="true"></div>' +
+      '<div class="gsk-bb">' +
+      '<a id="prBild" href="#preise" class="pbild gsk-pb"><img src="img/aktion-geschenk.webp?v=2" alt="Game-VPN verschenken: 15 % mit Code GESCHENK15" width="1983" height="793" decoding="async"></a></div>';
+    el.parentNode.insertBefore(w, el);
   }
   leiste(); banner();
   setTimeout(function () { leiste(); banner(); }, 1500);   // nach dem Laden der Aktionen vom Server nochmal pruefen
