@@ -5,6 +5,11 @@
   if (new Date() > BIS) return;
   var hint = document.getElementById("gskHint");
   if (hint) hint.hidden = false;
+  // Pfeil: restliche Erklaerung zum Verschenken ein-/ausklappen
+  var mehr = document.getElementById("gskMehr"), rest = document.getElementById("gskRest");
+  if (mehr && rest) mehr.onclick = function () {
+    var auf = rest.hidden; rest.hidden = !auf; mehr.setAttribute("aria-expanded", auf ? "true" : "false");
+  };
   // Kauf-Fenster: nur aussen herum leicht weihnachtlich (goldene Lichtkante + 2 kleine Schneeflocken), innen bleibt alles ruhig
   var bx = document.querySelector("#buy .bx");
   if (bx && !bx.classList.contains("gsk-bx")) {
