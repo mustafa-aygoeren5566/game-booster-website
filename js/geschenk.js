@@ -14,8 +14,6 @@
   var bx = document.querySelector("#buy .bx");
   if (bx && !bx.classList.contains("gsk-bx")) {
     bx.classList.add("gsk-bx");
-    var fl = '<svg class="gsk-ec {s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2 2.2M12 2l2 2.2M12 22l-2-2.2M12 22l2-2.2"/></svg>';
-    bx.insertAdjacentHTML("afterbegin", fl.replace("{s}", "l") + fl.replace("{s}", "r"));
   }
   function aktion() { try { return typeof promoOn === "function" && promoOn(); } catch (e) { return false; } }
   function leiste() {
