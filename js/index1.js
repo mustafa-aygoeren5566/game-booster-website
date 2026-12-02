@@ -135,7 +135,9 @@ document.getElementById("shopGrid").insertAdjacentHTML("beforeend", `<div class=
   const f = s => w.filter(e => e.innerHTML.includes(s));
   const lp = document.createElement("div"); lp.className = "sp-w";
   lp.innerHTML = `<a class="sc" href="/packs"><img class="bgx" src="img/packs/hero.webp" alt="Lobby Packs" style="object-fit:cover" loading="lazy"><span class="st2" style="top:10px;bottom:auto">Beliebt</span></a><div class="sp-t">Lobby Packs <em>Codes sofort per Mail</em></div>`;
-  const K = [["game-vpn", "Game-VPN", f("game-vpn.webp")], ["discord-bots", "Discord Bots", f("discord-bot.webp")], ["browser-tools", "Browser Tools", f("werbefrei-karte")], ["gratis-karten", "Gratis Karten", [...f("gta6-karte"), ...f("dmz-karte")]], ["lobby-packs", "Lobby Packs", [lp]]];
+  const cx = document.createElement("div"); cx.className = "sp-w";
+  cx.innerHTML = `<a class="sc" href="#kat-game-vpn"><img class="bgx" src="img/kat/crosshair.webp?v=1" alt="Crosshair" style="object-fit:cover" loading="lazy"><span class="st2" style="top:10px;bottom:auto">Inklusive</span></a><div class="sp-t">Crosshair <em>gratis dabei mit Game-VPN</em></div>`;
+  const K = [["game-vpn", "Game-VPN", f("game-vpn.webp")], ["discord-bots", "Discord Bots", f("discord-bot.webp")], ["browser-tools", "Browser Tools", f("werbefrei-karte")], ["gratis-karten", "Gratis Karten", [...f("gta6-karte"), ...f("dmz-karte")]], ["lobby-packs", "Lobby Packs", [lp]], ["crosshair", "Crosshair", [cx]]];
   const box = document.createElement("div"); box.className = "kats";
   for (const [id, n, els] of K) { if (!els.length) continue;
     const s = document.createElement("div"); s.className = "kat"; s.id = "kat-" + id;
@@ -144,7 +146,7 @@ document.getElementById("shopGrid").insertAdjacentHTML("beforeend", `<div class=
     els.forEach(e => kg.appendChild(e)); box.appendChild(s); }
   g.replaceWith(box); }
 // Preise: Badge auf dem Banner, Preisleiste unter jeder Karte
-{ const B = {"game-vpn":"ab 1,49 €","discord-bots":"Auf Anfrage","browser-tools":"ab 1,49 €","gratis-karten":"Gratis","lobby-packs":"Täglich gratis"};
+{ const B = {"game-vpn":"ab 1,49 €","crosshair":"Inklusive","discord-bots":"Auf Anfrage","browser-tools":"ab 1,49 €","gratis-karten":"Gratis","lobby-packs":"Täglich gratis"};
   for (const [id,t] of Object.entries(B)) { const s = document.getElementById("kat-" + id); if (!s) continue;
     const w = document.createElement("div"); w.className = "kat-w"; const b = s.querySelector(".kat-b"); b.replaceWith(w); w.appendChild(b);
     w.insertAdjacentHTML("beforeend", `<span class="kat-p">${t}</span>`); }
