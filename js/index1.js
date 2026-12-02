@@ -136,7 +136,7 @@ document.getElementById("shopGrid").insertAdjacentHTML("beforeend", `<div class=
   const lp = document.createElement("div"); lp.className = "sp-w";
   lp.innerHTML = `<a class="sc" href="/packs"><img class="bgx" src="img/packs/hero.webp" alt="Lobby Packs" style="object-fit:cover" loading="lazy"><span class="st2" style="top:10px;bottom:auto">Beliebt</span></a><div class="sp-t">Lobby Packs <em>Codes sofort per Mail</em></div>`;
   const cx = document.createElement("div"); cx.className = "sp-w";
-  cx.innerHTML = `<a class="sc" href="#kat-game-vpn"><img class="bgx" src="img/crosshair.webp?v=1" alt="Crosshair" style="object-fit:cover" loading="lazy"><span class="st2" style="top:10px;bottom:auto">Inklusive</span></a><div class="sp-t">Crosshair <em>gratis dabei mit Game-VPN</em></div>`;
+  cx.innerHTML = `<a class="sc" href="#kat-game-vpn"><img class="bgx" src="img/crosshair.webp?v=1" alt="Crosshair" style="object-fit:cover" loading="lazy"><span class="st2" style="top:10px;bottom:auto">Inklusive</span></a><div class="sp-t">Crosshair Lifetime <em>einzeln 2,99 € oder gratis mit Game-VPN</em></div>`;
   const K = [["game-vpn", "Game-VPN", f("game-vpn.webp")], ["discord-bots", "Discord Bots", f("discord-bot.webp")], ["browser-tools", "Browser Tools", f("werbefrei-karte")], ["gratis-karten", "Gratis Karten", [...f("gta6-karte"), ...f("dmz-karte")]], ["lobby-packs", "Lobby Packs", [lp]], ["crosshair", "Crosshair", [cx]]];
   const box = document.createElement("div"); box.className = "kats";
   for (const [id, n, els] of K) { if (!els.length) continue;
@@ -146,12 +146,12 @@ document.getElementById("shopGrid").insertAdjacentHTML("beforeend", `<div class=
     els.forEach(e => kg.appendChild(e)); box.appendChild(s); }
   g.replaceWith(box); }
 // Preise: Badge auf dem Banner, Preisleiste unter jeder Karte
-{ const B = {"game-vpn":"ab 1,49 €","crosshair":"ab 1,49 €","discord-bots":"Auf Anfrage","browser-tools":"ab 1,49 €","gratis-karten":"Gratis","lobby-packs":"Täglich gratis"};
+{ const B = {"game-vpn":"ab 1,49 €","crosshair":"Lifetime 2,99 €","discord-bots":"Auf Anfrage","browser-tools":"ab 1,49 €","gratis-karten":"Gratis","lobby-packs":"Täglich gratis"};
   for (const [id,t] of Object.entries(B)) { const s = document.getElementById("kat-" + id); if (!s) continue;
     const w = document.createElement("div"); w.className = "kat-w"; const b = s.querySelector(".kat-b"); b.replaceWith(w); w.appendChild(b);
     w.insertAdjacentHTML("beforeend", `<span class="kat-p">${t}</span>`); }
   const VPN = [["1 Tag","1,49 €","24 Stunden"],["1 Monat","4,99 €","≈ 0,17 € pro Tag"],["3 Monate","12,99 €","4,33 € pro Monat"],["1 Jahr","39,99 €","3,33 € pro Monat"]];
-  const P = [["game-vpn.webp",null],["crosshair.webp",null],["discord-bot.webp",["Auf Anfrage","individuell für deinen Server","Anfragen"]],["werbefrei-karte",["ab 1,49 €","einmal zahlen, kein Abo","Ansehen"]],["gta6-karte",["Gratis","direkt im Browser","Karte öffnen"]],["dmz-karte",["Gratis","in der Game Booster App","App laden"]],["packs/hero",["Gratis","jeden Tag ein Pack","Pack öffnen"]]];
+  const P = [["game-vpn.webp",null],["crosshair.webp",["2,99 €","Lifetime · einmal zahlen, kein Abo","Jetzt kaufen"]],["discord-bot.webp",["Auf Anfrage","individuell für deinen Server","Anfragen"]],["werbefrei-karte",["ab 1,49 €","einmal zahlen, kein Abo","Ansehen"]],["gta6-karte",["Gratis","direkt im Browser","Karte öffnen"]],["dmz-karte",["Gratis","in der Game Booster App","App laden"]],["packs/hero",["Gratis","jeden Tag ein Pack","Pack öffnen"]]];
   document.querySelectorAll(".kat-g > .sp-w").forEach(k => { const e = P.find(p => k.innerHTML.includes(p[0])); if (!e) return;
     const h = k.querySelector("a.sc")?.getAttribute("href") || "#", d = document.createElement("div"); d.className = "kat-l";
     if (!e[1]) { let i = 1;
@@ -159,12 +159,17 @@ document.getElementById("shopGrid").insertAdjacentHTML("beforeend", `<div class=
       const live = n => { const b = document.querySelector(`[data-plan="${VPN[n][0]}"]`), c = b && b.closest(".pc"), p = c && c.querySelector(".p");
         if (!p) return [VPN[n][1], VPN[n][2], ""]; const s = c.querySelector(".palt s"); return [p.firstChild.textContent.trim() + " €", c.querySelector(".per")?.textContent || VPN[n][2], s ? s.textContent : ""]; };
       const zeig = () => { const L = live(i); d.querySelector(".kat-pr").innerHTML = (L[2] ? `<s class="kat-alt">${L[2]}</s> ` : "") + L[0]; d.querySelector("small").textContent = L[1];
-        document.querySelectorAll("#kat-game-vpn .kat-p, #kat-crosshair .kat-p").forEach(bd => bd.textContent = "ab " + live(0)[0]); d.querySelectorAll(".kat-c button").forEach((b,n) => b.classList.toggle("an", n == i)); };
+        const bd = document.querySelector("#kat-game-vpn .kat-p"); if (bd) bd.textContent = "ab " + live(0)[0]; d.querySelectorAll(".kat-c button").forEach((b,n) => b.classList.toggle("an", n == i)); };
       d.querySelectorAll(".kat-c button").forEach(b => b.onclick = () => { i = +b.dataset.i; zeig(); });
       d.querySelector(".kat-k").onclick = () => { document.querySelector(".kat-m.an .kat-x")?.click(); document.querySelector(`[data-plan="${VPN[i][0]}"]`)?.click(); };
-      zeig(); const _z = window.gbVpnZeig; window.gbVpnZeig = _z ? () => { _z(); zeig(); } : zeig; setTimeout(() => { try { promoBereit.then(() => setTimeout(zeig, 50)); } catch (e) { } }, 0);
+      zeig(); window.gbVpnZeig = zeig; setTimeout(() => { try { promoBereit.then(() => setTimeout(zeig, 50)); } catch (e) { } }, 0);
     } else d.innerHTML = `<div class="kat-r"><div><b class="kat-pr">${e[1][0]}</b><small>${e[1][1]}</small></div><a class="kat-k" href="${h}"${/^https?:/.test(h) && !h.includes(".exe") ? ' target="_blank" rel="noopener"' : ''}>${e[1][2]}</a></div>`;
-    k.appendChild(d); }); }
+    k.appendChild(d); });
+  // Crosshair Lifetime: eigener Kauf (2,99 €) ueber dasselbe Kauf-Popup
+  const chB = document.createElement("button"); chB.hidden = true; chB.dataset.plan = "Crosshair Lifetime"; chB.dataset.price = "2,99 €"; document.body.appendChild(chB);
+  const chK = [...document.querySelectorAll(".kat-g > .sp-w")].find(k => k.innerHTML.includes("crosshair.webp"))?.querySelector(".kat-k");
+  if (chK) { const b = document.createElement("button"); b.type = "button"; b.className = "kat-k"; b.textContent = "Jetzt kaufen"; chK.replaceWith(b);
+    b.onclick = () => { document.querySelector(".kat-m.an .kat-x")?.click(); chB.click(); }; } }
 // Discord-Bot-Anfrage: Formular statt Mail
 { const k = [...document.querySelectorAll(".kat-g > .sp-w")].find(e => e.innerHTML.includes("discord-bot.webp")), l = k?.querySelector(".kat-l");
   if (l) { const alt = l.querySelector(".kat-k"), btn = document.createElement("button"); btn.type = "button"; btn.className = "kat-k"; btn.textContent = "Anfragen"; alt.replaceWith(btn);
@@ -263,7 +268,7 @@ async function render() {
     style: { layout: "vertical", color: "blue", shape: "rect", label: "pay", height: 44 },
     onClick: (d, actions) => { if (!(srvOk && bOk.checked && codeOk())) { gate(); return actions.reject() } return actions.resolve() },
     createOrder: (d, actions) => actions.order.create({
-      purchase_units: [{ description: "Game-VPN – " + plan.name, custom_id: ((isNew ? "NEU" : bCode.value.trim()) + (plan.rab ? "|" + plan.rab : "")).slice(0, 127), amount: { currency_code: "EUR", value: plan.rab ? plan.pay : plan.value } }],
+      purchase_units: [{ description: (/^Crosshair/.test(plan.name) ? "" : "Game-VPN – ") + plan.name, custom_id: ((isNew ? "NEU" : bCode.value.trim()) + (plan.rab ? "|" + plan.rab : "")).slice(0, 127), amount: { currency_code: "EUR", value: plan.rab ? plan.pay : plan.value } }],
       application_context: { shipping_preference: "NO_SHIPPING", brand_name: "Game Booster" }
     }),
     onApprove: (d, actions) => actions.order.capture().then(async o => {
@@ -323,7 +328,7 @@ document.getElementById("rGo").onclick = async () => {
 };
 document.querySelectorAll("[data-plan]").forEach(b => b.onclick = () => {
   plan = { name: b.dataset.plan, value: b.dataset.price.replace(/[^0-9,]/g, "").replace(",", "."), rab: "", pay: "" };
-  document.getElementById("bT").textContent = "Abo: " + plan.name;
+  document.getElementById("bT").textContent = (/^Crosshair/.test(plan.name) ? "Kauf: " : "Abo: ") + plan.name;
   document.getElementById("bRab").value = ""; document.getElementById("bRabMsg").textContent = ""; document.getElementById("bRabTag").hidden = true; document.getElementById("bRabTag").parentNode.classList.remove("on");
   rabShow();
   document.getElementById("bForm").hidden = false; document.getElementById("bDone").hidden = true;
