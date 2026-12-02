@@ -136,7 +136,7 @@ document.getElementById("shopGrid").insertAdjacentHTML("beforeend", `<div class=
   const lp = document.createElement("div"); lp.className = "sp-w";
   lp.innerHTML = `<a class="sc" href="/packs"><img class="bgx" src="img/packs/hero.webp" alt="Lobby Packs" style="object-fit:cover" loading="lazy"><span class="st2" style="top:10px;bottom:auto">Beliebt</span></a><div class="sp-t">Lobby Packs <em>Codes sofort per Mail</em></div>`;
   const cx = document.createElement("div"); cx.className = "sp-w";
-  cx.innerHTML = `<a class="sc" href="#kat-game-vpn"><img class="bgx" src="img/kat/crosshair.webp?v=1" alt="Crosshair" style="object-fit:cover" loading="lazy"><span class="st2" style="top:10px;bottom:auto">Inklusive</span></a><div class="sp-t">Crosshair <em>gratis dabei mit Game-VPN</em></div>`;
+  cx.innerHTML = `<a class="sc" href="#kat-game-vpn"><img class="bgx" src="img/crosshair.webp?v=1" alt="Crosshair" style="object-fit:cover" loading="lazy"><span class="st2" style="top:10px;bottom:auto">Inklusive</span></a><div class="sp-t">Crosshair <em>gratis dabei mit Game-VPN</em></div>`;
   const K = [["game-vpn", "Game-VPN", f("game-vpn.webp")], ["discord-bots", "Discord Bots", f("discord-bot.webp")], ["browser-tools", "Browser Tools", f("werbefrei-karte")], ["gratis-karten", "Gratis Karten", [...f("gta6-karte"), ...f("dmz-karte")]], ["lobby-packs", "Lobby Packs", [lp]], ["crosshair", "Crosshair", [cx]]];
   const box = document.createElement("div"); box.className = "kats";
   for (const [id, n, els] of K) { if (!els.length) continue;
