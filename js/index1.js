@@ -146,12 +146,12 @@ document.getElementById("shopGrid").insertAdjacentHTML("beforeend", `<div class=
     els.forEach(e => kg.appendChild(e)); box.appendChild(s); }
   g.replaceWith(box); }
 // Preise: Badge auf dem Banner, Preisleiste unter jeder Karte
-{ const B = {"game-vpn":"ab 1,49 €","crosshair":"Inklusive","discord-bots":"Auf Anfrage","browser-tools":"ab 1,49 €","gratis-karten":"Gratis","lobby-packs":"Täglich gratis"};
+{ const B = {"game-vpn":"ab 1,49 €","crosshair":"ab 1,49 €","discord-bots":"Auf Anfrage","browser-tools":"ab 1,49 €","gratis-karten":"Gratis","lobby-packs":"Täglich gratis"};
   for (const [id,t] of Object.entries(B)) { const s = document.getElementById("kat-" + id); if (!s) continue;
     const w = document.createElement("div"); w.className = "kat-w"; const b = s.querySelector(".kat-b"); b.replaceWith(w); w.appendChild(b);
     w.insertAdjacentHTML("beforeend", `<span class="kat-p">${t}</span>`); }
   const VPN = [["1 Tag","1,49 €","24 Stunden"],["1 Monat","4,99 €","≈ 0,17 € pro Tag"],["3 Monate","12,99 €","4,33 € pro Monat"],["1 Jahr","39,99 €","3,33 € pro Monat"]];
-  const P = [["game-vpn.webp",null],["discord-bot.webp",["Auf Anfrage","individuell für deinen Server","Anfragen"]],["werbefrei-karte",["ab 1,49 €","einmal zahlen, kein Abo","Ansehen"]],["gta6-karte",["Gratis","direkt im Browser","Karte öffnen"]],["dmz-karte",["Gratis","in der Game Booster App","App laden"]],["packs/hero",["Gratis","jeden Tag ein Pack","Pack öffnen"]]];
+  const P = [["game-vpn.webp",null],["crosshair.webp",null],["discord-bot.webp",["Auf Anfrage","individuell für deinen Server","Anfragen"]],["werbefrei-karte",["ab 1,49 €","einmal zahlen, kein Abo","Ansehen"]],["gta6-karte",["Gratis","direkt im Browser","Karte öffnen"]],["dmz-karte",["Gratis","in der Game Booster App","App laden"]],["packs/hero",["Gratis","jeden Tag ein Pack","Pack öffnen"]]];
   document.querySelectorAll(".kat-g > .sp-w").forEach(k => { const e = P.find(p => k.innerHTML.includes(p[0])); if (!e) return;
     const h = k.querySelector("a.sc")?.getAttribute("href") || "#", d = document.createElement("div"); d.className = "kat-l";
     if (!e[1]) { let i = 1;
@@ -159,10 +159,10 @@ document.getElementById("shopGrid").insertAdjacentHTML("beforeend", `<div class=
       const live = n => { const b = document.querySelector(`[data-plan="${VPN[n][0]}"]`), c = b && b.closest(".pc"), p = c && c.querySelector(".p");
         if (!p) return [VPN[n][1], VPN[n][2], ""]; const s = c.querySelector(".palt s"); return [p.firstChild.textContent.trim() + " €", c.querySelector(".per")?.textContent || VPN[n][2], s ? s.textContent : ""]; };
       const zeig = () => { const L = live(i); d.querySelector(".kat-pr").innerHTML = (L[2] ? `<s class="kat-alt">${L[2]}</s> ` : "") + L[0]; d.querySelector("small").textContent = L[1];
-        const bd = document.querySelector("#kat-game-vpn .kat-p"); if (bd) bd.textContent = "ab " + live(0)[0]; d.querySelectorAll(".kat-c button").forEach((b,n) => b.classList.toggle("an", n == i)); };
+        document.querySelectorAll("#kat-game-vpn .kat-p, #kat-crosshair .kat-p").forEach(bd => bd.textContent = "ab " + live(0)[0]); d.querySelectorAll(".kat-c button").forEach((b,n) => b.classList.toggle("an", n == i)); };
       d.querySelectorAll(".kat-c button").forEach(b => b.onclick = () => { i = +b.dataset.i; zeig(); });
       d.querySelector(".kat-k").onclick = () => { document.querySelector(".kat-m.an .kat-x")?.click(); document.querySelector(`[data-plan="${VPN[i][0]}"]`)?.click(); };
-      zeig(); window.gbVpnZeig = zeig; setTimeout(() => { try { promoBereit.then(() => setTimeout(zeig, 50)); } catch (e) { } }, 0);
+      zeig(); const _z = window.gbVpnZeig; window.gbVpnZeig = _z ? () => { _z(); zeig(); } : zeig; setTimeout(() => { try { promoBereit.then(() => setTimeout(zeig, 50)); } catch (e) { } }, 0);
     } else d.innerHTML = `<div class="kat-r"><div><b class="kat-pr">${e[1][0]}</b><small>${e[1][1]}</small></div><a class="kat-k" href="${h}"${/^https?:/.test(h) && !h.includes(".exe") ? ' target="_blank" rel="noopener"' : ''}>${e[1][2]}</a></div>`;
     k.appendChild(d); }); }
 // Discord-Bot-Anfrage: Formular statt Mail
