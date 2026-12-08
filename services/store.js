@@ -186,7 +186,7 @@ function zeigen(){
   [...filter.children].forEach(x=>x.classList.toggle("akt",x.dataset.b===aktiv));
   const liste=SPIELE.filter(s=>such?s[0].toLowerCase().includes(such):aktiv==="beliebt"?s[3]:s[0][0].toUpperCase()===aktiv);
   raster.innerHTML=liste.length?liste.map(([n,c1,c2,,t])=>
-    `<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="#" onclick="produkte('${n}');return false">
+    `<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="#${encodeURIComponent(n)}">
       ${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div>
       <div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div>
       <div class="titel">${n}</div><div class="name">${n}</div></a>`).join("")
@@ -199,6 +199,6 @@ fetch("status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
   document.getElementById("st-n").textContent=ok+"/"+v.length;
   document.getElementById("st-pill").title=ok+" von "+v.length+" Produkten verfügbar";
 }).catch(()=>{});
-const kachel=([n,c1,c2,,t])=>`<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="#" onclick="produkte('${n}');return false">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
+const kachel=([n,c1,c2,,t])=>`<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="#${encodeURIComponent(n)}">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
 document.getElementById("alle").innerHTML=SPIELE.map(kachel).join("");
 document.getElementById("fliste").innerHTML=SPIELE.map(s=>`<li>${s[0]} Booster</li>`).join("");
