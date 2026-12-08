@@ -18,3 +18,6 @@ section{background:var(--bg3);border-radius:10px;padding:26px 30px;margin-top:20
 .up time{color:var(--grau);font-size:13px;font-weight:700}.up h2{margin:6px 0 10px}
 .tag{margin-left:10px;background:linear-gradient(90deg,var(--orange),var(--gelb));color:#1c1d26;font-size:11px;font-weight:900;padding:2px 8px;border-radius:10px;text-transform:uppercase}
 .fuss{background:#0e0e12}.unten{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 24px;font-size:13px;color:var(--grau);max-width:1570px}
+/* gleiche saubere Schrift wie im Store */
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}
