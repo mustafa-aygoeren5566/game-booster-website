@@ -1,2 +1,5 @@
 document.addEventListener('click',function(e){var h=e.target.closest('.hoch');if(h){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}});
 (function(){function p(){var h=document.querySelector('.hoch');if(h)h.style.visibility=document.documentElement.scrollHeight>innerHeight+5?'visible':'hidden'}addEventListener('load',p);addEventListener('resize',p);new MutationObserver(p).observe(document.documentElement,{childList:true,subtree:true});p()})();
+(function(){var v={};function pf(a){if(!a||!a.href||a.target||a.origin!==location.origin||v[a.href]||a.href.split('#')[0]===location.href.split('#')[0])return;v[a.href]=1;var l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)}
+addEventListener('mouseover',function(e){pf(e.target.closest&&e.target.closest('a'))},{passive:true});addEventListener('touchstart',function(e){pf(e.target.closest&&e.target.closest('a'))},{passive:true});
+addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('nav a, .menu a').forEach(pf)},800)})})();

@@ -270,11 +270,18 @@ q.oninput=()=>{if(!qZiel())zeigen()};
 q.onkeydown=e=>{if(e.key==="Enter"&&qZiel()){const v=q.value.trim();location.href="/"+qZiel()+(v?"?q="+encodeURIComponent(v):"")}};
 qArt.onchange=()=>{q.placeholder=qZiel()?qArt.options[qArt.selectedIndex].text+" suchen… (Enter)":"Suchen…";if(qZiel()&&q.value.trim())q.onkeydown({key:"Enter"});else{zeigen();q.focus()}};
 zeigen(); ansicht();
+const STN={online:"Undetected",test:"Testing",update:"Updating",offline:"Detected"};
+function stTip(){if(window._stT)return;window._stT=1;const d=document.createElement("div");d.className="st-tip";document.body.appendChild(d);
+const pill=document.getElementById("st-pill");
+pill.addEventListener("mousemove",e=>{const i=e.target.closest("#st-bars i");
+ d.innerHTML=i?`<span class="d ${i.className}"></span><b>${i.dataset.t}</b><em>${STN[i.className]||""}</em>`:`<b>${pill.dataset.t}</b>`;
+ const r=(i||pill).getBoundingClientRect();d.style.left=(r.left+r.width/2)+"px";d.style.top=(r.bottom+10)+"px";d.classList.add("an")});
+pill.addEventListener("mouseleave",()=>d.classList.remove("an"))}
 const stZeig=j=>{
   const v=Object.values(PRODUKTE).flat().map(([k])=>[k,FNSKU[k]?((j.alle||{})[FNSKU[k]]||"update"):((j.produkte||{})[k]||"online")]),ok=v.filter(([,s])=>s==="online"||s==="test").length;
-  document.getElementById("st-bars").innerHTML=v.map(([k,s])=>`<i class="${s}" title="${k}"></i>`).join("");
+  document.getElementById("st-bars").innerHTML=v.map(([k,s])=>`<i class="${s}" data-t="${k}"></i>`).join("");stTip();
   document.getElementById("st-n").textContent=ok+"/"+v.length;
-  document.getElementById("st-pill").title=ok+" von "+v.length+" Produkten verfügbar";
+  document.getElementById("st-pill").dataset.t=ok+" von "+v.length+" Produkten verfügbar";
 };
 try{stZeig(JSON.parse(localStorage.gbSt))}catch(e){}
 fetch("/status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{localStorage.gbSt=JSON.stringify({produkte:j.produkte,alle:j.alle});const neu=JSON.stringify(j.alle||{})!==JSON.stringify(ALLE);ALLE=j.alle||{};stZeig(j);if(neu&&katAkt)karten()}).catch(()=>{});

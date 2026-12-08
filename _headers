@@ -52,3 +52,10 @@
 
 /tf/*
   Cache-Control: public, max-age=2592000, immutable
+
+/services/*.js
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/services/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/services/bilder/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
