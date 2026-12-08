@@ -7,7 +7,7 @@ const SPIELE=[
   ["Ancient – Rob Run",[["Tag","4,22 €"],["7 Tage","15,79 €"],["30 Tage","30,59 €"]],"Windows 10 & Windows 11","online"],
   ["Dullwave – Rob Run",[["Tag","4,67 €"],["3 Tage","8,68 €"],["7 Tage","16,72 €"],["30 Tage","28,76 €"]],"Windows 10 & Windows 11","online"],
   ["Pussycat – Rob Run",[["Tag","4,67 €"],["7 Tage","18,55 €"],["30 Tage","30,59 €"]],"Windows 10 & Windows 11","online"],
-  ["Arcane – Rob Run",[["Tag","3,68 €"],["3 Tage","7,37 €"],["7 Tage","16,59 €"],["30 Tage","32,26 €"]],"Windows 10 & Windows 11","online"],
+  ["Arcane – Rob Run",[["Tag","4,49 €"],["3 Tage","8,99 €"],["7 Tage","19,99 €"],["30 Tage","38,99 €"]],"Windows 10 & Windows 11","online"],
   ["Ghost – Rob Run",[["Tag","3,99 €"],["7 Tage","15,49 €"],["30 Tage","28,99 €"]],"Windows 10 & Windows 11","online"],
  ]},
 ];
