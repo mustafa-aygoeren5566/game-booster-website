@@ -107,7 +107,7 @@ function bestellen(name,plan,menge,w){
    <h3>Deine Bestellnummer</h3>
    <div class="best-nr"><b>${nr}</b><button class="best-kopie">Kopieren</button></div>
    <p class="best-was">${name} · ${plan[0]}${menge>1?" · "+menge+"×":""} · <b>${geld(plan[1]*menge,w)}</b></p>
-   <ol><li>Kopiere die Bestellnummer.</li><li>Tritt unserem Discord bei und klicke im Kanal <b>🛒┃𝗕𝗲𝘀𝘁𝗲𝗹𝗹𝗲𝗻</b> auf <b>Bestellung aufgeben</b>.</li><li>Gib die Nummer ein. Der Bot schickt dir die Zahlungsdaten.</li><li>Überweise per <b>Echtzeitüberweisung</b>. Sobald das Geld da ist, bekommst du deinen Key.</li></ol>
+   <ol><li>Kopiere die Bestellnummer.</li><li>Tritt unserem Discord bei und klicke im Kanal <a class="dc-kanal" href="https://discord.com/channels/1569664961469358201/1579785579946582087" target="_blank" rel="noopener">🛒┃𝗕𝗲𝘀𝘁𝗲𝗹𝗹𝗲𝗻</a> auf <b>Bestellung aufgeben</b>.</li><li>Gib die Nummer ein. Der Bot schickt dir die Zahlungsdaten.</li><li>Überweise per <b>Echtzeitüberweisung</b>. Sobald das Geld da ist, bekommst du deinen Key.</li></ol>
    <a class="btn-dc" href="${DC}" target="_blank" rel="noopener">Discord öffnen</a></div>`;
   m.onclick=e=>{if(e.target===m||e.target.closest(".best-zu"))m.remove();
     if(e.target.closest(".best-kopie")){navigator.clipboard.writeText(nr);e.target.textContent="Kopiert ✓"}};
