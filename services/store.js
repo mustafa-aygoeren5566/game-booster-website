@@ -194,7 +194,8 @@ function fbPos(n,u){const k=n+"|"+u;if(/[?&]bild=1/.test(location.search)){try{c
 function fbStil(n,u){const [x,y,z]=fbPos(n,u);return `object-position:${x}% ${y}%;transform:scale(${z});transform-origin:${x}% ${y}%`}
 // Saubere Adressen: /store/category/1-rob-run/ und /store/product/fecurity-rob-run/
 function slug(t){return t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
-function katUrl(n){return "/store/category/"+(SPIELE.findIndex(s=>s[0]===n)+1)+"-"+slug(n)+"/"}
+const KATNR={"Rob Run":1,"Fortnite":2};
+function katUrl(n){return "/store/category/"+(KATNR[n]||SPIELE.findIndex(s=>s[0]===n)+10)+"-"+slug(n)+"/"}
 function prodUrl(p){return "/store/product/"+slug(p)+"/"}
 function ausPfad(){
   // alte #-Links weiter unterstuetzen und auf die neue Adresse umschreiben
