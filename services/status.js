@@ -20,7 +20,7 @@ const SPIELE=[
   ["Ghost – Fortnite",[["Tag","4,49 €"],["7 Tage","13,99 €"],["30 Tage","24,99 €"]],"Windows 10 & Windows 11","update","GHSFNE1D"],
  ]},
  {spiel:"Spoofer", produkte:[
-  ["Reported Spoofer",[["15 Tage","29,99 €"],["30 Tage","47,99 €"],["90 Tage","119,99 €"],["365 Tage","334,99 €"]],"Windows 10 & Windows 11","online"],
+  ["Reported Spoofer",[["15 Tage","29,49 €"],["30 Tage","44,49 €"],["90 Tage","104,99 €"],["365 Tage","284,99 €"]],"Windows 10 & Windows 11","online"],
  ]},
 ];
 const ICON={
