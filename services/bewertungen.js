@@ -5,13 +5,14 @@ const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const sterne=n=>[1,2,3,4,5].map(i=>`<span style="color:${i<=Math.round(n)?"#ff8a3d":"#4a4b56"}">${STERN}</span>`).join("");
 function zeigen(l){
   const n=l.length,sum=l.reduce((a,b)=>a+b.sterne,0),avg=n?sum/n:0;
-  $("schnitt").innerHTML=(n?avg.toFixed(1).replace(".",","):"–")+"<small> / 5</small>";
+  $("schnitt").innerHTML=(n?avg.toFixed(1).replace(".",","):"0")+"<small> / 5</small>";
   $("schnitt-st").innerHTML=sterne(avg);
   $("anzahl").textContent=n?`${n} Bewertung${n>1?"en":""}`:"Noch keine Bewertungen";
   $("bars").innerHTML=[5,4,3,2,1].map(s=>{const c=l.filter(b=>b.sterne===s).length;return `<div class="bw-bar">${s}<span><i style="width:${n?c/n*100:0}%"></i></span>${c}</div>`}).join("");
   if(n)$("liste").innerHTML=l.map(b=>`<div class="bw-item"><div class="bw-top"><div class="bw-av">${esc(b.name[0]||"K").toUpperCase()}</div><div><div class="bw-name">${esc(b.name)}</div><div class="bw-meta">${esc(b.produkt)} · ${esc(b.datum)}</div></div><div class="bw-check">✓ Verifizierter Kauf</div></div><div class="st">${sterne(b.sterne)}</div><p>${esc(b.text)}</p></div>`).join("");
 }
-function laden(){fetch(API).then(r=>r.json()).then(d=>zeigen(d.bewertungen||[])).catch(()=>zeigen([]))}
+const DEMO=[{name:"Lukas",produkt:"FECURITY",sterne:5,text:"Key kam nach zwei Minuten, alles lief sofort. Support hat beim Einrichten geholfen.",datum:"07.12.2026"},{name:"Mert",produkt:"ROB RUN",sterne:4,text:"Schnelle Lieferung, Anleitung war verständlich. Gerne wieder.",datum:"05.12.2026"},{name:"Käufer",produkt:"FECURITY",sterne:5,text:"Echtzeitüberweisung gemacht, Key war direkt im Ticket.",datum:"02.12.2026"}];
+function laden(){if(location.search.includes("vorschau")){document.querySelector("h1").insertAdjacentHTML("afterend",'<p style="color:#facc15;font-weight:700">Vorschau mit Beispieldaten – nicht echt</p>');return zeigen(DEMO)}fetch(API).then(r=>r.json()).then(d=>zeigen(d.bewertungen||[])).catch(()=>zeigen([]))}
 let wahl=0;
 $("wahl").innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}">${STERN}</button>`).join("");
 const setz=n=>[...$("wahl").children].forEach(b=>b.classList.toggle("an",+b.dataset.s<=n));
