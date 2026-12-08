@@ -43,11 +43,11 @@ const PRODUKTE={"Rob Run":[
  ["Arcane – Rob Run",3.68,"€"],
  ["Ghost – Rob Run",3.99,"€"],
 ],"Fortnite":[
- ["Fecurity – Fortnite",7.36,"€"],
- ["Ancient – Fortnite",3.67,"€"],
- ["Dullwave – Fortnite",4.60,"€"],
- ["Arcane – Fortnite",4.60,"€"],
- ["Ghost – Fortnite",3.67,"€"],
+ ["Fecurity – Fortnite",8.99,"€"],
+ ["Ancient – Fortnite",4.49,"€"],
+ ["Dullwave – Fortnite",5.99,"€"],
+ ["Arcane – Fortnite",5.99,"€"],
+ ["Ghost – Fortnite",4.49,"€"],
 ]};
 // Fortnite: Status live vom Waechter (status.json "alle")
 const FNSKU={"Fecurity – Fortnite":"FECFN","Ancient – Fortnite":"ANCFN","Dullwave – Fortnite":"DWFN","Arcane – Fortnite":"ARCFNITE","Ghost – Fortnite":"GHSFNE1D"};
@@ -130,11 +130,11 @@ const DETAILS={
    "World":["Vehicles (Name & Distanz)", "Friends (mit Distanz)", "Containers", "Bags", "Cargo", "Loot Spots", "Cash", "Cameras"],
    "Settings":["Configs: Create, Delete, Save, Load", "Export / Import", "Watermark", "Binds Indicator", "Text Shadow", "Hide From Capture", "Combat Mode", "Crosshair", "V-Sync", "High Performance", "Menu Key", "DPI Scale"],
    "AI Chat":["AI Assistant (eingebauter Chatbot für Hilfe im Menü)"]}},
- "Fecurity – Fortnite":{plaene:[["1 Tag",7.36],["7 Tage",27.62,1],["30 Tage",59.86]]},
- "Ancient – Fortnite":{plaene:[["1 Tag",3.67],["7 Tage",18.41,1],["30 Tage",36.83]]},
- "Dullwave – Fortnite":{plaene:[["1 Tag",4.60],["3 Tage",9.21],["7 Tage",16.57,1],["30 Tage",32.23]]},
- "Arcane – Fortnite":{plaene:[["1 Tag",4.60],["3 Tage",11.04],["7 Tage",18.41,1],["30 Tage",36.83]]},
- "Ghost – Fortnite":{plaene:[["1 Tag ESP",3.67],["7 Tage ESP",11.51],["30 Tage ESP",20.72],["1 Tag Full",4.60],["7 Tage Full",14.73,1],["30 Tage Full",29.93]]}
+ "Fecurity – Fortnite":{plaene:[["1 Tag",8.99],["7 Tage",33.49,1],["30 Tage",71.99]]},
+ "Ancient – Fortnite":{plaene:[["1 Tag",4.49],["7 Tage",22.49,1],["30 Tage",44.49]]},
+ "Dullwave – Fortnite":{plaene:[["1 Tag",5.99],["3 Tage",11.49],["7 Tage",19.99,1],["30 Tage",38.99]]},
+ "Arcane – Fortnite":{plaene:[["1 Tag",5.99],["3 Tage",13.49],["7 Tage",22.49,1],["30 Tage",44.49]]},
+ "Ghost – Fortnite":{plaene:[["1 Tag ESP",4.49],["7 Tage ESP",13.99],["30 Tage ESP",24.99],["1 Tag Full",5.99],["7 Tage Full",17.99,1],["30 Tage Full",35.99]]}
 };
 const geld=(p,w)=>w==="$"?"$"+p.toFixed(2):p.toFixed(2).replace(".",",")+" €";
 const kurz=n=>n.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"");
