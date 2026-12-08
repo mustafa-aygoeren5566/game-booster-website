@@ -58,54 +58,7 @@ a:hover{text-decoration:none}
   </div>
 </main>
 <footer class="fuss"><div class="w unten"><span>© 2026 Game Booster</span><a href="#" class="hoch" aria-label="Nach oben"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></a><b class="marke-f"><span class="c">©</span> GAMEBOOSTER</b></div></footer>
-<script>
-// Produkte: [Name, Preise [Laufzeit, Preis], unterstuetzt, Status]
-// Status: online | update | test | offline  (Anbieter-Produkte werden vom Status-Waechter ueber status.json ueberschrieben)
-const SPIELE=[
- {spiel:"Rob Run", produkte:[
-  ["Fecurity – Rob Run",[["Tag","3,67 €"],["7 Tage","13,79 €"],["30 Tage","27,59 €"]],"Windows 10 & Windows 11","online"],
-  ["Ancient – Rob Run",[["Tag","3,22 €"],["7 Tage","13,79 €"],["30 Tage","27,59 €"]],"Windows 10 & Windows 11","online"],
-  ["Dullwave – Rob Run",[["Tag","3,67 €"],["3 Tage","7,18 €"],["7 Tage","14,72 €"],["30 Tage","25,76 €"]],"Windows 10 & Windows 11","online"],
-  ["Pussycat – Rob Run",[["Tag","3,67 €"],["7 Tage","16,55 €"],["30 Tage","27,59 €"]],"Windows 10 & Windows 11","online"],
-  ["Arcane – Rob Run",[["ab","3,67 €"]],"Windows 10 & Windows 11","online"],
-  ["Ghost – Rob Run",[["ab","2,30 €"]],"Windows 10 & Windows 11","online"],
- ]},
-];
-const ICON={
- online:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.9 8.2l2 2 4.2-4.3" fill="none" stroke="#173d28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- offline:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="#3d1a20" stroke-width="1.8" stroke-linecap="round"/></svg>',
- update:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 5.2A2.8 2.8 0 1 0 8 10.8 2.8 2.8 0 0 0 8 5.2zm6.3 3.7-1.4.4a5 5 0 0 1-.5 1.2l.7 1.3-1.4 1.4-1.3-.7a5 5 0 0 1-1.2.5l-.4 1.4H7.2l-.4-1.4a5 5 0 0 1-1.2-.5l-1.3.7-1.4-1.4.7-1.3a5 5 0 0 1-.5-1.2L1.7 8.9V7.1l1.4-.4a5 5 0 0 1 .5-1.2l-.7-1.3 1.4-1.4 1.3.7a5 5 0 0 1 1.2-.5l.4-1.4h1.6l.4 1.4a5 5 0 0 1 1.2.5l1.3-.7 1.4 1.4-.7 1.3a5 5 0 0 1 .5 1.2l1.4.4z"/></svg>',
- test:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M14.6 3.6 12 6.2 9.8 4 12.4 1.4A4 4 0 0 0 7.3 6.6L1.8 12.1a1.5 1.5 0 0 0 2.1 2.1l5.5-5.5a4 4 0 0 0 5.2-5.1z"/></svg>'};
-const TXT={online:"Undetected",offline:"Detected",update:"Updating",test:"Testing"};
-const chip=s=>`<span class="chip s-${s}">${ICON[s]}${TXT[s]}</span>`;
-document.getElementById("leg").innerHTML=["online","offline","update","test"].map(chip).join("");
-
-let aktiv="ALL";
-const filter=document.getElementById("filter");
-function knoepfe(){
-  const b=[...new Set(SPIELE.map(g=>g.spiel[0].toUpperCase()))].sort();
-  filter.innerHTML=["ALL",...b].map(x=>`<button data-b="${x}" class="${x===aktiv?"akt":""}">${x}</button>`).join("");
-}
-filter.onclick=e=>{const b=e.target.closest("button");if(b){aktiv=b.dataset.b;zeichnen()}};
-function zeichnen(){
-  knoepfe();
-  const g=SPIELE.filter(x=>aktiv==="ALL"||x.spiel[0].toUpperCase()===aktiv).sort((a,b)=>a.spiel.localeCompare(b.spiel));
-  document.getElementById("liste").innerHTML=g.length?g.map(sp=>`<div class="spiel"><h2>${sp.spiel}</h2><div class="liste">${
-    sp.produkte.map(([n,pr,os,s])=>`<div class="zeile"><b>${n}</b>
-      <div class="preise">${pr.map(([t,p])=>`<span>${p} ${t}</span>`).join("")}</div>
-      <div class="os"><small>Unterstützt:</small>${os}</div>
-      <div class="st s-${s}">${ICON[s]}${TXT[s]}</div>
-      <a class="kauf${s==="online"||s==="test"?"":" aus"}" href="./#${encodeURIComponent(sp.spiel)}/${encodeURIComponent(n)}">${s==="online"||s==="test"?"Jetzt kaufen":"Nicht verfügbar"}</a></div>`).join("")
-  }</div></div>`).join(""):`<div class="leer">Keine Spiele unter diesem Buchstaben.</div>`;
-}
-zeichnen();
-// Automatisch vom Status-Waechter (tools/ezmod_status.py) aktualisiert
-fetch("status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
-  SPIELE.forEach(g=>g.produkte.forEach(p=>{if(j.produkte[p[0]])p[3]=j.produkte[p[0]]}));
-  document.getElementById("stand").textContent="Zuletzt geprüft: "+j.geprueft;
-  zeichnen();
-}).catch(()=>{});
-</script>
+<script src="status.js"></script>
 <script src="hoch.js"></script>
 </body>
 </html>

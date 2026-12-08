@@ -1,0 +1,203 @@
+
+// Spiele: Name, Farben, beliebt?, Tools (nur eigene Produkte)
+const B="FPS-Boost", V="Game-VPN", C="Crosshair", H="Highlights";
+const SPIELE=[
+ ["Rob Run","#121216","#ff8a3d",1,[B,V,C]],
+].sort((a,b)=>a[0].localeCompare(b[0]));
+
+const BANNER={"Rob Run":"bilder/robrun.webp"};
+const ART={"Rob Run":`<svg class="art" viewBox="0 0 220 150" aria-hidden="true">
+ <defs><linearGradient id="rr-g" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient>
+ <radialGradient id="rr-l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3d7f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3d7f" stop-opacity="0"/></radialGradient></defs>
+ <circle cx="95" cy="70" r="70" fill="url(#rr-l)"/>
+ <g stroke="#ffd23f" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M8 62h34M2 80h40M14 98h28"/></g>
+ <!-- Beine -->
+ <path d="M92 100 74 122 58 120" fill="none" stroke="#1b1424" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M100 98 118 116 112 138" fill="none" stroke="#2a2036" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M50 117h16l2 8H48z M104 134h18l1 8h-20z" fill="#ff3d7f"/>
+ <!-- Koerper gestreift -->
+ <rect x="80" y="56" width="32" height="48" rx="12" fill="#f2f2f7"/>
+ <path d="M80 66h32M80 78h32M80 90h32" stroke="#1b1424" stroke-width="6"/>
+ <!-- Arme -->
+ <path d="M84 64 66 80 58 72" fill="none" stroke="#f2f2f7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M108 64 126 70 136 58" fill="none" stroke="#f2f2f7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+ <!-- Beutel -->
+ <path d="M130 52c-4-10 2-16 10-14l2-6 6 4c10 2 18 14 14 26-4 12-26 12-32-10z" fill="#c9a56a" stroke="#1b1424" stroke-width="3"/>
+ <text x="146" y="62" font-size="16" font-weight="900" fill="#1b1424" text-anchor="middle" font-family="system-ui">$</text>
+ <!-- Kopf mit Maske -->
+ <circle cx="96" cy="38" r="18" fill="#f0c9a0"/>
+ <path d="M78 34a18 18 0 0 1 36 0z" fill="#1b1424"/>
+ <rect x="78" y="34" width="36" height="9" rx="4" fill="#1b1424"/>
+ <circle cx="89" cy="38.5" r="3" fill="#fff"/><circle cx="103" cy="38.5" r="3" fill="#fff"/>
+ <path d="M90 48q6 4 12 0" fill="none" stroke="#1b1424" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M112 30 130 22 126 34z" fill="#1b1424"/>
+</svg>`};
+// Produkte pro Spiel (Preis null = Preis im Discord)
+// Anbieter pro Spiel: [Produktname, Preis ab, Waehrung]
+const PRODUKTE={"Rob Run":[
+ ["Fecurity – Rob Run",3.67,"€"],
+ ["Ancient – Rob Run",3.22,"€"],
+ ["Dullwave – Rob Run",3.67,"€"],
+ ["Pussycat – Rob Run",3.67,"€"],
+ ["Arcane – Rob Run",3.67,"€"],
+ ["Ghost – Rob Run",2.30,"€"],
+]};
+const DC="https://discord.gg/rfyZmTQSS7";
+// echte Mitgliederzahl vom Discord-Server (oeffentliche Einladungs-Abfrage)
+fetch("https://discord.com/api/v9/invites/rfyZmTQSS7?with_counts=true").then(r=>r.json()).then(d=>{
+  const m=d.approximate_member_count,o=d.approximate_presence_count;if(!m)return;
+  document.getElementById("online").firstChild.nodeValue=String(o);
+  document.querySelectorAll(".dc-live").forEach(x=>x.innerHTML=`<span><i></i>${o} online</span><span><i class="g"></i>${m} Mitglieder</span>`);
+}).catch(()=>{});
+// Details pro Produkt (optional). plaene: [Laufzeit, Preis, beliebt?]
+const DETAILS={
+ "Pussycat – Rob Run":{chips:["Unterstützt Steam","Unterstützt Intel & AMD","Grafikkarte Nvidia & AMD","Windows 10 & 11"],bilder:["bilder/pussycat/1.png","bilder/pussycat/2.png","bilder/pussycat/3.png"],plaene:[["1 Tag",3.67],["7 Tage",16.55,1],["30 Tage",27.59]],
+  features:{"Aimbot": ["Enable", "Aimbot Mode (Memory / Mouse Aim)", "Memory Aim", "Mouse Aim", "Aimbot Hitbox (Head, Neck, Body)", "Max Distance", "Smoothness", "Aimbot Key", "Draw FOV", "Filled FOV", "Aimbot FOV", "No Recoil", "No Sway", "No Spread"], "Players ESP": ["Show Players", "Draw Box", "Box Style (Full / Cornered)", "Skeleton", "Snapline", "Snaplines Style", "Ignore Dead", "Ignore Knocked", "Ignore Clan", "Player Categories (Cops, Robbers, Civilians)", "Max Distance", "Player Name", "Clan Tag", "Role", "Held Item", "Item Icons", "Armor", "Armor Color", "State", "Health", "Distance", "ID", "Font Size"], "Vehicles ESP": ["Show Vehicles", "Only Occupied Vehicles", "Hide Own Vehicle", "Hide Vehicle I Am In", "Snapline", "3D Box", "Vehicle Name", "Distance", "Owner", "Speed", "Status"], "Bots ESP": ["Show NPC", "Ignore Dead", "Name", "State", "Distance"], "CCTV ESP": ["Show Cameras", "Distance", "Hide Broken Cameras", "Camera Colors", "View Zone", "Zone Fill", "Fill", "Max Distance"], "Items ESP": ["Show Items", "Item Icons", "Distance", "Hide Empty Objects", "Max Distance", "Rarity Filter", "Price Filter", "Min Price", "Max Price", "Weapons", "Ammo", "Armor", "Equipment", "Others", "Base Price", "Sell Price", "Rarity", "Count", "Durability", "Magazine Capacity", "Inventory Size", "Details Color", "Rarity Colors"], "Objects ESP": ["Show Objects", "Item Icons", "Distance", "State", "Hide Empty Objects", "Max Distance", "Loot Nodes", "Cargo", "Cash Chargers", "Cash Nodes", "Player Bags", "Bag Contents", "Vehicle Trunks", "Security Panels", "Alarm State", "Doors", "Safe Doors", "Containers", "Hide Spots", "Others"], "Radar Hack": ["Show Radar", "Rotate with Camera", "Grid", "Role", "Distance", "Show Items", "Item Names", "Local Player", "Size", "Range", "Dot Size", "Opacity", "X / Y Position"], "Sonstiges": ["Overlay FPS", "Player Count", "List Players", "Crosshair", "Save Config", "Load Config", "Battle Mode", "Menu Key", "Language (English / Russian)"]}},
+ "Dullwave – Rob Run":{chips:["Unterstützt Intel & AMD","Vollbild, Fenster & Randlos","Windows 10 (1903 – 22H2)","Windows 11 (21H2 – 26H2)"],
+  plaene:[["1 Tag",3.67],["3 Tage",7.18],["7 Tage",14.72,1],["30 Tage",25.76]],
+  bilder:["bilder/dullwave/1.webp","bilder/dullwave/2.webp"],
+  features:{
+   "Aimbot":["Enable","Ignore Knocked","Only Visible","Prediction","Silent Aim","Aim Lock","RCS","Bind","Bone Selection","Draw Snapline","Draw FOV","FOV","Smooth X / Smooth Y","Target Switch Delay","Target Switch Smooth","Distance"],
+   "Targets":["On Civilians","On Robbers","On Cops"],
+   "Vehicle":["Cars","Helicopters","Show Owner","Show Speed","Show Engine","Show Cargo","Show Trunk"],
+   "Player ESP (Cops / Robbers / Civilians)":["Enable","Death Point","Arrow ESP","Draw Box","Weapon","Corpse","Visible Check","Nickname","Skeleton","Clan Tag","Distance","Snapline","Armor","Role","Render Distance"],
+   "Loot":["Enable","Containers","Bags Loot","Loot","Render Distance"],
+   "Objects":["Enable","Security Cameras","Electrical Panels","Hidden Places","Doors","Bases","NPC","Render Distance"],
+   "Skins":["Body","Bag","Mask","Keychain","Hair","Head","Weapon"],
+   "Misc":["Instant Loot Reveal","Instant Loot Search","Auto Transfer","Sort Container","Bullet Tracers","FOV Changer","Player List","Free Cam","Radar"],
+   "Settings":["Battle Mode","ESP Text Background","ESP Overlay Fade","Menu Text Size","ESP Text Size","Language"]}},
+ "Ancient – Rob Run":{bilder:["bilder/ancient/1.png","bilder/ancient/2.webp","bilder/ancient/3.webp"],
+  features:{
+   "Aimbot":["Enable or disable the aimbot","Select the aiming mode (Aim Mode)","Assign the activation key","Choose target bones","Select target character roles","Target visible players only","Lock the selected target (Lock Target)","Adjust the aiming field of view (FOV)","Set the maximum aiming distance","Adjust aiming smoothness","Adjust hit chance","Display the FOV indicator","Display the selected target point"],
+   "Player ESP":["ESP for police, robbers and civilians","Enable or disable player ESP","Display player boxes","Display player skeletons","Show character names","Show character roles","Show held weapons","Display distance to players","Display armor information","Show downed-player status","Indicate players inside vehicles","Off-screen player arrows","Hide dead players","Set player ESP render distance"],
+   "Model Effects":["Player model highlighting (Chams)","Model glow effect (Glow)","Model effects for police, robbers and civilians"],
+   "Vehicle ESP":["Display vehicles","Identify police vehicles","Set vehicle render distance"],
+   "Navigation and World Objects":["Display doors","Show exit markers","Set world-object render distance"],
+   "Grenades and Police Calls":["Display grenades","Off-screen grenade indicators","Police call timer","Set projectile and alert render distance"],
+   "Bullet Tracers":["Enable bullet tracers","Set tracer lifetime"],
+   "Item and Storage ESP":["Display items","Container ESP","Bag ESP","Display cash","Display crates and weapon cases","Display shelves","Hide empty objects","Display cargo","Display base cash objects","Set loot render distance"],
+   "Loot Filters":["Show item prices","Rarity-based colors","Minimum price filter","Filter items by quality","Select the displayed price type"],
+   "Map and Minimap":["In-game minimap","Full map","Vehicle markers on the map","Player labels on the map","Hide ESP elements while viewing the map"],
+   "Player Warnings":["Nearby-player warning","Look At You indicator","Set warning distance","Warnings for police","Warnings for robbers","Warnings for civilians"],
+   "Gameplay Options":["Instant Search","No Spread","No Recoil","Force Auto option"],
+   "Free Camera":["Enable free camera","Adjust camera movement speed","Free-camera boost"],
+   "Overlay Settings":["Show FPS","Battle Mode","Overlay FPS limit","Interface language selection"],
+   "Configurations":["Enter a configuration name","Create a new config","Import config","Save config","Load config","Delete config","Export config"]},
+  plaene:[["1 Tag",3.22],["7 Tage",13.79,1],["30 Tage",27.59]],
+  chips:["Unterstützt Windows 10/11","Unterstützt Intel & AMD","Undetected & sicher","Unterstützt Steam"]},
+ "Fecurity – Rob Run":{bilder:[1,2,3,4].map(i=>`bilder/fecurity/${i}.webp`),plaene:[["1 Tag",3.67],["7 Tage",13.79,1],["30 Tage",27.59]],
+  chips:["Unterstützt Windows 10/11","Unterstützt Intel & AMD","Undetected & sicher","Unterstützt Steam"],
+  features:{
+   "Aimbot":["Vectored Aim","Silent Aim","Movement Prediction","Spread Prediction","No Spread (Silent Aim)","At Shoot","Visible Only","Enemy Only","Vertical Aim Speed","Horizontal Aim Speed","FOV","Target Switch Delay","Nearest Coefficient","Maximum Distance","Ignore Knocked","Include NPCs","Aim Keys","Toggle Key","Hitbox Priority Key","Hitbox Priorities","Hand Aim Point"],
+   "Visuals":["Enemy Only","Box","Box Outline","Skeleton","Skeleton Thickness","Maximum Distance","Maximum Corpse Distance","Corpses ESP","Nickname","Distance","Held Item","Aiming at You","Reloading Tag","Role Visibility Colors","Enemy / Team ESP Colors","Player Glow","Players Chams","Projectile ESP","NPC ESP","Objects ESP","Items ESP","Cars ESP","Bases ESP"],
+   "Misc":["Invisible Opacity","No-Recoil","Auto Pistol","Triggerbot","Radar","HUD","Player List","Free Camera","Screen Protection","Skin Changer"]}}
+};
+const geld=(p,w)=>w==="$"?"$"+p.toFixed(2):p.toFixed(2).replace(".",",")+" €";
+const kurz=n=>n.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"");
+// Bestellnummer: GB-<Produktcode><Plan-Index>x<Menge>-<Zufall>. Der Discord-Bot liest sie aus
+// und nimmt Preis und Laufzeit aus seiner eigenen Preisliste (bot/preise.json), nicht von hier.
+const CODE={"Fecurity – Rob Run":"FEC","Ancient – Rob Run":"ANC","Dullwave – Rob Run":"DUL","Pussycat – Rob Run":"PUS","Arcane – Rob Run":"ARC","Ghost – Rob Run":"GHO"};
+function bestellen(name,plan,menge,w){
+  const z="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=[...crypto.getRandomValues(new Uint8Array(5))].map(x=>z[x%z.length]).join("");
+  const d=DETAILS[name]||{},pl=d.plaene||[plan],i=Math.max(0,pl.findIndex(x=>x[0]===plan[0]));
+  const nr=`GB-${CODE[name]||"XXX"}${i}x${menge}-${r}`;
+  const m=document.createElement("div");m.className="best";
+  m.innerHTML=`<div class="best-box"><button class="best-zu" aria-label="Schließen">×</button>
+   <h3>Deine Bestellnummer</h3>
+   <div class="best-nr"><b>${nr}</b><button class="best-kopie">Kopieren</button></div>
+   <p class="best-was">${name} · ${plan[0]}${menge>1?" · "+menge+"×":""} · <b>${geld(plan[1]*menge,w)}</b></p>
+   <ol><li>Kopiere die Bestellnummer.</li><li>Tritt unserem Discord bei und klicke im Kanal <b>#bestellen</b> auf <b>Bestellung aufgeben</b>.</li><li>Gib die Nummer ein. Der Bot schickt dir die Zahlungsdaten.</li><li>Überweise per <b>Echtzeitüberweisung</b>. Sobald das Geld da ist, bekommst du deinen Key.</li></ol>
+   <a class="btn-dc" href="${DC}" target="_blank" rel="noopener">Discord öffnen</a></div>`;
+  m.onclick=e=>{if(e.target===m||e.target.closest(".best-zu"))m.remove();
+    if(e.target.closest(".best-kopie")){navigator.clipboard.writeText(nr);e.target.textContent="Kopiert ✓"}};
+  document.body.appendChild(m);
+}
+function detail(kat,name){
+  const sp=SPIELE.find(s=>s[0]===kat), pr=(PRODUKTE[kat]||[]).find(x=>x[0]===name);
+  if(!pr)return false;
+  const [,preis,w]=pr, d=DETAILS[name]||{}, pl=d.plaene||[["Ab",preis]];
+  let wahl=0, menge=1, bild=-1; const bl=d.bilder||[];
+  const el=document.getElementById("pd");
+  const malen=()=>{el.innerHTML=`<div class="pd-box"><div><div class="pd-bild" style="--c2:${sp[2]}55">${bild<0?`<b>${kurz(name)}<i>${kat}</i></b>`:`<img src="${bl[bild]}" alt="${name} Bild ${bild+1}">`}</div>
+   ${bl.length?`<div class="thumbs"><button data-b="-1" class="${bild<0?"akt":""}">${kurz(name).toUpperCase()}</button>${bl.map((u,i)=>`<button data-b="${i}" class="${i===bild?"akt":""}" style="background-image:url('${u}')"></button>`).join("")}</div>`:""}</div>
+   <div><h1>${name}</h1><div class="pd-tags"><span><svg viewBox="0 0 16 16" fill="var(--orange)"><path d="M8 1.2 14.6 4.6 8 8 1.4 4.6z"/><path d="M3.2 7.4 8 9.9l4.8-2.5 1.8.9L8 11.7 1.4 8.3z" opacity=".85"/><path d="M3.2 10.9 8 13.4l4.8-2.5 1.8.9L8 15.2 1.4 11.8z" opacity=".7"/></svg>${kat.toUpperCase()}</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--orange)"/><path d="M4.9 8.2l2 2 4.2-4.3" fill="none" stroke="#2a2b33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SOFORT-LIEFERUNG</span><span class="gr"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.9 8.2l2 2 4.2-4.3" fill="none" stroke="#173d28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span></div>
+   <div class="pd-preis">${geld(pl[wahl][1]*menge,w)}</div>
+   <div class="menge"><button data-m="-1">−</button><span>${menge}</span><button data-m="1">+</button></div>
+   <div class="plaene">${pl.map(([t,p,b],i)=>`<button class="plan${i===wahl?" akt":""}" data-i="${i}">${b?"<em>BELIEBT</em>":""}<small>${t}</small><b>${geld(p,w)}</b></button>`).join("")}</div>
+   <a class="kaufen" href="#" data-kauf="1">JETZT KAUFEN</a></div></div>
+   ${d.chips?`<div class="pd-chips">${d.chips.map(c=>`<span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#1b3527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${c}</span>`).join("")}</div>`:""}
+   ${d.specs?`<div class="specs"><h3>Spezifikationen</h3><dl>${d.specs.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`:""}
+   ${d.features?`<div class="feat">${Object.entries(d.features).map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>`:""}`;};
+  el.onclick=e=>{if(e.target.closest("[data-kauf]")){e.preventDefault();bestellen(name,pl[wahl],menge,w);return}
+    const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.m)menge=Math.max(1,menge+ +b.dataset.m); if(b.dataset.i)wahl=+b.dataset.i; if(b.dataset.b)bild=+b.dataset.b; malen()};
+  malen(); return true;
+}
+const SORT=[["empf","Empfohlen"],["name","Name"],["auf","Preis: aufsteigend"],["ab","Preis: absteigend"]];
+let sortArt="empf", katAkt=null;
+function karten(){
+  const sp=SPIELE.find(s=>s[0]===katAkt);
+  let pr=[...(PRODUKTE[katAkt]||[])];
+  if(sortArt==="name")pr.sort((a,b)=>a[0].localeCompare(b[0]));
+  if(sortArt==="auf")pr.sort((a,b)=>a[1]-b[1]);
+  if(sortArt==="ab")pr.sort((a,b)=>b[1]-a[1]);
+  document.getElementById("sort-menu").innerHTML=SORT.map(([k,t])=>`<button data-k="${k}" class="${k===sortArt?"akt":""}"><i></i>${t}</button>`).join("");
+  document.getElementById("pk-raster").innerHTML=pr.map(([name,preis,w])=>
+   `<a class="pc" href="#${encodeURIComponent(katAkt)}/${encodeURIComponent(name)}"><div class="pc-bild" style="--c2:${sp[2]}55"><b>${name.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"")}<i>Rob Run</i></b></div>
+    <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3><span class="pc-ok">● UNDETECTED</span></div>
+    <div class="pc-unten"><div class="pc-preis">AB <span>${w==="$"?"$"+preis.toFixed(2):preis.toFixed(2).replace(".",",")+" €"}</span></div>
+    <span class="pc-kauf">🛍 Jetzt kaufen</span></div></div></a>`).join("");
+}
+function ansicht(){
+  const [h1,h2]=location.hash.slice(1).split("/").map(decodeURIComponent);
+  const n=SPIELE.some(s=>s[0]===h1)?h1:null;
+  const prod=n&&h2&&detail(n,h2)?h2:null;
+  katAkt=n;
+  document.getElementById("pk").classList.toggle("offen",!!n&&!prod);
+  document.getElementById("pd").classList.toggle("offen",!!prod);
+  document.getElementById("spielbox").hidden=!!n;
+  document.getElementById("allebox").hidden=!!n;
+  const kk=document.getElementById("kr-kat"), kp=document.getElementById("kr-prod");
+  kk.hidden=!n; kp.hidden=!prod;
+  kk.classList.toggle("stufe1",!!n); kp.classList.toggle("stufe2",!!prod);
+  if(n){kk.textContent=n;kk.href="#"+encodeURIComponent(n);
+    if(prod){kp.textContent=prod;kp.href=location.hash}
+    else{document.getElementById("pk-titel").textContent=n;
+    document.getElementById("pk-anz").textContent=(PRODUKTE[n]||[]).length+" PRODUKTE";
+    karten();}
+    document.getElementById("krumen").scrollIntoView();}
+}
+function produkte(n){location.hash=encodeURIComponent(n)}
+document.getElementById("kr-store").onclick=e=>{e.preventDefault();history.pushState("",document.title,location.pathname);ansicht()};
+document.getElementById("sort-btn").onclick=e=>{e.stopPropagation();document.getElementById("sort-menu").classList.toggle("offen")};
+document.getElementById("sort-menu").onclick=e=>{const b=e.target.closest("button");if(b){sortArt=b.dataset.k;karten()}};
+document.addEventListener("click",()=>document.getElementById("sort-menu").classList.remove("offen"));
+window.addEventListener("hashchange",ansicht);
+const filter=document.getElementById("filter"), raster=document.getElementById("raster"), q=document.getElementById("q");
+let aktiv="beliebt";
+const buchst=[...new Set(SPIELE.map(s=>s[0][0].toUpperCase()))].sort();
+["beliebt",...buchst].forEach(b=>{
+  const el=document.createElement("button"); el.textContent=b==="beliebt"?"Beliebt":b; el.dataset.b=b;
+  el.onclick=()=>{aktiv=b; q.value=""; zeigen()}; filter.appendChild(el);
+});
+function zeigen(){
+  const such=q.value.trim().toLowerCase();
+  [...filter.children].forEach(x=>x.classList.toggle("akt",!such&&x.dataset.b===aktiv));
+  const liste=SPIELE.filter(s=>such?s[0].toLowerCase().includes(such):aktiv==="beliebt"?s[3]:s[0][0].toUpperCase()===aktiv);
+  raster.innerHTML=liste.length?liste.map(([n,c1,c2,,t])=>
+    `<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="#" onclick="produkte('${n}');return false">
+      ${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div>
+      <div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div>
+      <div class="titel">${n}</div><div class="name">${n}</div></a>`).join("")
+    :`<div class="leer">Kein Spiel gefunden.</div>`;
+}
+q.oninput=zeigen; zeigen(); ansicht();
+fetch("status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+  const v=Object.entries(j.produkte),ok=v.filter(([,s])=>s==="online"||s==="test").length;
+  document.getElementById("st-bars").innerHTML=v.map(([k,s])=>`<i class="${s}" title="${k}"></i>`).join("");
+  document.getElementById("st-n").textContent=ok+"/"+v.length;
+  document.getElementById("st-pill").title=ok+" von "+v.length+" Produkten verfügbar";
+}).catch(()=>{});
+const kachel=([n,c1,c2,,t])=>`<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="#" onclick="produkte('${n}');return false">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
+document.getElementById("alle").innerHTML=SPIELE.map(kachel).join("");
+document.getElementById("fliste").innerHTML=SPIELE.map(s=>`<li>${s[0]} Booster</li>`).join("");
