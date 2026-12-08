@@ -23,3 +23,4 @@ body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Rob
 h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}
 .unten{align-items:center}.hoch{background:#1c1d24;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .2s}.hoch:hover{background:#ff8a3d}.hoch:hover svg{stroke:#121216}
 .unten .marke-f{color:#fff;font-weight:900;letter-spacing:.3px;display:flex;align-items:center;gap:6px}.marke-f .c{color:#ff8a3d;font-size:15px}
+html{scrollbar-width:thin;scrollbar-color:#ff8a3d transparent}::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#ff8a3d;border-radius:3px}
