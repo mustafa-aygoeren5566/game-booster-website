@@ -94,13 +94,14 @@ const DETAILS={
 };
 const geld=(p,w)=>w==="$"?"$"+p.toFixed(2):p.toFixed(2).replace(".",",")+" €";
 const kurz=n=>n.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"");
-// Bestellnummer: GB-<Produktcode><Plan-Index>x<Menge>-<Zufall>. Der Discord-Bot liest sie aus
+// Bestellnummer: GB-<PRODUKT>-<[Menge X]DAUER>-<PREIS>-<Zufall>, z. B. GB-PUSSYCAT-30TAGE-27.59-K7Q9. Der Discord-Bot liest sie aus
 // und nimmt Preis und Laufzeit aus seiner eigenen Preisliste (bot/preise.json), nicht von hier.
 const CODE={"Fecurity – Rob Run":"FEC","Ancient – Rob Run":"ANC","Dullwave – Rob Run":"DUL","Pussycat – Rob Run":"PUS","Arcane – Rob Run":"ARC","Ghost – Rob Run":"GHO"};
 function bestellen(name,plan,menge,w){
   const z="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=[...crypto.getRandomValues(new Uint8Array(5))].map(x=>z[x%z.length]).join("");
   const d=DETAILS[name]||{},pl=d.plaene||[plan],i=Math.max(0,pl.findIndex(x=>x[0]===plan[0]));
-  const nr=`GB-${CODE[name]||"XXX"}${i}x${menge}-${r}`;
+  const prod=name.split(/\s/)[0].toUpperCase(),dauer=plan[0].replace(/\s+/g,"").toUpperCase();
+  const nr=`GB-${prod}-${menge>1?menge+"X":""}${dauer}-${(plan[1]*menge).toFixed(2)}-${r.slice(0,4)}`;
   const m=document.createElement("div");m.className="best";
   m.innerHTML=`<div class="best-box"><button class="best-zu" aria-label="Schließen">×</button>
    <h3>Deine Bestellnummer</h3>
