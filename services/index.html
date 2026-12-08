@@ -34,7 +34,7 @@ a{color:inherit;text-decoration:none}
 .pill{background:var(--rand);padding:10px 20px;border-radius:20px}
 .dc-n:not(:empty){margin-left:6px;padding:1px 7px;border-radius:9px;background:rgba(0,0,0,.25);font-size:12px}
 .dc-live{display:flex;gap:14px;font-size:13px;font-weight:700;margin-top:6px}.dc-live i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#3ddc84}.dc-live i.g{background:#8a8f98}
-.st-pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--rand);border-radius:8px;font-size:12px;color:var(--grau)}.st-pill:hover{border-color:#41444f;color:var(--text)}
+.st-pill{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:20px;background:var(--rand);font-size:inherit;font-weight:inherit;color:var(--grau)}.st-pill:hover{background:#41444f;color:var(--text)}
 .st-pill b{color:var(--text);font-weight:800;font-variant-numeric:tabular-nums}
 .st-bars{display:flex;gap:3px}.st-bars i{width:4px;height:14px;border-radius:2px;background:#3ddc84}.st-bars i.test{background:#ffc53d}.st-bars i.update{background:#5b9dff}.st-bars i.offline{background:#ff4d5e}
 .tk{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--gelb),var(--orange));color:#1c1d26}.tk:hover{filter:brightness(1.08)}
@@ -71,6 +71,14 @@ a{color:inherit;text-decoration:none}
 .box{background:var(--bg3);border-radius:10px;margin-top:26px}
 .paypal{display:flex;align-items:center;justify-content:space-between;padding:26px;gap:20px}
 .paypal h3{font-size:19px}
+.best{position:fixed;inset:0;background:rgba(0,0,0,.65);display:grid;place-items:center;z-index:99;padding:16px}
+.best-box{position:relative;background:var(--bg2);border:1px solid var(--rand);border-radius:10px;padding:28px;max-width:460px;width:100%}
+.best-box h3{margin:0 0 12px;font-size:18px}.best-zu{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--grau);font-size:26px;cursor:pointer}
+.best-nr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg3);border-radius:8px;padding:12px 14px}
+.best-nr b{font-size:20px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--gelb)}
+.best-kopie{border:0;border-radius:6px;padding:8px 12px;font-weight:800;cursor:pointer;background:linear-gradient(90deg,var(--gelb),var(--orange));color:#1c1d26}
+.best-was{color:var(--grau);font-size:13px;margin:12px 0}.best-was b{color:var(--text)}
+.best ol{padding-left:18px;font-size:14px;line-height:1.6;margin:0 0 18px}.best .btn-dc{background:#5865f2;width:100%;justify-content:center}
 .paypal .btn-dc{background:#5865f2;padding:14px 26px;font-size:13px;border-radius:8px}.paypal .btn-dc:hover{background:#4752c4;filter:none}
 /* Filter */
 .filter{display:flex;flex-wrap:wrap;gap:12px;padding:20px;border-bottom:4px solid var(--bg2)}
@@ -186,7 +194,7 @@ a{color:inherit;text-decoration:none}
   <div class="krumen" id="krumen"><a href="index.html">Home</a><a href="#" id="kr-store">Store</a><a href="#" id="kr-kat" hidden></a><a href="#" id="kr-prod" hidden></a><a class="rr" href="updates.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/></svg>Alle Updates</a></div>
 
   <div class="box paypal">
-    <div><h3>Mit PayPal bezahlen?</h3><p>Tritt unserem Discord bei und öffne ein Ticket – wir helfen dir sofort.</p><p class="dc-live"></p></div>
+    <div><h3>Bezahlen per Echtzeitüberweisung</h3><p>Bei „Jetzt kaufen“ bekommst du eine Bestellnummer. Gib sie im Discord-Kanal #bestellen ein – nach der Echtzeitüberweisung bekommst du deinen Key sofort.</p><p class="dc-live"></p></div>
     <a class="btn-dc" href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.7zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord beitreten</a>
   </div>
 
@@ -307,6 +315,24 @@ const DETAILS={
 };
 const geld=(p,w)=>w==="$"?"$"+p.toFixed(2):p.toFixed(2).replace(".",",")+" €";
 const kurz=n=>n.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"");
+// Bestellnummer: GB-<Produktcode><Plan-Index>x<Menge>-<Zufall>. Der Discord-Bot liest sie aus
+// und nimmt Preis und Laufzeit aus seiner eigenen Preisliste (bot/preise.json), nicht von hier.
+const CODE={"Fecurity – Rob Run":"FEC","Ancient – Rob Run":"ANC","Dullwave – Rob Run":"DUL","Pussycat – Rob Run":"PUS","Arcane – Rob Run":"ARC","Ghost – Rob Run":"GHO"};
+function bestellen(name,plan,menge,w){
+  const z="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=[...crypto.getRandomValues(new Uint8Array(5))].map(x=>z[x%z.length]).join("");
+  const d=DETAILS[name]||{},pl=d.plaene||[plan],i=Math.max(0,pl.findIndex(x=>x[0]===plan[0]));
+  const nr=`GB-${CODE[name]||"XXX"}${i}x${menge}-${r}`;
+  const m=document.createElement("div");m.className="best";
+  m.innerHTML=`<div class="best-box"><button class="best-zu" aria-label="Schließen">×</button>
+   <h3>Deine Bestellnummer</h3>
+   <div class="best-nr"><b>${nr}</b><button class="best-kopie">Kopieren</button></div>
+   <p class="best-was">${name} · ${plan[0]}${menge>1?" · "+menge+"×":""} · <b>${geld(plan[1]*menge,w)}</b></p>
+   <ol><li>Kopiere die Bestellnummer.</li><li>Tritt unserem Discord bei und klicke im Kanal <b>#bestellen</b> auf <b>Bestellung aufgeben</b>.</li><li>Gib die Nummer ein. Der Bot schickt dir die Zahlungsdaten.</li><li>Überweise per <b>Echtzeitüberweisung</b>. Sobald das Geld da ist, bekommst du deinen Key.</li></ol>
+   <a class="btn-dc" href="${DC}" target="_blank" rel="noopener">Discord öffnen</a></div>`;
+  m.onclick=e=>{if(e.target===m||e.target.closest(".best-zu"))m.remove();
+    if(e.target.closest(".best-kopie")){navigator.clipboard.writeText(nr);e.target.textContent="Kopiert ✓"}};
+  document.body.appendChild(m);
+}
 function detail(kat,name){
   const sp=SPIELE.find(s=>s[0]===kat), pr=(PRODUKTE[kat]||[]).find(x=>x[0]===name);
   if(!pr)return false;
@@ -319,11 +345,12 @@ function detail(kat,name){
    <div class="pd-preis">${geld(pl[wahl][1]*menge,w)}</div>
    <div class="menge"><button data-m="-1">−</button><span>${menge}</span><button data-m="1">+</button></div>
    <div class="plaene">${pl.map(([t,p,b],i)=>`<button class="plan${i===wahl?" akt":""}" data-i="${i}">${b?"<em>BELIEBT</em>":""}<small>${t}</small><b>${geld(p,w)}</b></button>`).join("")}</div>
-   <a class="kaufen" href="${DC}" target="_blank" rel="noopener">JETZT KAUFEN</a></div></div>
+   <a class="kaufen" href="#" data-kauf="1">JETZT KAUFEN</a></div></div>
    ${d.chips?`<div class="pd-chips">${d.chips.map(c=>`<span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#1b3527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${c}</span>`).join("")}</div>`:""}
    ${d.specs?`<div class="specs"><h3>Spezifikationen</h3><dl>${d.specs.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`:""}
    ${d.features?`<div class="feat">${Object.entries(d.features).map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>`:""}`;};
-  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  el.onclick=e=>{if(e.target.closest("[data-kauf]")){e.preventDefault();bestellen(name,pl[wahl],menge,w);return}
+    const b=e.target.closest("button");if(!b)return;
     if(b.dataset.m)menge=Math.max(1,menge+ +b.dataset.m); if(b.dataset.i)wahl=+b.dataset.i; if(b.dataset.b)bild=+b.dataset.b; malen()};
   malen(); return true;
 }
