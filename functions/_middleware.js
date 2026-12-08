@@ -6,5 +6,9 @@ export async function onRequest(ctx) {
   const alt = u.hostname === "lobbycontrol.pages.dev" || u.hostname === "www." + ZIEL;
   const frei = /^\/(google[0-9a-f]+(\.html)?|[0-9a-f]{32}\.txt)$/.test(u.pathname);
   if (alt && !frei) { u.hostname = ZIEL; return Response.redirect(u.toString(), 301); }
+  // Shop (gamebooster-services.de): saubere Adressen /store/category/1-rob-run/ und /store/product/x/ -> Shop-Startseite
+  if (/^\/(services\/)?store\/(category|product)\//.test(u.pathname)) {
+    return ctx.env.ASSETS.fetch(new URL("/services/", u.origin));
+  }
   return ctx.next();
 }
