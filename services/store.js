@@ -3,6 +3,7 @@
 const B="FPS-Boost", V="Game-VPN", C="Crosshair", H="Highlights";
 const SPIELE=[
  ["Rob Run","#121216","#ff8a3d",1,[B,V,C]],
+ ["Fortnite","#140708","#e1262d",1,[B,V,C]],
 ].sort((a,b)=>a[0].localeCompare(b[0]));
 
 const BANNER={"Rob Run":"bilder/robrun.webp"};
@@ -41,7 +42,14 @@ const PRODUKTE={"Rob Run":[
  ["Pussycat – Rob Run",4.67,"€"],
  ["Arcane – Rob Run",3.68,"€"],
  ["Ghost – Rob Run",3.99,"€"],
+],"Fortnite":[
+ ["Fecurity – Fortnite",7.37,"€"],
+ ["Ancient – Fortnite",3.68,"€"],
+ ["Dullwave – Fortnite",4.60,"€"],
+ ["Arcane – Fortnite",4.60,"€"],
+ ["Ghost – Fortnite",3.68,"€"],
 ]};
+const ROT=k=>k==="Fortnite"; // noch nicht verfuegbar: rot markiert, kein Kauf
 const DC="https://discord.gg/rfyZmTQSS7";
 // echte Mitgliederzahl vom Discord-Server (oeffentliche Einladungs-Abfrage)
 const dcZeig=d=>{
@@ -150,7 +158,7 @@ function detail(kat,name){
    <div class="pd-preis">${geld(pl[wahl][1]*menge,w)}</div>
    <div class="menge"><button data-m="-1">−</button><span>${menge}</span><button data-m="1">+</button></div>
    <div class="plaene">${pl.map(([t,p,b],i)=>`<button class="plan${i===wahl?" akt":""}" data-i="${i}">${b?"<em>BELIEBT</em>":""}<small>${t}</small><b>${geld(p,w)}</b></button>`).join("")}</div>
-   <a class="kaufen" href="#" data-kauf="1">JETZT KAUFEN</a></div></div>
+   ${ROT(kat)?`<span class="kaufen rot">NICHT VERFÜGBAR</span>`:`<a class="kaufen" href="#" data-kauf="1">JETZT KAUFEN</a>`}</div></div>
    ${d.chips?`<div class="pd-chips">${d.chips.map(c=>`<span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#1b3527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${c}</span>`).join("")}</div>`:""}
    ${d.specs?`<div class="specs"><h3>Spezifikationen</h3><dl>${d.specs.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`:""}
    ${d.features?`<div class="feat">${Object.entries(d.features).map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>`:""}`;};
@@ -169,8 +177,8 @@ function karten(){
   if(sortArt==="ab")pr.sort((a,b)=>b[1]-a[1]);
   document.getElementById("sort-menu").innerHTML=SORT.map(([k,t])=>`<button data-k="${k}" class="${k===sortArt?"akt":""}"><i></i>${t}</button>`).join("");
   document.getElementById("pk-raster").innerHTML=pr.map(([name,preis,w])=>
-   `<a class="pc" href="${prodUrl(name)}"><div class="pc-bild${(DETAILS[name]||{}).karte?" foto":""}" style="--c2:${sp[2]}55">${(DETAILS[name]||{}).karte?`<img class="fb" data-p="${name}" data-u="${DETAILS[name].karte}" src="${DETAILS[name].karte.replace(/\.webp$/,"-k.webp")}" decoding="async" fetchpriority="high" style="${fbStil(name,DETAILS[name].karte)}" alt="">`:""}<b>${name.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"")}<i>Rob Run</i></b></div>
-    <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3><span class="pc-ok"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#0d2e1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span></div>
+   `<a class="pc" href="${prodUrl(name)}"><div class="pc-bild${(DETAILS[name]||{}).karte?" foto":""}" style="--c2:${sp[2]}55">${(DETAILS[name]||{}).karte?`<img class="fb" data-p="${name}" data-u="${DETAILS[name].karte}" src="${DETAILS[name].karte.replace(/\.webp$/,"-k.webp")}" decoding="async" fetchpriority="high" style="${fbStil(name,DETAILS[name].karte)}" alt="">`:""}<b>${name.split(" – ")[0]}<i>${katAkt}</i></b></div>
+    <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3>${ROT(katAkt)?`<span class="pc-ok rot">● NICHT VERFÜGBAR</span>`:`<span class="pc-ok"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#0d2e1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span>`}</div>
     <div class="pc-unten"><div class="pc-preis">AB <span>${w==="$"?"$"+preis.toFixed(2):preis.toFixed(2).replace(".",",")+" €"}</span></div>
     <span class="pc-kauf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Buy Now</span></div></div></a>`).join("");
 }
