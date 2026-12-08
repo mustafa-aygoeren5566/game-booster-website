@@ -4,10 +4,10 @@ const B="FPS-Boost", V="Game-VPN", C="Crosshair", H="Highlights";
 const SPIELE=[
  ["Rob Run","#121216","#ff8a3d",1,[B,V,C]],
  ["Fortnite","#140708","#e1262d",1,[B,V,C]],
- ["Spoofer","#0d0812","#b026ff",1,[]],
+ ["Spoofer","#0d0b06","#f5b400",1,[]],
 ].sort((a,b)=>a[0].localeCompare(b[0]));
 
-const BANNER={"Rob Run":"bilder/robrun.webp","Fortnite":"bilder/fortnite.webp","Spoofer":"bilder/spoofer-kat.webp"};
+const BANNER={"Rob Run":"bilder/robrun.webp","Fortnite":"bilder/fortnite.webp","Spoofer":"bilder/spoofer-kat2.webp"};
 const ART={"Rob Run":`<svg class="art" viewBox="0 0 220 150" aria-hidden="true">
  <defs><linearGradient id="rr-g" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient>
  <radialGradient id="rr-l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3d7f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3d7f" stop-opacity="0"/></radialGradient></defs>
