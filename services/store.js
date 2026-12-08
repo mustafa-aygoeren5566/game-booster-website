@@ -195,8 +195,9 @@ function karten(){
 }
 // Bildausschnitt pro Bild: [x %, y %, Zoom]. Mit ?bild=1 per Bild-Werkzeug einstellen.
 const BANNERPOS=[95.7,42.2,1]; // gleicher Ausschnitt fuer alle Produkt-Banner (wie Fecurity)
-const BILDPOS={"Fecurity – Rob Run|bilder/fecurity/banner.webp":[95.7,42.2,1]};
-function fbPos(n,u){const k=n+"|"+u;if(/[?&]bild=1/.test(location.search)){try{const l=JSON.parse(localStorage.bwP||"{}");if(l[k])return l[k]}catch(e){}}return BILDPOS[k]||(/\/banner[^/]*\.webp$/.test(u)?BANNERPOS:[50,50,1])}
+const BILDPOS={"Fecurity – Rob Run|bilder/fecurity/banner.webp":[95.7,42.2,1],"Ghost – Fortnite|bilder/ghost/fn-banner3.webp":[94.8,51.3,1],"Arcane – Fortnite|bilder/arcane/fn-banner.webp":[88.3,43.5,1]};
+const FNPOS=[91.5,47.4,1]; // Fortnite-Banner (fn-banner*)
+function fbPos(n,u){const k=n+"|"+u;if(/[?&]bild=1/.test(location.search)){try{const l=JSON.parse(localStorage.bwP||"{}");if(l[k])return l[k]}catch(e){}}return BILDPOS[k]||(/\/fn-banner[^/]*\.webp$/.test(u)?FNPOS:null)||(/\/banner[^/]*\.webp$/.test(u)?BANNERPOS:[50,50,1])}
 function fbStil(n,u){const [x,y,z]=fbPos(n,u);return `object-position:${x}% ${y}%;transform:scale(${z});transform-origin:${x}% ${y}%`}
 // Saubere Adressen: /store/category/1-rob-run/ und /store/product/fecurity-rob-run/
 function slug(t){return t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
