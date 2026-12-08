@@ -19,6 +19,9 @@ const SPIELE=[
   ["Arcane – Fortnite",[["Tag","5,99 €"],["3 Tage","13,49 €"],["7 Tage","22,49 €"],["30 Tage","44,49 €"]],"Windows 10 & Windows 11","update","ARCFNITE"],
   ["Ghost – Fortnite",[["Tag","4,49 €"],["7 Tage","13,99 €"],["30 Tage","24,99 €"]],"Windows 10 & Windows 11","update","GHSFNE1D"],
  ]},
+ {spiel:"Spoofer", produkte:[
+  ["Reported Spoofer",[["15 Tage","29,99 €"],["30 Tage","47,99 €"],["90 Tage","119,99 €"],["365 Tage","334,99 €"]],"Windows 10 & Windows 11","online"],
+ ]},
 ];
 const ICON={
  online:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.9 8.2l2 2 4.2-4.3" fill="none" stroke="#173d28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
