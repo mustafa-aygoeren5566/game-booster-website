@@ -66,7 +66,7 @@ const DETAILS={
    "Skins":["Body","Bag","Mask","Keychain","Hair","Head","Weapon"],
    "Misc":["Instant Loot Reveal","Instant Loot Search","Auto Transfer","Sort Container","Bullet Tracers","FOV Changer","Player List","Free Cam","Radar"],
    "Settings":["Battle Mode","ESP Text Background","ESP Overlay Fade","Menu Text Size","ESP Text Size","Language"]}},
- "Ancient – Rob Run":{bilder:["bilder/ancient/1.png","bilder/ancient/2.webp","bilder/ancient/3.webp"],
+ "Ancient – Rob Run":{karte:"bilder/ancient/banner.webp",bilder:["bilder/ancient/banner.webp","bilder/ancient/1.png","bilder/ancient/2.webp","bilder/ancient/3.webp"],
   features:{
    "Aimbot":["Enable or disable the aimbot","Select the aiming mode (Aim Mode)","Assign the activation key","Choose target bones","Select target character roles","Target visible players only","Lock the selected target (Lock Target)","Adjust the aiming field of view (FOV)","Set the maximum aiming distance","Adjust aiming smoothness","Adjust hit chance","Display the FOV indicator","Display the selected target point"],
    "Player ESP":["ESP for police, robbers and civilians","Enable or disable player ESP","Display player boxes","Display player skeletons","Show character names","Show character roles","Show held weapons","Display distance to players","Display armor information","Show downed-player status","Indicate players inside vehicles","Off-screen player arrows","Hide dead players","Set player ESP render distance"],
