@@ -4,7 +4,7 @@ body{background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-syste
 a{color:var(--gelb);text-decoration:none}a:hover{text-decoration:underline}
 .w{max-width:900px;margin:0 auto;padding:0 24px;width:100%}
 .kopf{background:var(--bg2)}.kopf .w{display:flex;align-items:center;justify-content:space-between;height:84px;max-width:1570px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;line-height:1;font-style:italic;color:var(--text)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;line-height:1;font-style:italic;color:#fff}
 .logo svg{width:46px;height:46px}.logo small{display:block;font-size:13px;color:var(--gelb)}
 .zurueck{background:var(--rand);color:var(--text);padding:10px 18px;border-radius:20px;font-weight:700;font-size:13px}
 .text{padding-top:40px;padding-bottom:60px;flex:1}
