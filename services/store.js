@@ -44,11 +44,13 @@ const PRODUKTE={"Rob Run":[
 ]};
 const DC="https://discord.gg/rfyZmTQSS7";
 // echte Mitgliederzahl vom Discord-Server (oeffentliche Einladungs-Abfrage)
-fetch("https://discord.com/api/v9/invites/rfyZmTQSS7?with_counts=true").then(r=>r.json()).then(d=>{
+const dcZeig=d=>{
   const m=d.approximate_member_count,o=d.approximate_presence_count;if(!m)return;
   document.getElementById("online").firstChild.nodeValue=String(o);
   document.querySelectorAll(".dc-live").forEach(x=>x.innerHTML=`<span><i></i>${o} online</span><span><i class="g"></i>${m} Mitglieder</span>`);
-}).catch(()=>{});
+};
+try{dcZeig(JSON.parse(localStorage.gbDc))}catch(e){}
+fetch("https://discord.com/api/v9/invites/rfyZmTQSS7?with_counts=true").then(r=>r.json()).then(d=>{if(d.approximate_member_count)localStorage.gbDc=JSON.stringify({approximate_member_count:d.approximate_member_count,approximate_presence_count:d.approximate_presence_count});dcZeig(d)}).catch(()=>{});
 // Details pro Produkt (optional). plaene: [Laufzeit, Preis, beliebt?]
 const DETAILS={
  "Pussycat – Rob Run":{chips:["Unterstützt Steam","Unterstützt Intel & AMD","Grafikkarte Nvidia & AMD","Windows 10 & 11"],karte:"bilder/pussycat/banner-v2.webp",bilder:["bilder/pussycat/banner-v2.webp","bilder/pussycat/1.png","bilder/pussycat/2.png","bilder/pussycat/3.png","bilder/pussycat/menue1.png","bilder/pussycat/menue2.png"],plaene:[["1 Tag",4.67],["7 Tage",18.55,1],["30 Tage",30.59]],
@@ -167,7 +169,7 @@ function karten(){
   if(sortArt==="ab")pr.sort((a,b)=>b[1]-a[1]);
   document.getElementById("sort-menu").innerHTML=SORT.map(([k,t])=>`<button data-k="${k}" class="${k===sortArt?"akt":""}"><i></i>${t}</button>`).join("");
   document.getElementById("pk-raster").innerHTML=pr.map(([name,preis,w])=>
-   `<a class="pc" href="${prodUrl(name)}"><div class="pc-bild${(DETAILS[name]||{}).karte?" foto":""}" style="--c2:${sp[2]}55">${(DETAILS[name]||{}).karte?`<img class="fb" data-p="${name}" data-u="${DETAILS[name].karte}" src="${DETAILS[name].karte}" style="${fbStil(name,DETAILS[name].karte)}" alt="">`:""}<b>${name.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"")}<i>Rob Run</i></b></div>
+   `<a class="pc" href="${prodUrl(name)}"><div class="pc-bild${(DETAILS[name]||{}).karte?" foto":""}" style="--c2:${sp[2]}55">${(DETAILS[name]||{}).karte?`<img class="fb" data-p="${name}" data-u="${DETAILS[name].karte}" src="${DETAILS[name].karte.replace(/\.webp$/,"-k.webp")}" decoding="async" fetchpriority="high" style="${fbStil(name,DETAILS[name].karte)}" alt="">`:""}<b>${name.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"")}<i>Rob Run</i></b></div>
     <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3><span class="pc-ok"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#0d2e1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span></div>
     <div class="pc-unten"><div class="pc-preis">AB <span>${w==="$"?"$"+preis.toFixed(2):preis.toFixed(2).replace(".",",")+" €"}</span></div>
     <span class="pc-kauf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Buy Now</span></div></div></a>`).join("");
@@ -243,12 +245,14 @@ q.oninput=()=>{if(!qZiel())zeigen()};
 q.onkeydown=e=>{if(e.key==="Enter"&&qZiel()){const v=q.value.trim();location.href="/"+qZiel()+(v?"?q="+encodeURIComponent(v):"")}};
 qArt.onchange=()=>{q.placeholder=qZiel()?qArt.options[qArt.selectedIndex].text+" suchen… (Enter)":"Suchen…";if(qZiel()&&q.value.trim())q.onkeydown({key:"Enter"});else{zeigen();q.focus()}};
 zeigen(); ansicht();
-fetch("/status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+const stZeig=j=>{
   const v=Object.entries(j.produkte),ok=v.filter(([,s])=>s==="online"||s==="test").length;
   document.getElementById("st-bars").innerHTML=v.map(([k,s])=>`<i class="${s}" title="${k}"></i>`).join("");
   document.getElementById("st-n").textContent=ok+"/"+v.length;
   document.getElementById("st-pill").title=ok+" von "+v.length+" Produkten verfügbar";
-}).catch(()=>{});
+};
+try{stZeig(JSON.parse(localStorage.gbSt))}catch(e){}
+fetch("/status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{localStorage.gbSt=JSON.stringify({produkte:j.produkte});stZeig(j)}).catch(()=>{});
 const kachel=([n,c1,c2,,t])=>`<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="${katUrl(n)}">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
 document.getElementById("alle").innerHTML=SPIELE.map(kachel).join("");
 document.getElementById("fliste").innerHTML=SPIELE.map(s=>`<li>${s[0]}</li>`).join("");
