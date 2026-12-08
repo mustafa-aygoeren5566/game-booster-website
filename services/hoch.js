@@ -1,1 +1,2 @@
 document.addEventListener('click',function(e){var h=e.target.closest('.hoch');if(h){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}});
+(function(){function p(){var h=document.querySelector('.hoch');if(h)h.style.visibility=document.documentElement.scrollHeight>innerHeight+5?'visible':'hidden'}addEventListener('load',p);addEventListener('resize',p);new MutationObserver(p).observe(document.documentElement,{childList:true,subtree:true});p()})();
