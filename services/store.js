@@ -271,7 +271,7 @@ q.onkeydown=e=>{if(e.key==="Enter"&&qZiel()){const v=q.value.trim();location.hre
 qArt.onchange=()=>{q.placeholder=qZiel()?qArt.options[qArt.selectedIndex].text+" suchen… (Enter)":"Suchen…";if(qZiel()&&q.value.trim())q.onkeydown({key:"Enter"});else{zeigen();q.focus()}};
 zeigen(); ansicht();
 const stZeig=j=>{
-  const v=Object.entries(j.produkte),ok=v.filter(([,s])=>s==="online"||s==="test").length;
+  const v=Object.values(PRODUKTE).flat().map(([k])=>[k,FNSKU[k]?((j.alle||{})[FNSKU[k]]||"update"):((j.produkte||{})[k]||"online")]),ok=v.filter(([,s])=>s==="online"||s==="test").length;
   document.getElementById("st-bars").innerHTML=v.map(([k,s])=>`<i class="${s}" title="${k}"></i>`).join("");
   document.getElementById("st-n").textContent=ok+"/"+v.length;
   document.getElementById("st-pill").title=ok+" von "+v.length+" Produkten verfügbar";
