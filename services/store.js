@@ -54,7 +54,8 @@ const FNSKU={"Fecurity – Fortnite":"FECFN","Ancient – Fortnite":"ANCFN","Dul
 let ALLE={};try{ALLE=JSON.parse(localStorage.gbSt).alle||{}}catch(e){}
 const fnSt=n=>FNSKU[n]?(ALLE[FNSKU[n]]||"update"):null;
 const ROT=n=>{const t=fnSt(n);return t&&t!=="online"?t:null};
-const ROTTXT={update:"● UPDATING",test:"● TESTING",offline:"● OFFLINE"};
+const ICO_U='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>',ICO_T='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M22.7 19 13.6 9.9a6 6 0 0 0-7.9-7.6l3.9 3.9-2.8 2.8-4-3.9a6 6 0 0 0 7.7 7.9l9.1 9.1a1 1 0 0 0 1.4 0l1.7-1.7a1 1 0 0 0 0-1.4z"/></svg>';
+const ROTTXT={update:ICO_U+"UPDATING",test:ICO_T+"TESTING",offline:"● OFFLINE"};
 const DC="https://discord.gg/rfyZmTQSS7";
 // echte Mitgliederzahl vom Discord-Server (oeffentliche Einladungs-Abfrage)
 const dcZeig=d=>{
@@ -168,7 +169,7 @@ function detail(kat,name){
    <div class="pd-preis">${geld(pl[wahl][1]*menge,w)}</div>
    <div class="menge"><button data-m="-1">−</button><span>${menge}</span><button data-m="1">+</button></div>
    <div class="plaene">${pl.map(([t,p,b],i)=>`<button class="plan${i===wahl?" akt":""}" data-i="${i}">${b?"<em>BELIEBT</em>":""}<small>${t}</small><b>${geld(p,w)}</b></button>`).join("")}</div>
-   ${ROT(name)?`<span class="kaufen rot">${(ROTTXT[ROT(name)]||"NICHT VERFÜGBAR").slice(2)}</span>`:`<a class="kaufen" href="#" data-kauf="1">JETZT KAUFEN</a>`}</div></div>
+   ${ROT(name)?`<span class="kaufen rot">${{update:"UPDATING",test:"TESTING"}[ROT(name)]||"NICHT VERFÜGBAR"}</span>`:`<a class="kaufen" href="#" data-kauf="1">JETZT KAUFEN</a>`}</div></div>
    ${d.chips?`<div class="pd-chips">${d.chips.map(c=>`<span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#1b3527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${c}</span>`).join("")}</div>`:""}
    ${d.specs?`<div class="specs"><h3>Spezifikationen</h3><dl>${d.specs.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`:""}
    ${d.features?`<div class="feat">${Object.entries(d.features).map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>`:""}`;};
