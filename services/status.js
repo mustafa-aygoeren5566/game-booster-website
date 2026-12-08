@@ -10,6 +10,13 @@ const SPIELE=[
   ["Arcane – Rob Run",[["Tag","4,49 €"],["3 Tage","8,99 €"],["7 Tage","19,99 €"],["30 Tage","38,99 €"]],"Windows 10 & Windows 11","online"],
   ["Ghost – Rob Run",[["Tag","3,99 €"],["7 Tage","15,49 €"],["30 Tage","28,99 €"]],"Windows 10 & Windows 11","online"],
  ]},
+ {spiel:"Fortnite", produkte:[
+  ["Fecurity – Fortnite",[["Tag","8,99 €"],["7 Tage","33,49 €"],["30 Tage","71,99 €"]],"Windows 10 & Windows 11","update","FECFN"],
+  ["Ancient – Fortnite",[["Tag","4,49 €"],["7 Tage","22,49 €"],["30 Tage","44,49 €"]],"Windows 10 & Windows 11","update","ANCFN"],
+  ["Dullwave – Fortnite",[["Tag","5,99 €"],["3 Tage","11,49 €"],["7 Tage","19,99 €"],["30 Tage","38,99 €"]],"Windows 10 & Windows 11","update","DWFN"],
+  ["Arcane – Fortnite",[["Tag","5,99 €"],["3 Tage","13,49 €"],["7 Tage","22,49 €"],["30 Tage","44,49 €"]],"Windows 10 & Windows 11","update","ARCFNITE"],
+  ["Ghost – Fortnite",[["Tag","4,49 €"],["7 Tage","13,99 €"],["30 Tage","24,99 €"]],"Windows 10 & Windows 11","update","GHSFNE1D"],
+ ]},
 ];
 const ICON={
  online:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.9 8.2l2 2 4.2-4.3" fill="none" stroke="#173d28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -48,7 +55,7 @@ function zeichnen(){
 zeichnen();
 // Automatisch vom Status-Waechter (tools/ezmod_status.py) aktualisiert
 fetch("status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
-  SPIELE.forEach(g=>g.produkte.forEach(p=>{if(j.produkte[p[0]])p[3]=j.produkte[p[0]]}));
+  SPIELE.forEach(g=>g.produkte.forEach(p=>{if(j.produkte[p[0]])p[3]=j.produkte[p[0]];else if(p[4]&&j.alle&&j.alle[p[4]])p[3]=j.alle[p[4]]}));
   document.getElementById("stand").textContent="Zuletzt geprüft: "+j.geprueft;
   zeichnen();
 }).catch(()=>{});
