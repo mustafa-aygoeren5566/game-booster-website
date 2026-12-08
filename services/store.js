@@ -147,7 +147,7 @@ function karten(){
    `<a class="pc" href="#${encodeURIComponent(katAkt)}/${encodeURIComponent(name)}"><div class="pc-bild" style="--c2:${sp[2]}55"><b>${name.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"")}<i>Rob Run</i></b></div>
     <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3><span class="pc-ok">● UNDETECTED</span></div>
     <div class="pc-unten"><div class="pc-preis">AB <span>${w==="$"?"$"+preis.toFixed(2):preis.toFixed(2).replace(".",",")+" €"}</span></div>
-    <span class="pc-kauf">🛍 Jetzt kaufen</span></div></div></a>`).join("");
+    <span class="pc-kauf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Buy Now</span></div></div></a>`).join("");
 }
 function ansicht(){
   const [h1,h2]=location.hash.slice(1).split("/").map(decodeURIComponent);
