@@ -183,7 +183,7 @@ const buchst=[...new Set(SPIELE.map(s=>s[0][0].toUpperCase()))].sort();
 });
 function zeigen(){
   const such=q.value.trim().toLowerCase();
-  [...filter.children].forEach(x=>x.classList.toggle("akt",!such&&x.dataset.b===aktiv));
+  [...filter.children].forEach(x=>x.classList.toggle("akt",x.dataset.b===aktiv));
   const liste=SPIELE.filter(s=>such?s[0].toLowerCase().includes(such):aktiv==="beliebt"?s[3]:s[0][0].toUpperCase()===aktiv);
   raster.innerHTML=liste.length?liste.map(([n,c1,c2,,t])=>
     `<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="#" onclick="produkte('${n}');return false">
