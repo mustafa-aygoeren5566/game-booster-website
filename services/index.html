@@ -3,7 +3,7 @@
 <head>
 <base href="/">
 <link rel="preload" as="image" href="/bilder/hero.webp" fetchpriority="high">
-<link rel="preload" as="script" href="/store.js?v=73">
+<link rel="preload" as="script" href="/store.js?v=74">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Store – Game Booster Services</title>
@@ -123,7 +123,7 @@ html{scrollbar-width:thin;scrollbar-color:#ff8a3d transparent}::-webkit-scrollba
 .pk-leiste{background:#2a2b33;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-radius:0 0 10px 10px}
 .pk-anz{background:var(--bg);border-radius:14px;padding:6px 12px;font-size:11px;font-weight:900;letter-spacing:.5px}
 .pk-zu{border:0;background:linear-gradient(90deg,var(--gelb),var(--orange));color:#1c1d26;font-weight:800;font-size:11px;padding:7px 12px;border-radius:5px;cursor:pointer}
-.pk-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,372px));gap:26px;padding:26px 0}
+.pk-raster{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:26px 0}
 .sort{position:relative}.glk{position:relative;overflow:hidden;isolation:isolate}.glk-fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.sort-menu{display:none;position:absolute;right:0;top:38px;background:#2a2b33;border-radius:10px;min-width:220px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.5);overflow:hidden}
 .sort-menu.offen{display:block}.sort-menu button{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:var(--text);font:inherit;font-weight:600;padding:14px 18px;cursor:pointer;text-align:left;border-bottom:1px solid #33343d}
 .sort-menu button:hover{background:#33343d}.sort-menu i{width:14px;height:14px;border:1px solid var(--grau);border-radius:50%}.sort-menu .akt{font-weight:900}.sort-menu .akt i{border:0}.sort-menu .akt i:before{content:"✓"}
@@ -153,6 +153,7 @@ html{scrollbar-width:thin;scrollbar-color:#ff8a3d transparent}::-webkit-scrollba
 .feat div{background:var(--bg3);border-radius:8px}.feat h3{padding:22px 24px;border-bottom:1px solid var(--rand);font-size:19px}
 .feat ul{list-style:none;padding:18px 24px}.feat li{padding:5px 0}.feat li:before{content:"✓";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#36d27a;color:var(--bg);font-size:10px;font-weight:900;margin-right:10px}
 @media(max-width:1100px){.pd-box,.feat{grid-template-columns:1fr}.plaene{grid-template-columns:1fr}}
+@media(max-width:1300px){.pk-raster{grid-template-columns:repeat(3,1fr)}}@media(max-width:980px){.pk-raster{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.pk-raster{grid-template-columns:1fr}}
 .pc{background:var(--bg3);border-radius:8px;overflow:hidden;border:2px solid transparent;transition:border-color .15s}
 .pc:hover{border-color:var(--orange)}
 .pc-bild{position:relative;height:230px;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,var(--c2),transparent 60%),#111;overflow:hidden}
@@ -237,7 +238,7 @@ html{scrollbar-width:thin;scrollbar-color:#ff8a3d transparent}::-webkit-scrollba
 </div>
 <div class="w unten"><span>© 2026 Game Booster</span><a href="#" class="hoch" aria-label="Nach oben"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></a><b class="marke-f"><span class="c">©</span> GAMEBOOSTER</b></div></footer>
 
-<script src="/store.js?v=73"></script>
+<script src="/store.js?v=74"></script>
 <script src="/kartenfx.js?v=2"></script>
 <script src="/glknopf.js?v=3"></script>
 <script src="/auswahl.js?v=1"></script>

@@ -9,6 +9,8 @@ const SPIELE=[
   ["Pussycat – Rob Run",[["Tag","4,67 €"],["7 Tage","18,55 €"],["30 Tage","30,59 €"]],"Windows 10 & Windows 11","online"],
   ["Arcane – Rob Run",[["Tag","4,49 €"],["3 Tage","8,99 €"],["7 Tage","19,99 €"],["30 Tage","38,99 €"]],"Windows 10 & Windows 11","online"],
   ["Ghost – Rob Run",[["Tag","3,99 €"],["7 Tage","15,49 €"],["30 Tage","28,99 €"]],"Windows 10 & Windows 11","online"],
+  ["Phoenix Internal – Rob Run",[["Tag","3,99 €"],["7 Tage","13,49 €"],["30 Tage","26,99 €"]],"Windows 10 & Windows 11","online"],
+  ["Phoenix External – Rob Run",[["Tag","3,49 €"],["7 Tage","12,49 €"],["30 Tage","25,49 €"]],"Windows 10 & Windows 11","online"],
  ]},
  {spiel:"Fortnite", produkte:[
   ["Fecurity – Fortnite",[["Tag","8,99 €"],["7 Tage","33,49 €"],["30 Tage","71,99 €"]],"Windows 10 & Windows 11","update","FECFN"],
