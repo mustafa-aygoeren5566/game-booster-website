@@ -8,7 +8,7 @@ const SPIELE=[
   ["Dullwave – Rob Run",[["Tag","4,67 €"],["3 Tage","8,68 €"],["7 Tage","16,72 €"],["30 Tage","28,76 €"]],"Windows 10 & Windows 11","online"],
   ["Pussycat – Rob Run",[["Tag","4,67 €"],["7 Tage","18,55 €"],["30 Tage","30,59 €"]],"Windows 10 & Windows 11","online"],
   ["Arcane – Rob Run",[["Tag","3,68 €"],["3 Tage","7,37 €"],["7 Tage","16,59 €"],["30 Tage","32,26 €"]],"Windows 10 & Windows 11","online"],
-  ["Ghost – Rob Run",[["Tag","3,23 €"],["7 Tage","13,83 €"],["30 Tage","23,05 €"]],"Windows 10 & Windows 11","online"],
+  ["Ghost – Rob Run",[["Tag","3,99 €"],["7 Tage","15,49 €"],["30 Tage","28,99 €"]],"Windows 10 & Windows 11","online"],
  ]},
 ];
 const ICON={
