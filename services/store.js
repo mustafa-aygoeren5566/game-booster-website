@@ -39,7 +39,7 @@ const PRODUKTE={"Rob Run":[
  ["Ancient – Rob Run",4.22,"€"],
  ["Dullwave – Rob Run",4.67,"€"],
  ["Pussycat – Rob Run",4.67,"€"],
- ["Arcane – Rob Run",3.67,"€"],
+ ["Arcane – Rob Run",3.68,"€"],
  ["Ghost – Rob Run",3.30,"€"],
 ]};
 const DC="https://discord.gg/rfyZmTQSS7";
@@ -85,7 +85,7 @@ const DETAILS={
    "Configurations":["Enter a configuration name","Create a new config","Import config","Save config","Load config","Delete config","Export config"]},
   plaene:[["1 Tag",4.22],["7 Tage",15.79,1],["30 Tage",30.59]],
   chips:["Unterstützt Windows 10/11","Unterstützt Intel & AMD","Undetected & sicher","Unterstützt Steam"]},
- "Arcane – Rob Run":{karte:"bilder/arcane/banner-v2.webp",bilder:["bilder/arcane/banner-v2.webp",...[1,2,3,4].map(i=>`bilder/arcane/${i}.png`)],plaene:[["1 Tag",3.67],["3 Tage",7.36],["7 Tage",16.57,1],["30 Tage",32.23]],
+ "Arcane – Rob Run":{karte:"bilder/arcane/banner-v2.webp",bilder:["bilder/arcane/banner-v2.webp",...[1,2,3,4].map(i=>`bilder/arcane/${i}.png`)],plaene:[["1 Tag",3.68],["3 Tage",7.37],["7 Tage",16.59,1],["30 Tage",32.26]],
   chips:["Fenster/Randlos (Stream Proof)","Unterstützt Steam","Unterstützt Intel & AMD","Windows 10 & 11 x64"],
   features:{
    "Aimbot":["Weapon Categories (General, Pistols, Assault Rifles, Other)","Enable","Keybind","Force Aim Key","In Scope","Lock Target","Shift to Head","Max Distance","Target Switch Delay","Humanization System (Strength)","Ignore Dead","Ignore in Vehicle","Ignore Knocked","Target (Police, Robbers, Civilians, NPCs)","Bone Selection Method (Selected Bones, Closest Bone)","Target Bones (Head, Neck, Body, Pelvis)","Activation (Hold, Always)","Prediction (Strength)","Prediction Cross (Crosshair Size)","Adaptive FOV","Draw FOV Border (Thickness)","Draw FOV Background","Draw Locked Target","FOV Size","Smoothness"],
