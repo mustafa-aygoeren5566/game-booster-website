@@ -3,10 +3,10 @@
 // Status: online | update | test | offline  (Anbieter-Produkte werden vom Status-Waechter ueber status.json ueberschrieben)
 const SPIELE=[
  {spiel:"Rob Run", produkte:[
-  ["Fecurity – Rob Run",[["Tag","4,67 €"],["7 Tage","15,79 €"],["30 Tage","30,59 €"]],"Windows 10 & Windows 11","online"],
-  ["Ancient – Rob Run",[["Tag","4,22 €"],["7 Tage","15,79 €"],["30 Tage","30,59 €"]],"Windows 10 & Windows 11","online"],
-  ["Dullwave – Rob Run",[["Tag","4,67 €"],["3 Tage","8,68 €"],["7 Tage","16,72 €"],["30 Tage","28,76 €"]],"Windows 10 & Windows 11","online"],
-  ["Pussycat – Rob Run",[["Tag","4,67 €"],["7 Tage","18,55 €"],["30 Tage","30,59 €"]],"Windows 10 & Windows 11","online"],
+  ["Fecurity – Rob Run",[["Tag","5,99 €"],["7 Tage","18,99 €"],["30 Tage","36,99 €"]],"Windows 10 & Windows 11","online"],
+  ["Ancient – Rob Run",[["Tag","5,49 €"],["7 Tage","18,99 €"],["30 Tage","36,99 €"]],"Windows 10 & Windows 11","online"],
+  ["Dullwave – Rob Run",[["Tag","5,99 €"],["3 Tage","10,49 €"],["7 Tage","20,49 €"],["30 Tage","34,99 €"]],"Windows 10 & Windows 11","online"],
+  ["Pussycat – Rob Run",[["Tag","5,99 €"],["7 Tage","22,49 €"],["30 Tage","36,99 €"]],"Windows 10 & Windows 11","online"],
   ["Arcane – Rob Run",[["Tag","4,49 €"],["3 Tage","8,99 €"],["7 Tage","19,99 €"],["30 Tage","38,99 €"]],"Windows 10 & Windows 11","online"],
   ["Ghost – Rob Run",[["Tag","3,99 €"],["7 Tage","15,49 €"],["30 Tage","28,99 €"]],"Windows 10 & Windows 11","online"],
   ["Phoenix Internal – Rob Run",[["Tag","3,99 €"],["7 Tage","13,49 €"],["30 Tage","26,99 €"]],"Windows 10 & Windows 11","online"],
