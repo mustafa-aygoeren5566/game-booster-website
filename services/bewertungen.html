@@ -30,13 +30,13 @@
 .bw-check{color:#4ade80;font-size:12px;margin-left:auto}
 .bw-item p{margin:6px 0 0;color:#c4c7d0;line-height:1.6;font-size:14.5px}
 .bw-leer{color:#8b8e9c;padding:8px 0}.bw-leer b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
-.bw-form{display:none;background:#2d2e36;border-radius:12px;padding:22px;margin-bottom:30px}.bw-form.auf{display:block}
+.bw-form{display:none;background:#2d2e36;border-radius:12px;padding:22px;margin-top:24px}.bw-form.auf{display:block}
 .bw-form label{display:block;font-size:12px;color:#8b8e9c;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px}.bw-form label:first-child{margin-top:0}
 .bw-form input,.bw-form textarea{width:100%;box-sizing:border-box;background:#23242b;border:1px solid #3a3b46;border-radius:8px;padding:11px 12px;color:#fff;font:inherit;font-size:14px}.bw-form input:focus,.bw-form textarea:focus{outline:0;border-color:#ff7a1a}
 .bw-form textarea{min-height:100px;resize:vertical}
 .wahl{display:flex;gap:4px}.wahl button{background:none;border:0;padding:2px;cursor:pointer;color:#4a4b56}.wahl button svg{width:28px;height:28px}.wahl button.an{color:#ff8a3d}
 .bw-msg{font-size:13px;margin-top:10px}.bw-msg.f{color:#f87171}.bw-msg.o{color:#4ade80}
-.bw-zeile{display:flex;gap:10px;margin-top:16px}.bw-zeile .bw-knopf{width:auto;padding:11px 22px}.bw-ab{background:none;border:0;color:#8b8e9c;cursor:pointer;font:inherit}
+.bw-zeile{display:flex;gap:10px;margin-top:16px}.bw-zeile .bw-knopf{width:auto;padding:11px 22px;border:1.5px solid #ff7a1a}.bw-ab{background:transparent;border:1.5px solid #4a4b56;border-radius:8px;padding:11px 22px;color:#c4c7d0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;transition:border-color .2s,color .2s}.bw-ab:hover{border-color:#8b8e9c;color:#fff}
 </style>
 <h1>Bewertungen</h1>
 <p>Was Käufer über uns sagen.</p>
@@ -50,6 +50,7 @@
 <div class="bw-hinweis">Nur mit bezahlter Bestellnummer – jede Bestellung kann einmal bewertet werden.</div>
 </aside>
 <section>
+<div class="bw-liste" id="liste"><div class="bw-leer"><b>Noch keine Bewertungen</b>Nach deinem Kauf kannst du hier als Erster bewerten.</div></div>
 <form class="bw-form" id="form">
 <label>Bestellnummer</label><input id="f-nr" placeholder="GB-…" autocomplete="off" required>
 <label>Bewertung</label><div class="wahl" id="wahl"></div>
@@ -58,7 +59,6 @@
 <div class="bw-zeile"><button class="bw-knopf" type="submit">Absenden</button><button class="bw-ab" type="button" id="abbruch">Abbrechen</button></div>
 <div class="bw-msg" id="msg"></div>
 </form>
-<div class="bw-liste" id="liste"><div class="bw-leer"><b>Noch keine Bewertungen</b>Nach deinem Kauf kannst du hier als Erster bewerten.</div></div>
 </section>
 </div>
 </main>
