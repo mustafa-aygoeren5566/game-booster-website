@@ -132,10 +132,10 @@ function detail(kat,name){
   const sp=SPIELE.find(s=>s[0]===kat), pr=(PRODUKTE[kat]||[]).find(x=>x[0]===name);
   if(!pr)return false;
   const [,preis,w]=pr, d=DETAILS[name]||{}, pl=d.plaene||[["Ab",preis]];
-  let wahl=0, menge=1, bild=-1; const bl=d.bilder||[];
+  let wahl=0, menge=1, bild=d.karte?0:-1; const bl=d.bilder||[];
   const el=document.getElementById("pd");
   const malen=()=>{el.innerHTML=`<div class="pd-box"><div><div class="pd-bild" style="--c2:${sp[2]}55">${bild<0?`<b>${kurz(name)}<i>${kat}</i></b>`:`<img src="${bl[bild]}" alt="${name} Bild ${bild+1}">`}</div>
-   ${bl.length?`<div class="thumbs"><button data-b="-1" class="${bild<0?"akt":""}">${kurz(name).toUpperCase()}</button>${bl.map((u,i)=>`<button data-b="${i}" class="${i===bild?"akt":""}" style="background-image:url('${u}')"></button>`).join("")}</div>`:""}</div>
+   ${bl.length?`<div class="thumbs">${d.karte?"":`<button data-b="-1" class="${bild<0?"akt":""}">${kurz(name).toUpperCase()}</button>`}${bl.map((u,i)=>`<button data-b="${i}" class="${i===bild?"akt":""}" style="background-image:url('${u}')"></button>`).join("")}</div>`:""}</div>
    <div><h1>${name}</h1><div class="pd-tags"><span><svg viewBox="0 0 16 16" fill="var(--orange)"><path d="M8 1.2 14.6 4.6 8 8 1.4 4.6z"/><path d="M3.2 7.4 8 9.9l4.8-2.5 1.8.9L8 11.7 1.4 8.3z" opacity=".85"/><path d="M3.2 10.9 8 13.4l4.8-2.5 1.8.9L8 15.2 1.4 11.8z" opacity=".7"/></svg>${kat.toUpperCase()}</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--orange)"/><path d="M4.9 8.2l2 2 4.2-4.3" fill="none" stroke="#2a2b33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SOFORT-LIEFERUNG</span><span class="gr"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.9 8.2l2 2 4.2-4.3" fill="none" stroke="#173d28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span></div>
    <div class="pd-preis">${geld(pl[wahl][1]*menge,w)}</div>
    <div class="menge"><button data-m="-1">−</button><span>${menge}</span><button data-m="1">+</button></div>
@@ -159,14 +159,31 @@ function karten(){
   if(sortArt==="ab")pr.sort((a,b)=>b[1]-a[1]);
   document.getElementById("sort-menu").innerHTML=SORT.map(([k,t])=>`<button data-k="${k}" class="${k===sortArt?"akt":""}"><i></i>${t}</button>`).join("");
   document.getElementById("pk-raster").innerHTML=pr.map(([name,preis,w])=>
-   `<a class="pc" href="#${encodeURIComponent(katAkt)}/${encodeURIComponent(name)}"><div class="pc-bild${(DETAILS[name]||{}).karte?" foto":""}" style="--c2:${sp[2]}55${(DETAILS[name]||{}).karte?`;background-image:url(${DETAILS[name].karte})`:""}"><b>${name.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"")}<i>Rob Run</i></b></div>
+   `<a class="pc" href="${prodUrl(name)}"><div class="pc-bild${(DETAILS[name]||{}).karte?" foto":""}" style="--c2:${sp[2]}55${(DETAILS[name]||{}).karte?`;background-image:url(${DETAILS[name].karte})`:""}"><b>${name.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"")}<i>Rob Run</i></b></div>
     <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3><span class="pc-ok"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#0d2e1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span></div>
     <div class="pc-unten"><div class="pc-preis">AB <span>${w==="$"?"$"+preis.toFixed(2):preis.toFixed(2).replace(".",",")+" €"}</span></div>
     <span class="pc-kauf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Buy Now</span></div></div></a>`).join("");
 }
+// Saubere Adressen: /store/category/1-rob-run/ und /store/product/fecurity-rob-run/
+function slug(t){return t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function katUrl(n){return "/store/category/"+(SPIELE.findIndex(s=>s[0]===n)+1)+"-"+slug(n)+"/"}
+function prodUrl(p){return "/store/product/"+slug(p)+"/"}
+function ausPfad(){
+  // alte #-Links weiter unterstuetzen und auf die neue Adresse umschreiben
+  if(location.hash.length>1){const [h1,h2]=location.hash.slice(1).split("/").map(decodeURIComponent);
+    if(SPIELE.some(s=>s[0]===h1))history.replaceState(null,"",h2?prodUrl(h2):katUrl(h1));}
+  const m=location.pathname.match(/^\/store\/(category|product)\/([^/]+)\/?$/);
+  if(!m)return[null,null];
+  if(m[1]==="category"){const k=SPIELE.find(s=>katUrl(s[0])===location.pathname.replace(/\/?$/,"/"));return[k?k[0]:null,null]}
+  for(const [k,l] of Object.entries(PRODUKTE)){const p=l.find(x=>slug(x[0])===m[2]);if(p)return[k,p[0]]}
+  return[null,null];
+}
+function gehe(u){history.pushState(null,"",u);ansicht();scrollTo(0,0)}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="/store/"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();gehe(a.getAttribute("href"))});
+window.addEventListener("popstate",ansicht);
 function ansicht(){
-  const [h1,h2]=location.hash.slice(1).split("/").map(decodeURIComponent);
-  const n=SPIELE.some(s=>s[0]===h1)?h1:null;
+  const [h1,h2]=ausPfad();
+  const n=h1;
   const prod=n&&h2&&detail(n,h2)?h2:null;
   katAkt=n;
   document.getElementById("pk").classList.toggle("offen",!!n&&!prod);
@@ -176,19 +193,19 @@ function ansicht(){
   const kk=document.getElementById("kr-kat"), kp=document.getElementById("kr-prod");
   kk.hidden=!n; kp.hidden=!prod;
   kk.classList.toggle("stufe1",!!n); kp.classList.toggle("stufe2",!!prod);
-  if(n){kk.textContent=n;kk.href="#"+encodeURIComponent(n);
-    if(prod){kp.textContent=prod;kp.href=location.hash}
+  if(n){kk.textContent=n;kk.href=katUrl(n);
+    if(prod){kp.textContent=prod;kp.href=prodUrl(prod)}
     else{document.getElementById("pk-titel").textContent=n;
     document.getElementById("pk-anz").textContent=(PRODUKTE[n]||[]).length+" PRODUKTE";
     karten();}
     document.getElementById("krumen").scrollIntoView();}
 }
-function produkte(n){location.hash=encodeURIComponent(n)}
-document.getElementById("kr-store").onclick=e=>{e.preventDefault();history.pushState("",document.title,location.pathname);ansicht()};
+function produkte(n){gehe(katUrl(n))}
+document.getElementById("kr-store").onclick=e=>{e.preventDefault();gehe("/")};
 document.getElementById("sort-btn").onclick=e=>{e.stopPropagation();document.getElementById("sort-menu").classList.toggle("offen")};
 document.getElementById("sort-menu").onclick=e=>{const b=e.target.closest("button");if(b){sortArt=b.dataset.k;karten()}};
 document.addEventListener("click",()=>document.getElementById("sort-menu").classList.remove("offen"));
-window.addEventListener("hashchange",ansicht);
+window.addEventListener("hashchange",()=>{if(location.hash.length>1)ansicht()});
 const filter=document.getElementById("filter"), raster=document.getElementById("raster"), q=document.getElementById("q");
 let aktiv="beliebt";
 const buchst=[...new Set(SPIELE.map(s=>s[0][0].toUpperCase()))].sort();
@@ -201,7 +218,7 @@ function zeigen(){
   [...filter.children].forEach(x=>x.classList.toggle("akt",x.dataset.b===aktiv));
   const liste=SPIELE.filter(s=>such?s[0].toLowerCase().includes(such):aktiv==="beliebt"?s[3]:s[0][0].toUpperCase()===aktiv);
   raster.innerHTML=liste.length?liste.map(([n,c1,c2,,t])=>
-    `<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="#${encodeURIComponent(n)}">
+    `<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="${katUrl(n)}">
       ${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div>
       <div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div>
       <div class="titel">${n}</div><div class="name">${n}</div></a>`).join("")
@@ -210,15 +227,15 @@ function zeigen(){
 const qArt=document.getElementById("q-art");
 const qZiel=()=>qArt.value==="produkte"?"":qArt.value;
 q.oninput=()=>{if(!qZiel())zeigen()};
-q.onkeydown=e=>{if(e.key==="Enter"&&qZiel()){const v=q.value.trim();location.href=qZiel()+(v?"?q="+encodeURIComponent(v):"")}};
+q.onkeydown=e=>{if(e.key==="Enter"&&qZiel()){const v=q.value.trim();location.href="/"+qZiel()+(v?"?q="+encodeURIComponent(v):"")}};
 qArt.onchange=()=>{q.placeholder=qZiel()?qArt.options[qArt.selectedIndex].text+" suchen… (Enter)":"Suchen…";if(qZiel()&&q.value.trim())q.onkeydown({key:"Enter"});else{zeigen();q.focus()}};
 zeigen(); ansicht();
-fetch("status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+fetch("/status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
   const v=Object.entries(j.produkte),ok=v.filter(([,s])=>s==="online"||s==="test").length;
   document.getElementById("st-bars").innerHTML=v.map(([k,s])=>`<i class="${s}" title="${k}"></i>`).join("");
   document.getElementById("st-n").textContent=ok+"/"+v.length;
   document.getElementById("st-pill").title=ok+" von "+v.length+" Produkten verfügbar";
 }).catch(()=>{});
-const kachel=([n,c1,c2,,t])=>`<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="#${encodeURIComponent(n)}">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
+const kachel=([n,c1,c2,,t])=>`<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="${katUrl(n)}">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
 document.getElementById("alle").innerHTML=SPIELE.map(kachel).join("");
 document.getElementById("fliste").innerHTML=SPIELE.map(s=>`<li>${s[0]} Booster</li>`).join("");

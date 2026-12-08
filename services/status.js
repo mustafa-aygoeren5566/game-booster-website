@@ -42,7 +42,7 @@ function zeichnen(){
       <div class="preise">${pr.map(([t,p])=>`<span>${p} ${t}</span>`).join("")}</div>
       <div class="os"><small>Unterstützt:</small>${os}</div>
       <div class="st s-${s}">${ICON[s]}${TXT[s]}</div>
-      <a class="kauf${s==="online"||s==="test"?"":" aus"}" href="./#${encodeURIComponent(sp.spiel)}/${encodeURIComponent(n)}">${s==="online"||s==="test"?"Jetzt kaufen":"Nicht verfügbar"}</a></div>`).join("")
+      <a class="kauf${s==="online"||s==="test"?"":" aus"}" href="/store/product/${n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}/">${s==="online"||s==="test"?"Jetzt kaufen":"Nicht verfügbar"}</a></div>`).join("")
   }</div></div>`).join(""):`<div class="leer">${w.length?"Nichts gefunden für „"+stQ.value.trim()+"“.":"Keine Spiele unter diesem Buchstaben."}</div>`;
 }
 zeichnen();
