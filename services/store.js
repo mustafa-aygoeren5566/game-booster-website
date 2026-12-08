@@ -106,6 +106,15 @@ const DETAILS={
    "Aimbot":["Vectored Aim","Silent Aim","Movement Prediction","Spread Prediction","No Spread (Silent Aim)","At Shoot","Visible Only","Enemy Only","Vertical Aim Speed","Horizontal Aim Speed","FOV","Target Switch Delay","Nearest Coefficient","Maximum Distance","Ignore Knocked","Include NPCs","Aim Keys","Toggle Key","Hitbox Priority Key","Hitbox Priorities","Hand Aim Point"],
    "Visuals":["Enemy Only","Box","Box Outline","Skeleton","Skeleton Thickness","Maximum Distance","Maximum Corpse Distance","Corpses ESP","Nickname","Distance","Held Item","Aiming at You","Reloading Tag","Role Visibility Colors","Enemy / Team ESP Colors","Player Glow","Players Chams","Projectile ESP","NPC ESP","Objects ESP","Items ESP","Cars ESP","Bases ESP"],
    "Misc":["Invisible Opacity","No-Recoil","Auto Pistol","Triggerbot","Radar","HUD","Player List","Free Camera","Screen Protection","Skin Changer"]}}
+ "Ghost – Rob Run":{chips:["Unterstützt Steam","Unterstützt Intel & AMD","Grafikkarte Nvidia & AMD","Windows 10 & 11"],bilder:[1,2,3,4,5,6,7].map(i=>`bilder/ghost/${i}.webp`),
+  features:{"Aimbot":["Aim Method & Hitbox","Target Priority","Field of View","Smooth","Target Lock","Prediction","Team Check","Ignore Knocked","Max Distance"],
+   "Humanize":["Jitter","Deadzone","Reaction Min/Max","Max Speed"],
+   "Visuals":["Box","Chams","Skeleton","Name","Distance","Weapon","Role","Armor","Clan Tag","Snapline","View Direction","Offscreen Arrows","Profile Cop/Robber/Civilian"],
+   "Radar":["Draw Outline & Background","View Direction","Point Style","Size, Max Distance, Zoom"],
+   "Loot":["Icons","Weapons","Ammo","Armor","Meds","Keys","Valuables","Grenades","Item-Filter mit Wert"],
+   "World":["Vehicle ESP (Typ, Distanz, Speed, Ladung, Besitzer)","Container, Taschen, Cargo","Cash, Kameras, Tracer","Basen, Schutzblöcke, Lager, Werkbänke","Geldwäsche, Kryptofarmen, Safes"],
+   "Misc":["Waffen- & Charakter-Skinchanger","Anti-Flash","Fast Loot & Fast Cash","Auto-Pickup per Filter","No Visual Recoil, Shake, Spread","No Fog"],
+   "Settings":["Configs (Export/Import)","Watermark","Bind-Anzeige","Hide from Capture","Combat Mode","Crosshair","VSync, High Performance","Menü-Taste & DPI"]}},
 };
 const geld=(p,w)=>w==="$"?"$"+p.toFixed(2):p.toFixed(2).replace(".",",")+" €";
 const kurz=n=>n.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"");
