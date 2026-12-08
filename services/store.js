@@ -39,7 +39,7 @@ const PRODUKTE={"Rob Run":[
  ["Ancient – Rob Run",4.22,"€"],
  ["Dullwave – Rob Run",4.67,"€"],
  ["Pussycat – Rob Run",4.67,"€"],
- ["Arcane – Rob Run",4.67,"€"],
+ ["Arcane – Rob Run",3.67,"€"],
  ["Ghost – Rob Run",3.30,"€"],
 ]};
 const DC="https://discord.gg/rfyZmTQSS7";
@@ -85,7 +85,22 @@ const DETAILS={
    "Configurations":["Enter a configuration name","Create a new config","Import config","Save config","Load config","Delete config","Export config"]},
   plaene:[["1 Tag",4.22],["7 Tage",15.79,1],["30 Tage",30.59]],
   chips:["Unterstützt Windows 10/11","Unterstützt Intel & AMD","Undetected & sicher","Unterstützt Steam"]},
- "Fecurity – Rob Run":{bilder:[1,2,3,4].map(i=>`bilder/fecurity/${i}.webp`),plaene:[["1 Tag",4.67],["7 Tage",15.79,1],["30 Tage",30.59]],
+ "Arcane – Rob Run":{bilder:[1,2,3,4].map(i=>`bilder/arcane/${i}.png`),plaene:[["1 Tag",3.67],["3 Tage",7.36],["7 Tage",16.57,1],["30 Tage",32.23]],
+  chips:["Fenster/Randlos (Stream Proof)","Unterstützt Steam","Unterstützt Intel & AMD","Windows 10 & 11 x64"],
+  features:{
+   "Aimbot":["Weapon Categories (General, Pistols, Assault Rifles, Other)","Enable","Keybind","Force Aim Key","In Scope","Lock Target","Shift to Head","Max Distance","Target Switch Delay","Humanization System (Strength)","Ignore Dead","Ignore in Vehicle","Ignore Knocked","Target (Police, Robbers, Civilians, NPCs)","Bone Selection Method (Selected Bones, Closest Bone)","Target Bones (Head, Neck, Body, Pelvis)","Activation (Hold, Always)","Prediction (Strength)","Prediction Cross (Crosshair Size)","Adaptive FOV","Draw FOV Border (Thickness)","Draw FOV Background","Draw Locked Target","FOV Size","Smoothness"],
+   "Players ESP":["Categories (Police, Robbers, Civilians)","Enable","ESP Preview","ESP Style (No Background, With Background)","Max Distance","Bounding Box (2D, 3D, Box, Corners)","Box Height","Box Width","Fill Box (Solid, Gradient)","Skeleton (Thickness, Head Circle, Distance Fade)","Line to Enemy (Color, Position)","Hide Dead","Hide Team","Team Colors (Box Color, Skeleton Color)","Hide Knocked","Knocked Colors (Box Color, Skeleton Color)","Name","Clan Tag","Role","Held Item","Armor","State","Health","In Vehicle","Vehicle Colors (Box Color, Skeleton Color)","Distance","ID"],
+   "NPC ESP":["Enable","ESP Preview","ESP Style (No Background, With Background)","Max Distance","Hide Dead","Bounding Box (2D, 3D, Box, Corners)","Name","State","Distance"],
+   "Vehicle ESP":["Enable","ESP Style (No Background, With Background)","Max Distance","Only Occupied","Hide Own Vehicle","Hide Vehicle I Am In","Bounding Box (2D, 3D, Box, Corners)","Front Face (Fill)","Fill Box (Solid, Gradient)","Line to Vehicle (Color, Position)","Vehicle Name","Distance","Owner","Driver","Speed","Status"],
+   "Camera ESP":["Enable","Max Distance","Distance","Hide Broken","Colors (Normal Camera, Broken Camera, Alarm)","View Zone (Fill)"],
+   "Items ESP":["Enable","Max Distance","Distance","Hide Empty","Objects (Loot, Loot Points, Cargo, Cash Chargers)","Loot Categories (Weapons, Ammo, Armor, Equipment)"],
+   "Radar":["Enable","Distance Rings","FOV Cone","Scale by Distance","Zoom","Size","Transparency","Entities (Police, Robbers, Civilians, NPCs)","Max Distance","Show on Rim"],
+   "Offscreen Arrows":["Enable","Range","Size","Max Distance"],
+   "Misc":["No Recoil","No Sway","No Spread"],
+   "Battle Mode":["Keybind","Show Indicator","Compact Info","Hide Dead","Hide Radar","Hide Off-Screen","Hide (Police, Robbers, Others, Vehicles)"],
+   "Settings":["Menu Key","Unload Key","DPI Scale (100%, 125%, 150%)","VSync","FPS Limit","Theme (Dark, Light)","Watermark","Layout (Two Columns, One Column)","Language (English, Russian, Chinese)"],
+   "Configurations":["Create New","Launch","Save","Edit Name","Remove"]}},
+ "Fecurity – Rob Run":{karte:"bilder/fecurity/banner.webp",bilder:["bilder/fecurity/banner.webp",...[1,2,3,4].map(i=>`bilder/fecurity/${i}.webp`)],plaene:[["1 Tag",4.67],["7 Tage",15.79,1],["30 Tage",30.59]],
   chips:["Unterstützt Windows 10/11","Unterstützt Intel & AMD","Undetected & sicher","Unterstützt Steam"],
   features:{
    "Aimbot":["Vectored Aim","Silent Aim","Movement Prediction","Spread Prediction","No Spread (Silent Aim)","At Shoot","Visible Only","Enemy Only","Vertical Aim Speed","Horizontal Aim Speed","FOV","Target Switch Delay","Nearest Coefficient","Maximum Distance","Ignore Knocked","Include NPCs","Aim Keys","Toggle Key","Hitbox Priority Key","Hitbox Priorities","Hand Aim Point"],
@@ -144,8 +159,8 @@ function karten(){
   if(sortArt==="ab")pr.sort((a,b)=>b[1]-a[1]);
   document.getElementById("sort-menu").innerHTML=SORT.map(([k,t])=>`<button data-k="${k}" class="${k===sortArt?"akt":""}"><i></i>${t}</button>`).join("");
   document.getElementById("pk-raster").innerHTML=pr.map(([name,preis,w])=>
-   `<a class="pc" href="#${encodeURIComponent(katAkt)}/${encodeURIComponent(name)}"><div class="pc-bild" style="--c2:${sp[2]}55"><b>${name.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"")}<i>Rob Run</i></b></div>
-    <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3><span class="pc-ok">● UNDETECTED</span></div>
+   `<a class="pc" href="#${encodeURIComponent(katAkt)}/${encodeURIComponent(name)}"><div class="pc-bild${(DETAILS[name]||{}).karte?" foto":""}" style="--c2:${sp[2]}55${(DETAILS[name]||{}).karte?`;background-image:url(${DETAILS[name].karte})`:""}"><b>${name.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"")}<i>Rob Run</i></b></div>
+    <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3><span class="pc-ok"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#0d2e1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span></div>
     <div class="pc-unten"><div class="pc-preis">AB <span>${w==="$"?"$"+preis.toFixed(2):preis.toFixed(2).replace(".",",")+" €"}</span></div>
     <span class="pc-kauf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Buy Now</span></div></div></a>`).join("");
 }
@@ -192,7 +207,12 @@ function zeigen(){
       <div class="titel">${n}</div><div class="name">${n}</div></a>`).join("")
     :`<div class="leer">Kein Spiel gefunden.</div>`;
 }
-q.oninput=zeigen; zeigen(); ansicht();
+const qArt=document.getElementById("q-art");
+const qZiel=()=>qArt.value==="produkte"?"":qArt.value;
+q.oninput=()=>{if(!qZiel())zeigen()};
+q.onkeydown=e=>{if(e.key==="Enter"&&qZiel()){const v=q.value.trim();location.href=qZiel()+(v?"?q="+encodeURIComponent(v):"")}};
+qArt.onchange=()=>{q.placeholder=qZiel()?qArt.options[qArt.selectedIndex].text+" suchen… (Enter)":"Suchen…";if(qZiel()&&q.value.trim())q.onkeydown({key:"Enter"});else{zeigen();q.focus()}};
+zeigen(); ansicht();
 fetch("status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
   const v=Object.entries(j.produkte),ok=v.filter(([,s])=>s==="online"||s==="test").length;
   document.getElementById("st-bars").innerHTML=v.map(([k,s])=>`<i class="${s}" title="${k}"></i>`).join("");

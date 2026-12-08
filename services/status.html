@@ -44,6 +44,7 @@ a:hover{text-decoration:none}
 .stand{padding:14px 26px 22px;color:var(--grau);font-size:12px}
 @media(max-width:1000px){.zeile{grid-template-columns:1fr 1fr}.preise{justify-content:flex-start}.os{text-align:left;border:0;padding:0}}
 @media(max-width:560px){.zeile{grid-template-columns:1fr}}
+.st-suche{margin:0 0 14px}.st-suche input{width:100%;max-width:460px;background:var(--bg2,#1a1a22);border:1px solid var(--rand,#2a2a35);border-radius:8px;color:inherit;padding:12px 14px;font:inherit;outline:0}
 </style>
 </head>
 <body>
@@ -52,6 +53,7 @@ a:hover{text-decoration:none}
   <nav class="krumen"><a href="./">Home</a><a href="./">Store</a><a href="status">Status</a></nav>
   <div class="box">
     <div class="kopfzeile"><h1>Status</h1><div class="leg" id="leg"></div></div>
+    <div class="st-suche"><input id="st-q" placeholder="Produkt oder Spiel suchen… z. B. rob run ancient" autocomplete="off"></div>
     <div class="filter" id="filter"></div>
     <div id="liste"></div>
     <div class="stand" id="stand"></div>

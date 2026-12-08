@@ -7,7 +7,7 @@ const SPIELE=[
   ["Ancient – Rob Run",[["Tag","3,22 €"],["7 Tage","13,79 €"],["30 Tage","27,59 €"]],"Windows 10 & Windows 11","online"],
   ["Dullwave – Rob Run",[["Tag","3,67 €"],["3 Tage","7,18 €"],["7 Tage","14,72 €"],["30 Tage","25,76 €"]],"Windows 10 & Windows 11","online"],
   ["Pussycat – Rob Run",[["Tag","3,67 €"],["7 Tage","16,55 €"],["30 Tage","27,59 €"]],"Windows 10 & Windows 11","online"],
-  ["Arcane – Rob Run",[["ab","3,67 €"]],"Windows 10 & Windows 11","online"],
+  ["Arcane – Rob Run",[["Tag","3,67 €"],["3 Tage","7,36 €"],["7 Tage","16,57 €"],["30 Tage","32,23 €"]],"Windows 10 & Windows 11","online"],
   ["Ghost – Rob Run",[["ab","2,30 €"]],"Windows 10 & Windows 11","online"],
  ]},
 ];
@@ -27,16 +27,23 @@ function knoepfe(){
   filter.innerHTML=["ALL",...b].map(x=>`<button data-b="${x}" class="${x===aktiv?"akt":""}">${x}</button>`).join("");
 }
 filter.onclick=e=>{const b=e.target.closest("button");if(b){aktiv=b.dataset.b;zeichnen()}};
+const stQ=document.getElementById("st-q");
+stQ.value=new URLSearchParams(location.search).get("q")||"";
+const norm=t=>t.toLowerCase().replace(/[–-]/g," ");
+stQ.oninput=()=>{history.replaceState(null,"",stQ.value.trim()?"?q="+encodeURIComponent(stQ.value.trim()):location.pathname);zeichnen()};
 function zeichnen(){
   knoepfe();
-  const g=SPIELE.filter(x=>aktiv==="ALL"||x.spiel[0].toUpperCase()===aktiv).sort((a,b)=>a.spiel.localeCompare(b.spiel));
+  const w=norm(stQ.value).split(/\s+/).filter(Boolean);
+  const passt=(sp,n)=>w.every(x=>norm(sp+" "+n).includes(x));
+  const g=(w.length?SPIELE.map(x=>({...x,produkte:x.produkte.filter(p=>passt(x.spiel,p[0]))})).filter(x=>x.produkte.length)
+    :SPIELE.filter(x=>aktiv==="ALL"||x.spiel[0].toUpperCase()===aktiv)).sort((a,b)=>a.spiel.localeCompare(b.spiel));
   document.getElementById("liste").innerHTML=g.length?g.map(sp=>`<div class="spiel"><h2>${sp.spiel}</h2><div class="liste">${
     sp.produkte.map(([n,pr,os,s])=>`<div class="zeile"><b>${n}</b>
       <div class="preise">${pr.map(([t,p])=>`<span>${p} ${t}</span>`).join("")}</div>
       <div class="os"><small>Unterstützt:</small>${os}</div>
       <div class="st s-${s}">${ICON[s]}${TXT[s]}</div>
       <a class="kauf${s==="online"||s==="test"?"":" aus"}" href="./#${encodeURIComponent(sp.spiel)}/${encodeURIComponent(n)}">${s==="online"||s==="test"?"Jetzt kaufen":"Nicht verfügbar"}</a></div>`).join("")
-  }</div></div>`).join(""):`<div class="leer">Keine Spiele unter diesem Buchstaben.</div>`;
+  }</div></div>`).join(""):`<div class="leer">${w.length?"Nichts gefunden für „"+stQ.value.trim()+"“.":"Keine Spiele unter diesem Buchstaben."}</div>`;
 }
 zeichnen();
 // Automatisch vom Status-Waechter (tools/ezmod_status.py) aktualisiert
