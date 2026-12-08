@@ -1,0 +1,33 @@
+name: Status-Waechter (ezMod Rob Run)
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # alle 3 Stunden
+  workflow_dispatch: {}       # zusaetzlich per Hand startbar
+
+permissions:
+  contents: write
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Status bei ezMod lesen
+        env:
+          EZMOD_TOKEN: ${{ secrets.EZMOD_TOKEN }}
+        run: python tools/ezmod_status.py
+      - name: Aenderung speichern
+        run: |
+          if git diff --quiet -- services/status.json; then
+            echo "Kein neuer Status."
+          else
+            git config user.name "status-waechter"
+            git config user.email "status-waechter@users.noreply.github.com"
+            git add services/status.json
+            git commit -m "Status: Rob Run aktualisiert"
+            git push
+          fi

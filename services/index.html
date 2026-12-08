@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store – Game Booster Services</title>
+<meta name="description" content="Game Booster, Game-VPN und Crosshair für deine Spiele – mehr FPS, weniger Ping.">
+<style>
+:root{--bg:#121216;--bg2:#18181e;--bg3:#1f1f26;--rand:#2a2a33;--text:#e9eaf2;--grau:#9a9cb0;--gelb:#ffd23f;--orange:#ff8a3d;--dc:#8b9cf7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal}
+h1,h2,h3,.pd-preis{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}
+/* kleine Grossbuchstaben-Labels: etwas groesser, Abstand, nicht ganz so fett -> lesbarer */
+.pd-tags span,.pd-chips span,.pc-ok,.pk-anz,.plan small,.krumen,.filter button{font-weight:700;letter-spacing:.04em}
+.pd-tags span,.pc-ok{font-size:12.5px}
+.pc-bild b,.k .titel{text-shadow:0 2px 6px rgba(0,0,0,.45)}
+a{color:inherit;text-decoration:none}
+.w{max-width:1570px;margin:0 auto;padding:0 24px}
+/* Kopf */
+.kopf{background:var(--bg2)}
+.kopf .w{display:flex;align-items:center;gap:26px;height:98px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;line-height:1;letter-spacing:.5px;font-style:italic}
+.logo svg{width:52px;height:52px}
+.logo small{display:block;font-size:13px;color:var(--gelb)}
+.online{display:flex;align-items:center;gap:8px;color:#36d27a;font-weight:800;font-size:18px;line-height:1}
+.online small{display:block;font-size:9px;color:var(--text)}
+.radar{width:30px;height:22px;color:#36d27a;overflow:visible}
+.radar .w1,.radar .w2{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;animation:funk 1.2s infinite}
+
+@keyframes funk{0%,49%{opacity:1}50%,100%{opacity:.15}}
+.btn-dc{background:var(--dc);color:#fff;font-weight:800;font-size:12px;padding:12px 16px;border-radius:6px;display:inline-flex;gap:7px;align-items:center;text-transform:uppercase}
+.btn-dc:hover{filter:brightness(1.1)}
+.rechts{margin-left:auto;display:flex;gap:16px;align-items:center;font-weight:700;font-size:13px}
+.pill{background:var(--rand);padding:10px 20px;border-radius:20px}
+.st-pill{display:inline-flex;align-items:center;gap:8px;color:#3ddc84;background:#173d28;padding:9px 16px;border-radius:20px}.st-pill:hover{filter:brightness(1.15)}
+.st-pill.upd{color:#ffb02e;background:rgba(255,176,46,.14)}.st-pill.upd .st-dot{background:#ffb02e;box-shadow:0 0 8px #ffb02e}
+.st-dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation:funk 1.6s infinite}
+.tk{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--gelb),var(--orange));color:#1c1d26}.tk:hover{filter:brightness(1.08)}
+/* Menue */
+.menu{background:var(--bg3)}
+.menu .w{display:flex;align-items:center;height:80px;gap:30px}
+.menu a{font-weight:600;display:flex;gap:8px;align-items:center}
+.menu a:hover,.menu a.akt{color:var(--gelb)}
+.ico{width:18px;height:18px;flex:none;color:var(--gelb)}.menu a .ico{color:#c9cad6}.menu a:hover .ico,.menu a.akt .ico{color:var(--gelb)}
+.krumen .rr{display:flex;gap:6px;align-items:center}.krumen .ico{width:15px;height:15px;color:var(--grau)}
+.suche .such{margin-left:16px;color:var(--grau)}.suche input{padding-left:10px!important}
+.suche{margin-left:auto;display:flex;align-items:center;background:var(--bg2);border-radius:8px;overflow:hidden}
+.suche input{background:none;border:0;color:var(--text);padding:14px 16px;width:240px;font:inherit;outline:0}
+.suche span{background:var(--rand);padding:14px 16px;font-weight:700;font-size:13px}
+/* Hero */
+.hero{position:relative;min-height:390px;display:flex;align-items:center;overflow:hidden;
+ background:radial-gradient(circle at 85% 40%,rgba(255,170,40,.55),transparent 45%),radial-gradient(circle at 70% 90%,rgba(255,120,40,.25),transparent 40%),linear-gradient(90deg,var(--bg) 35%,#1e1b16)}
+.hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.35) 1px,transparent 1.4px);background-size:6px 6px;mix-blend-mode:multiply;pointer-events:none}
+.hero h1{font-size:52px;line-height:1.15;font-weight:900}
+.hero h1 b{background:linear-gradient(90deg,var(--gelb),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:19px;max-width:500px;margin-top:22px}
+.hero .w{position:relative;z-index:1;width:100%}
+/* Brotkrumen */
+.krumen{display:flex;align-items:center;background:var(--bg3);border-radius:8px;margin-top:-46px;position:relative;z-index:2;font-weight:700;font-size:13px}
+.krumen{overflow:hidden}
+.krumen a:not(.rr){padding:14px 28px 14px 28px;margin-left:-9px;position:relative;background:transparent;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);transition:background .15s}
+.krumen a:first-child{padding-left:18px;margin-left:0;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+
+.krumen a:nth-child(1){z-index:4}.krumen a:nth-child(2){z-index:3}.krumen a:nth-child(3){z-index:2}.krumen a:nth-child(4){z-index:1}
+.krumen a:not(.rr):hover{background:#41444f}
+.krumen .rr{padding:14px 18px}
+.krumen .rr{margin-left:auto;border-left:1px solid var(--rand)}
+/* Box */
+.box{background:var(--bg3);border-radius:10px;margin-top:26px}
+.paypal{display:flex;align-items:center;justify-content:space-between;padding:26px;gap:20px}
+.paypal h3{font-size:19px}
+/* Filter */
+.filter{display:flex;flex-wrap:wrap;gap:12px;padding:20px;border-bottom:4px solid var(--bg2)}
+.filter button{border:0;background:var(--bg2);color:var(--text);font-weight:800;font-size:11px;min-width:40px;height:34px;border-radius:6px;padding:0 14px;cursor:pointer;text-transform:uppercase}
+.filter button.akt{background:linear-gradient(90deg,var(--orange),var(--gelb));color:#1c1d26}
+.filter button:hover:not(.akt){background:var(--rand)}
+/* Kacheln */
+.raster{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:26px}
+.k{position:relative;height:150px;border-radius:6px;overflow:hidden;background:var(--c1);
+ background:linear-gradient(110deg,var(--bg2) 15%,var(--c1) 60%,var(--c2));box-shadow:0 2px 0 rgba(0,0,0,.3);transition:transform .15s}
+.k:hover{transform:translateY(-3px)}
+.k:before{content:"";position:absolute;left:0;right:0;top:20px;height:2px;background:linear-gradient(90deg,transparent,var(--c2),transparent);opacity:.8}
+.k .art{position:absolute;left:28%;bottom:0;height:100%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.k .marke{position:absolute;right:12px;top:8px;font-size:11px;font-weight:900;letter-spacing:.5px}
+.k .marke b{color:var(--gelb)}
+.k .titel{position:absolute;right:18px;top:50%;transform:translateY(-40%);font-size:30px;font-weight:900;text-transform:uppercase;font-style:italic;text-align:right;line-height:.95;max-width:62%;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.k .tools{position:absolute;left:14px;top:30px;display:flex;flex-direction:column;gap:5px}
+.k .tools span{font-size:10px;font-weight:700;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:10px;width:max-content}
+.k .name{position:absolute;left:10px;bottom:10px;background:rgba(20,20,28,.85);font-weight:800;font-size:11px;padding:6px 14px;border-radius:14px;text-transform:uppercase}
+.k:after{content:"";position:absolute;left:14px;right:40%;bottom:24px;height:2px;background:linear-gradient(90deg,transparent,var(--c2));z-index:-1}
+.leer{padding:40px;text-align:center;color:var(--grau);grid-column:1/-1}
+.ueber{padding:26px 26px 0;font-size:24px;font-weight:900}
+.r5{grid-template-columns:repeat(5,1fr)}.r5 .k{height:120px}.r5 .k .titel{font-size:22px}.r5 .k .tools{display:none}.r5 .k .art{left:2%}
+.fuss{background:#0e0e12;margin-top:50px;color:var(--grau)}
+.fg{display:grid;grid-template-columns:1fr 1.9fr;gap:60px;padding-top:60px;padding-bottom:50px}
+.fuss p{margin:22px 0;color:var(--text);max-width:500px}
+.fuss .links{display:flex;flex-wrap:wrap;gap:14px;color:var(--text)}
+.fuss h4{color:var(--text);font-weight:900;margin-bottom:22px;text-transform:uppercase}.fuss h4 span{color:var(--orange);margin-right:10px}
+.fuss ul{list-style:none;columns:4;column-gap:20px}.fuss li{color:var(--text);padding:5px 0}.fuss li:before{content:"• ";color:var(--grau)}
+.unten{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--bg3);padding-top:18px;padding-bottom:18px;font-size:13px;color:var(--text);font-weight:700}
+.unten b{color:var(--gelb)}.hoch{background:var(--bg3);width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.pk{display:none;margin-top:26px}.pk.offen{display:block}
+.pk-kopf{background:var(--bg3);border-radius:10px 10px 0 0;padding:28px 26px;font-size:24px;font-weight:900}
+.pk-leiste{background:#2a2b33;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-radius:0 0 10px 10px}
+.pk-anz{background:var(--bg);border-radius:14px;padding:6px 12px;font-size:11px;font-weight:900;letter-spacing:.5px}
+.pk-zu{border:0;background:linear-gradient(90deg,var(--gelb),var(--orange));color:#1c1d26;font-weight:800;font-size:11px;padding:7px 12px;border-radius:5px;cursor:pointer}
+.pk-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,372px));gap:26px;padding:26px 0}
+.sort{position:relative}.sort-menu{display:none;position:absolute;right:0;top:38px;background:#2a2b33;border-radius:10px;min-width:220px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.5);overflow:hidden}
+.sort-menu.offen{display:block}.sort-menu button{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:var(--text);font:inherit;font-weight:600;padding:14px 18px;cursor:pointer;text-align:left;border-bottom:1px solid #33343d}
+.sort-menu button:hover{background:#33343d}.sort-menu i{width:14px;height:14px;border:1px solid var(--grau);border-radius:50%}.sort-menu .akt{font-weight:900}.sort-menu .akt i{border:0}.sort-menu .akt i:before{content:"✓"}
+.pd{display:none}.pd.offen{display:block}
+.pd-box{background:var(--bg3);border-radius:10px;margin-top:26px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.pd-bild{height:400px;border:2px solid var(--orange);border-radius:10px;box-shadow:0 0 18px rgba(255,138,61,.35);display:grid;place-items:center;background:radial-gradient(circle,var(--c2),transparent 60%),#111}
+.pd-bild img{width:100%;height:100%;object-fit:cover;border-radius:8px}.pd-bild{overflow:hidden}
+.thumbs{display:flex;gap:10px;margin-top:12px}.thumbs button{width:82px;height:76px;border:2px solid var(--rand);border-radius:6px;background:#111 center/cover;cursor:pointer;padding:0;overflow:hidden;color:var(--gelb);font-size:9px;font-weight:900;font-style:italic}
+.thumbs button.akt{border-color:var(--orange)}
+.pd-bild b{font-size:52px;font-weight:900;font-style:italic;text-transform:uppercase;text-align:center;line-height:1}.pd-bild b i{display:block;color:var(--gelb)}
+.pd h1{font-size:46px;font-weight:900;line-height:1.1}
+.pd-tags{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.pd-tags span{display:inline-flex;align-items:center;gap:7px;background:#2a2b33;border-radius:18px;padding:7px 14px;font-size:12px;font-weight:800}.pd-tags .gr{background:#173d28;color:#3ddc84}.pd-tags svg{width:14px;height:14px;flex:none}
+.pd-preis{font-size:34px;font-weight:900;margin-bottom:40px}
+.menge{display:inline-flex;align-items:center;gap:22px;border:1px solid #888;border-radius:4px;padding:8px;font-weight:800}
+.menge button:hover{background:#34353f}
+.menge button{width:30px;height:32px;border:0;border-radius:4px;background:#2a2b33;color:var(--gelb);font-size:18px;font-weight:900;cursor:pointer}
+.plaene{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:14px;margin:14px 0 26px}
+.plan{position:relative;border:0;background:#2a2b33;color:var(--text);border-radius:5px;padding:20px 18px;text-align:left;cursor:pointer;font:inherit}
+.plan small{display:block;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--grau)}.plan b{font-size:19px}
+.plan.akt{background:linear-gradient(90deg,var(--gelb),var(--orange));color:#1c1d26}.plan.akt small{color:#1c1d26}
+.plan em{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#8b5cf6;color:#fff;font-style:normal;font-size:10px;font-weight:900;padding:2px 8px;border-radius:9px}
+.kaufen{display:block;text-align:center;background:linear-gradient(90deg,var(--gelb),var(--orange));color:#1c1d26;font-size:18px;font-weight:900;letter-spacing:1px;padding:18px;border-radius:4px}
+.pd-chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}.pd-chips span{display:inline-flex;align-items:center;gap:8px;background:#1b3527;color:#3ddc84;border-radius:20px;padding:11px 18px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.2px}.pd-chips svg{width:15px;height:15px;flex:none}
+.specs{background:var(--bg3);border-radius:8px;margin-top:26px}.specs h3{padding:22px 24px;border-bottom:1px solid var(--rand);font-size:19px}.specs dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 30px;padding:18px 24px}.specs dt{color:var(--grau);font-weight:700}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:26px}
+.feat div{background:var(--bg3);border-radius:8px}.feat h3{padding:22px 24px;border-bottom:1px solid var(--rand);font-size:19px}
+.feat ul{list-style:none;padding:18px 24px}.feat li{padding:5px 0}.feat li:before{content:"✓";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#36d27a;color:var(--bg);font-size:10px;font-weight:900;margin-right:10px}
+@media(max-width:1100px){.pd-box,.feat{grid-template-columns:1fr}.plaene{grid-template-columns:1fr}}
+.pc{background:var(--bg3);border-radius:8px;overflow:hidden;border:2px solid transparent;transition:border-color .15s}
+.pc:hover{border-color:var(--orange)}
+.pc-bild{position:relative;height:230px;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,var(--c2),transparent 60%),#111;overflow:hidden}
+.pc-bild b{font-size:34px;font-weight:900;font-style:italic;text-transform:uppercase;text-align:center;line-height:1;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+.pc-bild b i{display:block;color:var(--gelb);font-size:30px}
+.pc-bild small{position:absolute;right:10px;bottom:8px;font-size:11px;font-weight:900}.pc-bild small em{color:var(--gelb);font-style:normal}
+.pc-info{padding:18px 20px}
+.pc-zeile{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px dashed var(--rand)}
+.pc-zeile h3{font-size:18px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-ok{background:#163a24;color:#36d27a;font-size:12px;font-weight:800;padding:4px 9px;border-radius:4px;white-space:nowrap}
+.pc-unten{display:flex;gap:26px;margin-top:14px}
+.pc-preis{background:#2a2b33;border-radius:5px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--grau)}
+.pc-preis span{background:#1d5a33;color:#36d27a;font-weight:700;font-size:14px;padding:8px 14px;border-radius:4px}
+.pc-kauf{flex:1;background:#2a2b33;border-radius:5px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800}
+.pc-kauf:hover{background:var(--rand)}
+@media(max-width:1100px){.r5{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr}.fuss ul{columns:2}}
+@media(max-width:1100px){.raster{grid-template-columns:repeat(2,1fr)}.menu .w{overflow-x:auto}.suche{display:none}}
+@media(max-width:620px){.raster{grid-template-columns:1fr}.hero h1{font-size:34px}.rechts .txt{display:none}.paypal{flex-direction:column;align-items:flex-start}.online{display:none}}
+</style>
+</head>
+<body>
+<header class="kopf"><div class="w">
+  <a class="logo" href="/"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#fff" stroke-width="4"/><path d="M27 8 15 27h9l-3 13 12-19h-9z" fill="#ffd23f"/></svg><span>GAME<small>BOOSTER</small></span></a>
+  <div class="online"><svg class="radar" viewBox="0 0 30 22"><circle cx="15" cy="11" r="2.6" fill="currentColor"/><path class="w1" d="M10 6a7 7 0 0 0 0 10M20 6a7 7 0 0 1 0 10"/><path class="w2" d="M6 2.5a12 12 0 0 0 0 17M24 2.5a12 12 0 0 1 0 17"/></svg><span id="online">–<small>ONLINE</small></span></div>
+  <a class="btn-dc" href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.7zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord</a>
+  <div class="rechts">
+    <a class="txt st-pill" id="st-pill" href="status.html"><i class="st-dot"></i><span>Alle Produkte undetected</span></a>
+    <a class="pill tk" href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 5v12" stroke-dasharray="2 2"/></svg>Support-Ticket</a>
+  </div>
+</div></header>
+
+<nav class="menu"><div class="w">
+  <a href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>Community</a>
+  <a href="status.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16v-3M10 16V9M14 16v-5M18 16V5"/></svg>Status</a>
+  <a href="https://lobbycontrolvpn.de/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Funktionen</a>
+  <a class="akt" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg>Store</a>
+  <a href="https://lobbycontrolvpn.de/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>Bewertungen</a>
+  <a href="https://lobbycontrolvpn.de/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download</a>
+  <label class="suche"><svg class="ico such" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Suchen…" autocomplete="off"><span>Produkte ▾</span></label>
+</div></nav>
+
+<section class="hero"><div class="w">
+  <h1>Gaming erleben<br>wie <b>nie zuvor</b></h1>
+  <p>Game Booster – mehr FPS, weniger Ping und ein sauberes Crosshair für deine Lieblingsspiele.</p>
+</div></section>
+
+<main class="w">
+  <div class="krumen" id="krumen"><a href="/">Home</a><a href="#" id="kr-store">Store</a><a href="#" id="kr-kat" hidden></a><a href="#" id="kr-prod" hidden></a><a class="rr" href="updates.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/></svg>Alle Updates</a></div>
+
+  <div class="box paypal">
+    <div><h3>Mit PayPal bezahlen?</h3><p>Tritt unserem Discord bei und öffne ein Ticket – wir helfen dir sofort.</p></div>
+    <a class="btn-dc" href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener">Discord beitreten</a>
+  </div>
+
+  <div class="box" id="spielbox">
+    <div class="filter" id="filter"></div>
+    <div class="raster" id="raster"></div>
+  </div>
+
+  <section class="pk" id="pk"><div class="pk-kopf" id="pk-titel"></div><div class="pk-leiste"><span class="pk-anz" id="pk-anz"></span><div class="sort"><button class="pk-zu" id="sort-btn">Sortieren ▾</button><div class="sort-menu" id="sort-menu"></div></div></div><div class="pk-raster" id="pk-raster"></div></section>
+
+  <section class="pd" id="pd"></section>
+
+  <div class="box" id="allebox"><h2 class="ueber">Alle Produkte</h2><div class="raster r5" id="alle"></div></div>
+</main>
+<footer class="fuss"><div class="w fg">
+  <div>
+    <a class="logo" href="/"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#fff" stroke-width="4"/><path d="M27 8 15 27h9l-3 13 12-19h-9z" fill="#ffd23f"/></svg><span>GAME<small>BOOSTER</small></span></a>
+    <p>Game Booster macht deinen PC spielbereit: mehr FPS, stabiler Ping über unser Game-VPN und ein sauberes Crosshair-Overlay. Getestet, ständig aktualisiert und einfach zu bedienen.</p>
+    <div class="links"><a href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener">Discord</a><a href="agb.html">AGB</a><a href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener">Kontakt</a><a href="updates.html">Updates</a></div>
+  </div>
+  <div><h4><span>☰</span> Unterstützte Spiele</h4><ul id="fliste"></ul></div>
+</div>
+<div class="w unten"><span>© 2026 Game Booster</span><a href="#" class="hoch" aria-label="Nach oben">⌃</a><b>⚡ GAME BOOSTER</b></div></footer>
+
+<script>
+// Spiele: Name, Farben, beliebt?, Tools (nur eigene Produkte)
+const B="FPS-Boost", V="Game-VPN", C="Crosshair", H="Highlights";
+const SPIELE=[
+ ["Rob Run","#3a1e5a","#ff3d7f",1,[B,V,C]],
+].sort((a,b)=>a[0].localeCompare(b[0]));
+
+const ART={"Rob Run":`<svg class="art" viewBox="0 0 220 150" aria-hidden="true">
+ <defs><linearGradient id="rr-g" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient>
+ <radialGradient id="rr-l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3d7f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3d7f" stop-opacity="0"/></radialGradient></defs>
+ <circle cx="95" cy="70" r="70" fill="url(#rr-l)"/>
+ <g stroke="#ffd23f" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M8 62h34M2 80h40M14 98h28"/></g>
+ <!-- Beine -->
+ <path d="M92 100 74 122 58 120" fill="none" stroke="#1b1424" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M100 98 118 116 112 138" fill="none" stroke="#2a2036" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M50 117h16l2 8H48z M104 134h18l1 8h-20z" fill="#ff3d7f"/>
+ <!-- Koerper gestreift -->
+ <rect x="80" y="56" width="32" height="48" rx="12" fill="#f2f2f7"/>
+ <path d="M80 66h32M80 78h32M80 90h32" stroke="#1b1424" stroke-width="6"/>
+ <!-- Arme -->
+ <path d="M84 64 66 80 58 72" fill="none" stroke="#f2f2f7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M108 64 126 70 136 58" fill="none" stroke="#f2f2f7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+ <!-- Beutel -->
+ <path d="M130 52c-4-10 2-16 10-14l2-6 6 4c10 2 18 14 14 26-4 12-26 12-32-10z" fill="#c9a56a" stroke="#1b1424" stroke-width="3"/>
+ <text x="146" y="62" font-size="16" font-weight="900" fill="#1b1424" text-anchor="middle" font-family="system-ui">$</text>
+ <!-- Kopf mit Maske -->
+ <circle cx="96" cy="38" r="18" fill="#f0c9a0"/>
+ <path d="M78 34a18 18 0 0 1 36 0z" fill="#1b1424"/>
+ <rect x="78" y="34" width="36" height="9" rx="4" fill="#1b1424"/>
+ <circle cx="89" cy="38.5" r="3" fill="#fff"/><circle cx="103" cy="38.5" r="3" fill="#fff"/>
+ <path d="M90 48q6 4 12 0" fill="none" stroke="#1b1424" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M112 30 130 22 126 34z" fill="#1b1424"/>
+</svg>`};
+// Produkte pro Spiel (Preis null = Preis im Discord)
+// Anbieter pro Spiel: [Produktname, Preis ab, Waehrung]
+const PRODUKTE={"Rob Run":[
+ ["Fecurity – Rob Run",3.67,"€"],
+ ["Ancient – Rob Run",3.22,"€"],
+ ["Dullwave – Rob Run",3.67,"€"],
+ ["Pussycat – Rob Run",3.67,"€"],
+ ["Arcane – Rob Run",3.67,"€"],
+ ["Ghost – Rob Run",2.30,"€"],
+]};
+const DC="https://discord.gg/rfyZmTQSS7";
+// Details pro Produkt (optional). plaene: [Laufzeit, Preis, beliebt?]
+const DETAILS={
+ "Pussycat – Rob Run":{chips:["Unterstützt Steam","Unterstützt Intel & AMD","Grafikkarte Nvidia & AMD","Windows 10 & 11"],bilder:["bilder/pussycat/1.png","bilder/pussycat/2.png","bilder/pussycat/3.png"],plaene:[["1 Tag",3.67],["7 Tage",16.55,1],["30 Tage",27.59]],
+  features:{"Aimbot": ["Enable", "Aimbot Mode (Memory / Mouse Aim)", "Memory Aim", "Mouse Aim", "Aimbot Hitbox (Head, Neck, Body)", "Max Distance", "Smoothness", "Aimbot Key", "Draw FOV", "Filled FOV", "Aimbot FOV", "No Recoil", "No Sway", "No Spread"], "Players ESP": ["Show Players", "Draw Box", "Box Style (Full / Cornered)", "Skeleton", "Snapline", "Snaplines Style", "Ignore Dead", "Ignore Knocked", "Ignore Clan", "Player Categories (Cops, Robbers, Civilians)", "Max Distance", "Player Name", "Clan Tag", "Role", "Held Item", "Item Icons", "Armor", "Armor Color", "State", "Health", "Distance", "ID", "Font Size"], "Vehicles ESP": ["Show Vehicles", "Only Occupied Vehicles", "Hide Own Vehicle", "Hide Vehicle I Am In", "Snapline", "3D Box", "Vehicle Name", "Distance", "Owner", "Speed", "Status"], "Bots ESP": ["Show NPC", "Ignore Dead", "Name", "State", "Distance"], "CCTV ESP": ["Show Cameras", "Distance", "Hide Broken Cameras", "Camera Colors", "View Zone", "Zone Fill", "Fill", "Max Distance"], "Items ESP": ["Show Items", "Item Icons", "Distance", "Hide Empty Objects", "Max Distance", "Rarity Filter", "Price Filter", "Min Price", "Max Price", "Weapons", "Ammo", "Armor", "Equipment", "Others", "Base Price", "Sell Price", "Rarity", "Count", "Durability", "Magazine Capacity", "Inventory Size", "Details Color", "Rarity Colors"], "Objects ESP": ["Show Objects", "Item Icons", "Distance", "State", "Hide Empty Objects", "Max Distance", "Loot Nodes", "Cargo", "Cash Chargers", "Cash Nodes", "Player Bags", "Bag Contents", "Vehicle Trunks", "Security Panels", "Alarm State", "Doors", "Safe Doors", "Containers", "Hide Spots", "Others"], "Radar Hack": ["Show Radar", "Rotate with Camera", "Grid", "Role", "Distance", "Show Items", "Item Names", "Local Player", "Size", "Range", "Dot Size", "Opacity", "X / Y Position"], "Sonstiges": ["Overlay FPS", "Player Count", "List Players", "Crosshair", "Save Config", "Load Config", "Battle Mode", "Menu Key", "Language (English / Russian)"]}},
+ "Dullwave – Rob Run":{chips:["Unterstützt Intel & AMD","Vollbild, Fenster & Randlos","Windows 10 (1903 – 22H2)","Windows 11 (21H2 – 26H2)"],
+  plaene:[["1 Tag",3.67],["3 Tage",7.18],["7 Tage",14.72,1],["30 Tage",25.76]],
+  bilder:["bilder/dullwave/1.webp","bilder/dullwave/2.webp"],
+  features:{
+   "Aimbot":["Enable","Ignore Knocked","Only Visible","Prediction","Silent Aim","Aim Lock","RCS","Bind","Bone Selection","Draw Snapline","Draw FOV","FOV","Smooth X / Smooth Y","Target Switch Delay","Target Switch Smooth","Distance"],
+   "Targets":["On Civilians","On Robbers","On Cops"],
+   "Vehicle":["Cars","Helicopters","Show Owner","Show Speed","Show Engine","Show Cargo","Show Trunk"],
+   "Player ESP (Cops / Robbers / Civilians)":["Enable","Death Point","Arrow ESP","Draw Box","Weapon","Corpse","Visible Check","Nickname","Skeleton","Clan Tag","Distance","Snapline","Armor","Role","Render Distance"],
+   "Loot":["Enable","Containers","Bags Loot","Loot","Render Distance"],
+   "Objects":["Enable","Security Cameras","Electrical Panels","Hidden Places","Doors","Bases","NPC","Render Distance"],
+   "Skins":["Body","Bag","Mask","Keychain","Hair","Head","Weapon"],
+   "Misc":["Instant Loot Reveal","Instant Loot Search","Auto Transfer","Sort Container","Bullet Tracers","FOV Changer","Player List","Free Cam","Radar"],
+   "Settings":["Battle Mode","ESP Text Background","ESP Overlay Fade","Menu Text Size","ESP Text Size","Language"]}},
+ "Ancient – Rob Run":{bilder:["bilder/ancient/1.png","bilder/ancient/2.webp","bilder/ancient/3.webp"],
+  features:{
+   "Aimbot":["Enable or disable the aimbot","Select the aiming mode (Aim Mode)","Assign the activation key","Choose target bones","Select target character roles","Target visible players only","Lock the selected target (Lock Target)","Adjust the aiming field of view (FOV)","Set the maximum aiming distance","Adjust aiming smoothness","Adjust hit chance","Display the FOV indicator","Display the selected target point"],
+   "Player ESP":["ESP for police, robbers and civilians","Enable or disable player ESP","Display player boxes","Display player skeletons","Show character names","Show character roles","Show held weapons","Display distance to players","Display armor information","Show downed-player status","Indicate players inside vehicles","Off-screen player arrows","Hide dead players","Set player ESP render distance"],
+   "Model Effects":["Player model highlighting (Chams)","Model glow effect (Glow)","Model effects for police, robbers and civilians"],
+   "Vehicle ESP":["Display vehicles","Identify police vehicles","Set vehicle render distance"],
+   "Navigation and World Objects":["Display doors","Show exit markers","Set world-object render distance"],
+   "Grenades and Police Calls":["Display grenades","Off-screen grenade indicators","Police call timer","Set projectile and alert render distance"],
+   "Bullet Tracers":["Enable bullet tracers","Set tracer lifetime"],
+   "Item and Storage ESP":["Display items","Container ESP","Bag ESP","Display cash","Display crates and weapon cases","Display shelves","Hide empty objects","Display cargo","Display base cash objects","Set loot render distance"],
+   "Loot Filters":["Show item prices","Rarity-based colors","Minimum price filter","Filter items by quality","Select the displayed price type"],
+   "Map and Minimap":["In-game minimap","Full map","Vehicle markers on the map","Player labels on the map","Hide ESP elements while viewing the map"],
+   "Player Warnings":["Nearby-player warning","Look At You indicator","Set warning distance","Warnings for police","Warnings for robbers","Warnings for civilians"],
+   "Gameplay Options":["Instant Search","No Spread","No Recoil","Force Auto option"],
+   "Free Camera":["Enable free camera","Adjust camera movement speed","Free-camera boost"],
+   "Overlay Settings":["Show FPS","Battle Mode","Overlay FPS limit","Interface language selection"],
+   "Configurations":["Enter a configuration name","Create a new config","Import config","Save config","Load config","Delete config","Export config"]},
+  plaene:[["1 Tag",3.22],["7 Tage",13.79,1],["30 Tage",27.59]],
+  chips:["Unterstützt Windows 10/11","Unterstützt Intel & AMD","Undetected & sicher","Unterstützt Steam"]},
+ "Fecurity – Rob Run":{bilder:[1,2,3,4].map(i=>`bilder/fecurity/${i}.webp`),plaene:[["1 Tag",3.67],["7 Tage",13.79,1],["30 Tage",27.59]],
+  chips:["Unterstützt Windows 10/11","Unterstützt Intel & AMD","Undetected & sicher","Unterstützt Steam"],
+  features:{
+   "Aimbot":["Vectored Aim","Silent Aim","Movement Prediction","Spread Prediction","No Spread (Silent Aim)","At Shoot","Visible Only","Enemy Only","Vertical Aim Speed","Horizontal Aim Speed","FOV","Target Switch Delay","Nearest Coefficient","Maximum Distance","Ignore Knocked","Include NPCs","Aim Keys","Toggle Key","Hitbox Priority Key","Hitbox Priorities","Hand Aim Point"],
+   "Visuals":["Enemy Only","Box","Box Outline","Skeleton","Skeleton Thickness","Maximum Distance","Maximum Corpse Distance","Corpses ESP","Nickname","Distance","Held Item","Aiming at You","Reloading Tag","Role Visibility Colors","Enemy / Team ESP Colors","Player Glow","Players Chams","Projectile ESP","NPC ESP","Objects ESP","Items ESP","Cars ESP","Bases ESP"],
+   "Misc":["Invisible Opacity","No-Recoil","Auto Pistol","Triggerbot","Radar","HUD","Player List","Free Camera","Screen Protection","Skin Changer"]}}
+};
+const geld=(p,w)=>w==="$"?"$"+p.toFixed(2):p.toFixed(2).replace(".",",")+" €";
+const kurz=n=>n.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"");
+function detail(kat,name){
+  const sp=SPIELE.find(s=>s[0]===kat), pr=(PRODUKTE[kat]||[]).find(x=>x[0]===name);
+  if(!pr)return false;
+  const [,preis,w]=pr, d=DETAILS[name]||{}, pl=d.plaene||[["Ab",preis]];
+  let wahl=0, menge=1, bild=-1; const bl=d.bilder||[];
+  const el=document.getElementById("pd");
+  const malen=()=>{el.innerHTML=`<div class="pd-box"><div><div class="pd-bild" style="--c2:${sp[2]}55">${bild<0?`<b>${kurz(name)}<i>${kat}</i></b>`:`<img src="${bl[bild]}" alt="${name} Bild ${bild+1}">`}</div>
+   ${bl.length?`<div class="thumbs"><button data-b="-1" class="${bild<0?"akt":""}">${kurz(name).toUpperCase()}</button>${bl.map((u,i)=>`<button data-b="${i}" class="${i===bild?"akt":""}" style="background-image:url('${u}')"></button>`).join("")}</div>`:""}</div>
+   <div><h1>${name}</h1><div class="pd-tags"><span><svg viewBox="0 0 16 16" fill="var(--orange)"><path d="M8 1.2 14.6 4.6 8 8 1.4 4.6z"/><path d="M3.2 7.4 8 9.9l4.8-2.5 1.8.9L8 11.7 1.4 8.3z" opacity=".85"/><path d="M3.2 10.9 8 13.4l4.8-2.5 1.8.9L8 15.2 1.4 11.8z" opacity=".7"/></svg>${kat.toUpperCase()}</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--orange)"/><path d="M4.9 8.2l2 2 4.2-4.3" fill="none" stroke="#2a2b33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SOFORT-LIEFERUNG</span><span class="gr"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.9 8.2l2 2 4.2-4.3" fill="none" stroke="#173d28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span></div>
+   <div class="pd-preis">${geld(pl[wahl][1]*menge,w)}</div>
+   <div class="menge"><button data-m="-1">−</button><span>${menge}</span><button data-m="1">+</button></div>
+   <div class="plaene">${pl.map(([t,p,b],i)=>`<button class="plan${i===wahl?" akt":""}" data-i="${i}">${b?"<em>BELIEBT</em>":""}<small>${t}</small><b>${geld(p,w)}</b></button>`).join("")}</div>
+   <a class="kaufen" href="${DC}" target="_blank" rel="noopener">JETZT KAUFEN</a></div></div>
+   ${d.chips?`<div class="pd-chips">${d.chips.map(c=>`<span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#1b3527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${c}</span>`).join("")}</div>`:""}
+   ${d.specs?`<div class="specs"><h3>Spezifikationen</h3><dl>${d.specs.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`:""}
+   ${d.features?`<div class="feat">${Object.entries(d.features).map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>`:""}`;};
+  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.m)menge=Math.max(1,menge+ +b.dataset.m); if(b.dataset.i)wahl=+b.dataset.i; if(b.dataset.b)bild=+b.dataset.b; malen()};
+  malen(); return true;
+}
+const SORT=[["empf","Empfohlen"],["name","Name"],["auf","Preis: aufsteigend"],["ab","Preis: absteigend"]];
+let sortArt="empf", katAkt=null;
+function karten(){
+  const sp=SPIELE.find(s=>s[0]===katAkt);
+  let pr=[...(PRODUKTE[katAkt]||[])];
+  if(sortArt==="name")pr.sort((a,b)=>a[0].localeCompare(b[0]));
+  if(sortArt==="auf")pr.sort((a,b)=>a[1]-b[1]);
+  if(sortArt==="ab")pr.sort((a,b)=>b[1]-a[1]);
+  document.getElementById("sort-menu").innerHTML=SORT.map(([k,t])=>`<button data-k="${k}" class="${k===sortArt?"akt":""}"><i></i>${t}</button>`).join("");
+  document.getElementById("pk-raster").innerHTML=pr.map(([name,preis,w])=>
+   `<a class="pc" href="#${encodeURIComponent(katAkt)}/${encodeURIComponent(name)}"><div class="pc-bild" style="--c2:${sp[2]}55"><b>${name.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"")}<i>Rob Run</i></b></div>
+    <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3><span class="pc-ok">● UNDETECTED</span></div>
+    <div class="pc-unten"><div class="pc-preis">AB <span>${w==="$"?"$"+preis.toFixed(2):preis.toFixed(2).replace(".",",")+" €"}</span></div>
+    <span class="pc-kauf">🛍 Jetzt kaufen</span></div></div></a>`).join("");
+}
+function ansicht(){
+  const [h1,h2]=location.hash.slice(1).split("/").map(decodeURIComponent);
+  const n=SPIELE.some(s=>s[0]===h1)?h1:null;
+  const prod=n&&h2&&detail(n,h2)?h2:null;
+  katAkt=n;
+  document.getElementById("pk").classList.toggle("offen",!!n&&!prod);
+  document.getElementById("pd").classList.toggle("offen",!!prod);
+  document.getElementById("spielbox").hidden=!!n;
+  document.getElementById("allebox").hidden=!!n;
+  const kk=document.getElementById("kr-kat"), kp=document.getElementById("kr-prod");
+  kk.hidden=!n; kp.hidden=!prod;
+  kk.classList.toggle("stufe1",!!n); kp.classList.toggle("stufe2",!!prod);
+  if(n){kk.textContent=n;kk.href="#"+encodeURIComponent(n);
+    if(prod){kp.textContent=prod;kp.href=location.hash}
+    else{document.getElementById("pk-titel").textContent=n;
+    document.getElementById("pk-anz").textContent=(PRODUKTE[n]||[]).length+" PRODUKTE";
+    karten();}
+    document.getElementById("krumen").scrollIntoView();}
+}
+function produkte(n){location.hash=encodeURIComponent(n)}
+document.getElementById("kr-store").onclick=e=>{e.preventDefault();history.pushState("",document.title,location.pathname);ansicht()};
+document.getElementById("sort-btn").onclick=e=>{e.stopPropagation();document.getElementById("sort-menu").classList.toggle("offen")};
+document.getElementById("sort-menu").onclick=e=>{const b=e.target.closest("button");if(b){sortArt=b.dataset.k;karten()}};
+document.addEventListener("click",()=>document.getElementById("sort-menu").classList.remove("offen"));
+window.addEventListener("hashchange",ansicht);
+const filter=document.getElementById("filter"), raster=document.getElementById("raster"), q=document.getElementById("q");
+let aktiv="beliebt";
+const buchst=[...new Set(SPIELE.map(s=>s[0][0].toUpperCase()))].sort();
+["beliebt",...buchst].forEach(b=>{
+  const el=document.createElement("button"); el.textContent=b==="beliebt"?"Beliebt":b; el.dataset.b=b;
+  el.onclick=()=>{aktiv=b; q.value=""; zeigen()}; filter.appendChild(el);
+});
+function zeigen(){
+  const such=q.value.trim().toLowerCase();
+  [...filter.children].forEach(x=>x.classList.toggle("akt",!such&&x.dataset.b===aktiv));
+  const liste=SPIELE.filter(s=>such?s[0].toLowerCase().includes(such):aktiv==="beliebt"?s[3]:s[0][0].toUpperCase()===aktiv);
+  raster.innerHTML=liste.length?liste.map(([n,c1,c2,,t])=>
+    `<a class="k" style="--c1:${c1};--c2:${c2}" href="#" onclick="produkte('${n}');return false">
+      ${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div>
+      <div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div>
+      <div class="titel">${n}</div><div class="name">${n}</div></a>`).join("")
+    :`<div class="leer">Kein Spiel gefunden.</div>`;
+}
+q.oninput=zeigen; zeigen(); ansicht();
+fetch("status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+  const w=Object.entries(j.produkte).filter(([,v])=>v!=="online").map(([k])=>k.split(" ")[0]);
+  if(w.length){const p=document.getElementById("st-pill");p.classList.add("upd");p.lastChild.textContent=(w.length===1?w[0]+" wird aktualisiert":w.length+" Produkte im Update")}
+}).catch(()=>{});
+const kachel=([n,c1,c2,,t])=>`<a class="k" style="--c1:${c1};--c2:${c2}" href="#" onclick="produkte('${n}');return false">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
+document.getElementById("alle").innerHTML=SPIELE.map(kachel).join("");
+document.getElementById("fliste").innerHTML=SPIELE.map(s=>`<li>${s[0]} Booster</li>`).join("");
+// Online-Zahl: zufaellig-stabil pro Stunde nur als Platzhalter, bis echte Zahl angebunden ist
+document.getElementById("online").firstChild.nodeValue=String(60+(new Date().getHours()*7)%45);
+</script>
+</body>
+</html>
