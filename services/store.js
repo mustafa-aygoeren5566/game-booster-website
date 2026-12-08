@@ -6,7 +6,7 @@ const SPIELE=[
  ["Fortnite","#140708","#e1262d",1,[B,V,C]],
 ].sort((a,b)=>a[0].localeCompare(b[0]));
 
-const BANNER={"Rob Run":"bilder/robrun.webp"};
+const BANNER={"Rob Run":"bilder/robrun.webp","Fortnite":"bilder/fortnite.webp"};
 const ART={"Rob Run":`<svg class="art" viewBox="0 0 220 150" aria-hidden="true">
  <defs><linearGradient id="rr-g" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient>
  <radialGradient id="rr-l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3d7f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3d7f" stop-opacity="0"/></radialGradient></defs>
@@ -49,7 +49,12 @@ const PRODUKTE={"Rob Run":[
  ["Arcane – Fortnite",4.60,"€"],
  ["Ghost – Fortnite",3.68,"€"],
 ]};
-const ROT=k=>k==="Fortnite"; // noch nicht verfuegbar: rot markiert, kein Kauf
+// Fortnite: Status live vom Waechter (status.json "alle")
+const FNSKU={"Fecurity – Fortnite":"FECFN","Ancient – Fortnite":"ANCFN","Dullwave – Fortnite":"DWFN","Arcane – Fortnite":"ARCFNITE","Ghost – Fortnite":"GHSFNE1D"};
+let ALLE={};try{ALLE=JSON.parse(localStorage.gbSt).alle||{}}catch(e){}
+const fnSt=n=>FNSKU[n]?(ALLE[FNSKU[n]]||"update"):null;
+const ROT=n=>{const t=fnSt(n);return t&&t!=="online"?t:null};
+const ROTTXT={update:"● UPDATING",test:"● TESTING",offline:"● OFFLINE"};
 const DC="https://discord.gg/rfyZmTQSS7";
 // echte Mitgliederzahl vom Discord-Server (oeffentliche Einladungs-Abfrage)
 const dcZeig=d=>{
@@ -158,7 +163,7 @@ function detail(kat,name){
    <div class="pd-preis">${geld(pl[wahl][1]*menge,w)}</div>
    <div class="menge"><button data-m="-1">−</button><span>${menge}</span><button data-m="1">+</button></div>
    <div class="plaene">${pl.map(([t,p,b],i)=>`<button class="plan${i===wahl?" akt":""}" data-i="${i}">${b?"<em>BELIEBT</em>":""}<small>${t}</small><b>${geld(p,w)}</b></button>`).join("")}</div>
-   ${ROT(kat)?`<span class="kaufen rot">NICHT VERFÜGBAR</span>`:`<a class="kaufen" href="#" data-kauf="1">JETZT KAUFEN</a>`}</div></div>
+   ${ROT(name)?`<span class="kaufen rot">${(ROTTXT[ROT(name)]||"NICHT VERFÜGBAR").slice(2)}</span>`:`<a class="kaufen" href="#" data-kauf="1">JETZT KAUFEN</a>`}</div></div>
    ${d.chips?`<div class="pd-chips">${d.chips.map(c=>`<span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#1b3527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${c}</span>`).join("")}</div>`:""}
    ${d.specs?`<div class="specs"><h3>Spezifikationen</h3><dl>${d.specs.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`:""}
    ${d.features?`<div class="feat">${Object.entries(d.features).map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>`:""}`;};
@@ -178,7 +183,7 @@ function karten(){
   document.getElementById("sort-menu").innerHTML=SORT.map(([k,t])=>`<button data-k="${k}" class="${k===sortArt?"akt":""}"><i></i>${t}</button>`).join("");
   document.getElementById("pk-raster").innerHTML=pr.map(([name,preis,w])=>
    `<a class="pc" href="${prodUrl(name)}"><div class="pc-bild${(DETAILS[name]||{}).karte?" foto":""}" style="--c2:${sp[2]}55">${(DETAILS[name]||{}).karte?`<img class="fb" data-p="${name}" data-u="${DETAILS[name].karte}" src="${DETAILS[name].karte.replace(/\.webp$/,"-k.webp")}" decoding="async" fetchpriority="high" style="${fbStil(name,DETAILS[name].karte)}" alt="">`:""}<b>${name.split(" – ")[0]}<i>${katAkt}</i></b></div>
-    <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3>${ROT(katAkt)?`<span class="pc-ok rot">● NICHT VERFÜGBAR</span>`:`<span class="pc-ok"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#0d2e1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span>`}</div>
+    <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3>${ROT(name)?`<span class="pc-ok rot ${ROT(name)}">${ROTTXT[ROT(name)]||"● NICHT VERFÜGBAR"}</span>`:`<span class="pc-ok"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#0d2e1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span>`}</div>
     <div class="pc-unten"><div class="pc-preis">AB <span>${w==="$"?"$"+preis.toFixed(2):preis.toFixed(2).replace(".",",")+" €"}</span></div>
     <span class="pc-kauf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Buy Now</span></div></div></a>`).join("");
 }
@@ -260,7 +265,7 @@ const stZeig=j=>{
   document.getElementById("st-pill").title=ok+" von "+v.length+" Produkten verfügbar";
 };
 try{stZeig(JSON.parse(localStorage.gbSt))}catch(e){}
-fetch("/status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{localStorage.gbSt=JSON.stringify({produkte:j.produkte});stZeig(j)}).catch(()=>{});
+fetch("/status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{localStorage.gbSt=JSON.stringify({produkte:j.produkte,alle:j.alle});const neu=JSON.stringify(j.alle||{})!==JSON.stringify(ALLE);ALLE=j.alle||{};stZeig(j);if(neu&&katAkt)karten()}).catch(()=>{});
 const kachel=([n,c1,c2,,t])=>`<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="${katUrl(n)}">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
 document.getElementById("alle").innerHTML=SPIELE.map(kachel).join("");
 document.getElementById("fliste").innerHTML=SPIELE.map(s=>`<li>${s[0]}</li>`).join("");
