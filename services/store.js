@@ -165,7 +165,7 @@ function karten(){
     <span class="pc-kauf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Buy Now</span></div></div></a>`).join("");
 }
 // Bildausschnitt pro Bild: [x %, y %, Zoom]. Mit ?bild=1 per Bild-Werkzeug einstellen.
-const BILDPOS={};
+const BILDPOS={"Fecurity – Rob Run|bilder/fecurity/banner.webp":[95.7,42.2,1]};
 function fbPos(n,u){const k=n+"|"+u;if(/[?&]bild=1/.test(location.search)){try{const l=JSON.parse(localStorage.bwP||"{}");if(l[k])return l[k]}catch(e){}}return BILDPOS[k]||[50,50,1]}
 function fbStil(n,u){const [x,y,z]=fbPos(n,u);return `object-position:${x}% ${y}%;transform:scale(${z});transform-origin:${x}% ${y}%`}
 // Saubere Adressen: /store/category/1-rob-run/ und /store/product/fecurity-rob-run/
