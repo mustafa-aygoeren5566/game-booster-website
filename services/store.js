@@ -134,7 +134,7 @@ function detail(kat,name){
   const [,preis,w]=pr, d=DETAILS[name]||{}, pl=d.plaene||[["Ab",preis]];
   let wahl=0, menge=1, bild=d.karte?0:-1; const bl=d.bilder||[];
   const el=document.getElementById("pd");
-  const malen=()=>{el.innerHTML=`<div class="pd-box"><div><div class="pd-bild" style="--c2:${sp[2]}55">${bild<0?`<b>${kurz(name)}<i>${kat}</i></b>`:`<img src="${bl[bild]}" alt="${name} Bild ${bild+1}">`}</div>
+  const malen=()=>{el.innerHTML=`<div class="pd-box"><div><div class="pd-bild" style="--c2:${sp[2]}55">${bild<0?`<b>${kurz(name)}<i>${kat}</i></b>`:`<img class="fb" data-p="${name}" data-u="${bl[bild]}" src="${bl[bild]}" style="${fbStil(name,bl[bild])}" alt="${name} Bild ${bild+1}">`}</div>
    ${bl.length?`<div class="thumbs">${d.karte?"":`<button data-b="-1" class="${bild<0?"akt":""}">${kurz(name).toUpperCase()}</button>`}${bl.map((u,i)=>`<button data-b="${i}" class="${i===bild?"akt":""}" style="background-image:url('${u}')"></button>`).join("")}</div>`:""}</div>
    <div><h1>${name}</h1><div class="pd-tags"><span><svg viewBox="0 0 16 16" fill="var(--orange)"><path d="M8 1.2 14.6 4.6 8 8 1.4 4.6z"/><path d="M3.2 7.4 8 9.9l4.8-2.5 1.8.9L8 11.7 1.4 8.3z" opacity=".85"/><path d="M3.2 10.9 8 13.4l4.8-2.5 1.8.9L8 15.2 1.4 11.8z" opacity=".7"/></svg>${kat.toUpperCase()}</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--orange)"/><path d="M4.9 8.2l2 2 4.2-4.3" fill="none" stroke="#2a2b33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SOFORT-LIEFERUNG</span><span class="gr"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.9 8.2l2 2 4.2-4.3" fill="none" stroke="#173d28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span></div>
    <div class="pd-preis">${geld(pl[wahl][1]*menge,w)}</div>
@@ -159,11 +159,15 @@ function karten(){
   if(sortArt==="ab")pr.sort((a,b)=>b[1]-a[1]);
   document.getElementById("sort-menu").innerHTML=SORT.map(([k,t])=>`<button data-k="${k}" class="${k===sortArt?"akt":""}"><i></i>${t}</button>`).join("");
   document.getElementById("pk-raster").innerHTML=pr.map(([name,preis,w])=>
-   `<a class="pc" href="${prodUrl(name)}"><div class="pc-bild${(DETAILS[name]||{}).karte?" foto":""}" style="--c2:${sp[2]}55${(DETAILS[name]||{}).karte?`;background-image:url(${DETAILS[name].karte})`:""}"><b>${name.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"")}<i>Rob Run</i></b></div>
+   `<a class="pc" href="${prodUrl(name)}"><div class="pc-bild${(DETAILS[name]||{}).karte?" foto":""}" style="--c2:${sp[2]}55">${(DETAILS[name]||{}).karte?`<img class="fb" data-p="${name}" data-u="${DETAILS[name].karte}" src="${DETAILS[name].karte}" style="${fbStil(name,DETAILS[name].karte)}" alt="">`:""}<b>${name.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"")}<i>Rob Run</i></b></div>
     <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3><span class="pc-ok"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#0d2e1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span></div>
     <div class="pc-unten"><div class="pc-preis">AB <span>${w==="$"?"$"+preis.toFixed(2):preis.toFixed(2).replace(".",",")+" €"}</span></div>
     <span class="pc-kauf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Buy Now</span></div></div></a>`).join("");
 }
+// Bildausschnitt pro Bild: [x %, y %, Zoom]. Mit ?bild=1 per Bild-Werkzeug einstellen.
+const BILDPOS={};
+function fbPos(n,u){const k=n+"|"+u;if(/[?&]bild=1/.test(location.search)){try{const l=JSON.parse(localStorage.bwP||"{}");if(l[k])return l[k]}catch(e){}}return BILDPOS[k]||[50,50,1]}
+function fbStil(n,u){const [x,y,z]=fbPos(n,u);return `object-position:${x}% ${y}%;transform:scale(${z});transform-origin:${x}% ${y}%`}
 // Saubere Adressen: /store/category/1-rob-run/ und /store/product/fecurity-rob-run/
 function slug(t){return t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function katUrl(n){return "/store/category/"+(SPIELE.findIndex(s=>s[0]===n)+1)+"-"+slug(n)+"/"}

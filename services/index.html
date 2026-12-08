@@ -31,6 +31,7 @@ a{color:inherit;text-decoration:none}
 @keyframes funk{0%,49%{opacity:1}50%,100%{opacity:.15}}
 .btn-dc{background:var(--dc);color:#fff;font-weight:800;font-size:12px;padding:12px 16px;border-radius:6px;display:inline-flex;gap:7px;align-items:center;text-transform:uppercase}
 .btn-dc:hover{filter:brightness(1.1)}
+.btn-dc.dunkel{background:linear-gradient(180deg,#1f2f6b,#16224f);border:1px solid #2f45a0;box-shadow:0 0 12px #1e3a9a55}.btn-dc.dunkel:hover{background:linear-gradient(180deg,#26398a,#1a2a63);filter:none}
 .rechts{margin-left:auto;display:flex;gap:16px;align-items:center;font-weight:700;font-size:13px}
 .pill{background:var(--rand);padding:10px 20px;border-radius:20px}
 .dc-n:not(:empty){margin-left:6px;padding:1px 7px;border-radius:9px;background:rgba(0,0,0,.25);font-size:12px}
@@ -159,7 +160,7 @@ html{scrollbar-width:thin;scrollbar-color:#ff8a3d transparent}::-webkit-scrollba
 .pc-zeile h3{font-size:18px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc-ok{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#123f27,#0d2e1d);color:#3ee07f;font-size:12px;font-weight:900;letter-spacing:.06em;padding:6px 12px 6px 8px;border-radius:999px;white-space:nowrap;border:1px solid #2fbf6a33;box-shadow:0 0 14px #2fd47a2e,inset 0 1px 0 #ffffff12;text-shadow:0 0 8px #3ee07f66}
 .pc-ok svg{width:15px;height:15px;flex:none;filter:drop-shadow(0 0 4px #3ee07f88)}
-.pc-bild.foto{background-size:cover;background-position:center}.pc-bild.foto b{display:none}.pc-bild.foto{transition:background-size .3s}
+.pc-bild.foto{background:#0b0b0e}.pc-bild img.fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pc-bild.foto b{display:none}.pc-bild.foto{transition:background-size .3s}
 .pc-bild canvas.fx{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pc-bild.hat-fx{background:#0b0b0e}.pc-bild b{position:relative;z-index:1}
 .pc-bild b{transition:transform .25s}.pc:hover .pc-bild b{transform:scale(1.05)}
@@ -177,7 +178,7 @@ html{scrollbar-width:thin;scrollbar-color:#ff8a3d transparent}::-webkit-scrollba
 <header class="kopf"><div class="w">
   <a class="logo" href="/"><svg viewBox="0 0 48 48" class="glogo"><circle cx="24.0" cy="24.0" r="18.7" fill="none" stroke="#fff" stroke-width="3.6"/><path d="M26.6 5.5A18.7 18.7 0 0 1 42.5 21.4" fill="none" stroke="#ff7a1a" stroke-width="3.6"/><polygon points="21.6,1.3 26.4,1.3 26.4,9.0 24.0,11.3 21.6,9.0" fill="#fff"/><polygon points="46.7,21.6 46.7,26.4 39.0,26.4 36.7,24.0 39.0,21.6" fill="#fff"/><polygon points="26.4,46.7 21.6,46.7 21.6,39.0 24.0,36.7 26.4,39.0" fill="#fff"/><polygon points="1.3,26.4 1.3,21.6 9.0,21.6 11.3,24.0 9.0,26.4" fill="#fff"/><polygon points="19.2,12.5 33.0,12.5 36.9,17.9 22.3,18.0 18.0,22.1 18.0,26.5 22.1,30.5 30.5,30.5 30.5,26.5 23.8,26.5 23.8,21.9 37.1,21.9 37.1,30.7 31.5,36.1 18.8,36.1 10.9,28.2 10.9,20.5" fill="#fff"/></svg><span>GAME<small>BOOSTER</small></span></a>
   <div class="online"><svg class="radar" viewBox="0 0 30 22"><circle cx="15" cy="11" r="2.6" fill="currentColor"/><path class="w1" d="M10 6a7 7 0 0 0 0 10M20 6a7 7 0 0 1 0 10"/><path class="w2" d="M6 2.5a12 12 0 0 0 0 17M24 2.5a12 12 0 0 1 0 17"/></svg><span id="online">–<small>ONLINE</small></span></div>
-  <a class="btn-dc" href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.7zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord</a>
+  <a class="btn-dc dunkel" href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.7zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord</a>
   <div class="rechts">
     <a class="txt st-pill" id="st-pill" href="status">Status<span class="st-bars" id="st-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span><b id="st-n">6/6</b></a>
     <a class="pill tk" href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 5v12" stroke-dasharray="2 2"/></svg>Support-Ticket</a>
@@ -227,9 +228,9 @@ html{scrollbar-width:thin;scrollbar-color:#ff8a3d transparent}::-webkit-scrollba
 </div>
 <div class="w unten"><span>© 2026 Game Booster</span><a href="#" class="hoch" aria-label="Nach oben"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></a><b class="marke-f"><span class="c">©</span> GAMEBOOSTER</b></div></footer>
 
-<script src="store.js?v=7"></script>
+<script src="store.js?v=8"></script>
 <script src="kartenfx.js?v=2"></script>
 <script src="hoch.js"></script>
-<script src="bildwerkzeug.js?v=1"></script>
+<script src="bildwerkzeug.js?v=2"></script>
 </body>
 </html>
