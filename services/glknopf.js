@@ -20,7 +20,7 @@ const ur=gl.getUniformLocation(pr,"r"),ut=gl.getUniformLocation(pr,"t"),uh=gl.ge
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const L=knoepfe.map(k=>{const c=document.createElement("canvas");c.className="glk-fx";k.prepend(c);let h=0;k.addEventListener("mouseenter",()=>h=1);k.addEventListener("mouseleave",()=>h=0);return{k,c,x:c.getContext("2d"),get h(){return h}}});
 const dpr=Math.min(2,devicePixelRatio||1);
-function bild(z){const t=still?2:z/1000;for(const o of L){const w=Math.max(1,o.k.offsetWidth*dpr|0),hh=Math.max(1,o.k.offsetHeight*dpr|0);
+function bild(z){const t=still?2:z/1000;for(const o of L){if(!o.k.contains(o.c))o.k.prepend(o.c);const w=Math.max(1,o.k.offsetWidth*dpr|0),hh=Math.max(1,o.k.offsetHeight*dpr|0);
  if(o.c.width!==w||o.c.height!==hh){o.c.width=w;o.c.height=hh}if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh}
  gl.viewport(0,0,w,hh);gl.uniform2f(ur,w,hh);gl.uniform1f(ut,t);gl.uniform1f(uh,o.h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);o.x.clearRect(0,0,w,hh);o.x.drawImage(cv,0,0)}
  if(!still)requestAnimationFrame(bild)}
