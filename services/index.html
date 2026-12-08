@@ -160,7 +160,7 @@ a{color:inherit;text-decoration:none}
 <header class="kopf"><div class="w">
   <a class="logo" href="/"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#fff" stroke-width="4"/><path d="M27 8 15 27h9l-3 13 12-19h-9z" fill="#ffd23f"/></svg><span>GAME<small>BOOSTER</small></span></a>
   <div class="online"><svg class="radar" viewBox="0 0 30 22"><circle cx="15" cy="11" r="2.6" fill="currentColor"/><path class="w1" d="M10 6a7 7 0 0 0 0 10M20 6a7 7 0 0 1 0 10"/><path class="w2" d="M6 2.5a12 12 0 0 0 0 17M24 2.5a12 12 0 0 1 0 17"/></svg><span id="online">–<small>ONLINE</small></span></div>
-  <a class="btn-dc" href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.7zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord<span class="dc-n"></span></a>
+  <a class="btn-dc" href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.7zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord</a>
   <div class="rechts">
     <a class="txt st-pill" id="st-pill" href="status.html"><i class="st-dot"></i><span>Alle Produkte undetected</span></a>
     <a class="pill tk" href="https://discord.gg/rfyZmTQSS7" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 5v12" stroke-dasharray="2 2"/></svg>Support-Ticket</a>
@@ -258,7 +258,7 @@ const DC="https://discord.gg/rfyZmTQSS7";
 // echte Mitgliederzahl vom Discord-Server (oeffentliche Einladungs-Abfrage)
 fetch("https://discord.com/api/v9/invites/rfyZmTQSS7?with_counts=true").then(r=>r.json()).then(d=>{
   const m=d.approximate_member_count,o=d.approximate_presence_count;if(!m)return;
-  document.querySelectorAll(".dc-n").forEach(x=>x.textContent=m);
+  document.getElementById("online").firstChild.nodeValue=String(o);
   document.querySelectorAll(".dc-live").forEach(x=>x.innerHTML=`<span><i></i>${o} online</span><span><i class="g"></i>${m} Mitglieder</span>`);
 }).catch(()=>{});
 // Details pro Produkt (optional). plaene: [Laufzeit, Preis, beliebt?]
@@ -392,8 +392,6 @@ fetch("status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
 const kachel=([n,c1,c2,,t])=>`<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="#" onclick="produkte('${n}');return false">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
 document.getElementById("alle").innerHTML=SPIELE.map(kachel).join("");
 document.getElementById("fliste").innerHTML=SPIELE.map(s=>`<li>${s[0]} Booster</li>`).join("");
-// Online-Zahl: zufaellig-stabil pro Stunde nur als Platzhalter, bis echte Zahl angebunden ist
-document.getElementById("online").firstChild.nodeValue=String(60+(new Date().getHours()*7)%45);
 </script>
 </body>
 </html>
