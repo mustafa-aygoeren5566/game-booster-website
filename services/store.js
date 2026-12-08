@@ -35,12 +35,12 @@ const ART={"Rob Run":`<svg class="art" viewBox="0 0 220 150" aria-hidden="true">
 // Produkte pro Spiel (Preis null = Preis im Discord)
 // Anbieter pro Spiel: [Produktname, Preis ab, Waehrung]
 const PRODUKTE={"Rob Run":[
- ["Fecurity – Rob Run",3.67,"€"],
- ["Ancient – Rob Run",3.22,"€"],
- ["Dullwave – Rob Run",3.67,"€"],
- ["Pussycat – Rob Run",3.67,"€"],
- ["Arcane – Rob Run",3.67,"€"],
- ["Ghost – Rob Run",2.30,"€"],
+ ["Fecurity – Rob Run",4.67,"€"],
+ ["Ancient – Rob Run",4.22,"€"],
+ ["Dullwave – Rob Run",4.67,"€"],
+ ["Pussycat – Rob Run",4.67,"€"],
+ ["Arcane – Rob Run",4.67,"€"],
+ ["Ghost – Rob Run",3.30,"€"],
 ]};
 const DC="https://discord.gg/rfyZmTQSS7";
 // echte Mitgliederzahl vom Discord-Server (oeffentliche Einladungs-Abfrage)
@@ -51,10 +51,10 @@ fetch("https://discord.com/api/v9/invites/rfyZmTQSS7?with_counts=true").then(r=>
 }).catch(()=>{});
 // Details pro Produkt (optional). plaene: [Laufzeit, Preis, beliebt?]
 const DETAILS={
- "Pussycat – Rob Run":{chips:["Unterstützt Steam","Unterstützt Intel & AMD","Grafikkarte Nvidia & AMD","Windows 10 & 11"],bilder:["bilder/pussycat/1.png","bilder/pussycat/2.png","bilder/pussycat/3.png"],plaene:[["1 Tag",3.67],["7 Tage",16.55,1],["30 Tage",27.59]],
+ "Pussycat – Rob Run":{chips:["Unterstützt Steam","Unterstützt Intel & AMD","Grafikkarte Nvidia & AMD","Windows 10 & 11"],bilder:["bilder/pussycat/1.png","bilder/pussycat/2.png","bilder/pussycat/3.png"],plaene:[["1 Tag",4.67],["7 Tage",18.55,1],["30 Tage",30.59]],
   features:{"Aimbot": ["Enable", "Aimbot Mode (Memory / Mouse Aim)", "Memory Aim", "Mouse Aim", "Aimbot Hitbox (Head, Neck, Body)", "Max Distance", "Smoothness", "Aimbot Key", "Draw FOV", "Filled FOV", "Aimbot FOV", "No Recoil", "No Sway", "No Spread"], "Players ESP": ["Show Players", "Draw Box", "Box Style (Full / Cornered)", "Skeleton", "Snapline", "Snaplines Style", "Ignore Dead", "Ignore Knocked", "Ignore Clan", "Player Categories (Cops, Robbers, Civilians)", "Max Distance", "Player Name", "Clan Tag", "Role", "Held Item", "Item Icons", "Armor", "Armor Color", "State", "Health", "Distance", "ID", "Font Size"], "Vehicles ESP": ["Show Vehicles", "Only Occupied Vehicles", "Hide Own Vehicle", "Hide Vehicle I Am In", "Snapline", "3D Box", "Vehicle Name", "Distance", "Owner", "Speed", "Status"], "Bots ESP": ["Show NPC", "Ignore Dead", "Name", "State", "Distance"], "CCTV ESP": ["Show Cameras", "Distance", "Hide Broken Cameras", "Camera Colors", "View Zone", "Zone Fill", "Fill", "Max Distance"], "Items ESP": ["Show Items", "Item Icons", "Distance", "Hide Empty Objects", "Max Distance", "Rarity Filter", "Price Filter", "Min Price", "Max Price", "Weapons", "Ammo", "Armor", "Equipment", "Others", "Base Price", "Sell Price", "Rarity", "Count", "Durability", "Magazine Capacity", "Inventory Size", "Details Color", "Rarity Colors"], "Objects ESP": ["Show Objects", "Item Icons", "Distance", "State", "Hide Empty Objects", "Max Distance", "Loot Nodes", "Cargo", "Cash Chargers", "Cash Nodes", "Player Bags", "Bag Contents", "Vehicle Trunks", "Security Panels", "Alarm State", "Doors", "Safe Doors", "Containers", "Hide Spots", "Others"], "Radar Hack": ["Show Radar", "Rotate with Camera", "Grid", "Role", "Distance", "Show Items", "Item Names", "Local Player", "Size", "Range", "Dot Size", "Opacity", "X / Y Position"], "Sonstiges": ["Overlay FPS", "Player Count", "List Players", "Crosshair", "Save Config", "Load Config", "Battle Mode", "Menu Key", "Language (English / Russian)"]}},
  "Dullwave – Rob Run":{chips:["Unterstützt Intel & AMD","Vollbild, Fenster & Randlos","Windows 10 (1903 – 22H2)","Windows 11 (21H2 – 26H2)"],
-  plaene:[["1 Tag",3.67],["3 Tage",7.18],["7 Tage",14.72,1],["30 Tage",25.76]],
+  plaene:[["1 Tag",4.67],["3 Tage",8.68],["7 Tage",16.72,1],["30 Tage",28.76]],
   bilder:["bilder/dullwave/1.webp","bilder/dullwave/2.webp"],
   features:{
    "Aimbot":["Enable","Ignore Knocked","Only Visible","Prediction","Silent Aim","Aim Lock","RCS","Bind","Bone Selection","Draw Snapline","Draw FOV","FOV","Smooth X / Smooth Y","Target Switch Delay","Target Switch Smooth","Distance"],
@@ -83,9 +83,9 @@ const DETAILS={
    "Free Camera":["Enable free camera","Adjust camera movement speed","Free-camera boost"],
    "Overlay Settings":["Show FPS","Battle Mode","Overlay FPS limit","Interface language selection"],
    "Configurations":["Enter a configuration name","Create a new config","Import config","Save config","Load config","Delete config","Export config"]},
-  plaene:[["1 Tag",3.22],["7 Tage",13.79,1],["30 Tage",27.59]],
+  plaene:[["1 Tag",4.22],["7 Tage",15.79,1],["30 Tage",30.59]],
   chips:["Unterstützt Windows 10/11","Unterstützt Intel & AMD","Undetected & sicher","Unterstützt Steam"]},
- "Fecurity – Rob Run":{bilder:[1,2,3,4].map(i=>`bilder/fecurity/${i}.webp`),plaene:[["1 Tag",3.67],["7 Tage",13.79,1],["30 Tage",27.59]],
+ "Fecurity – Rob Run":{bilder:[1,2,3,4].map(i=>`bilder/fecurity/${i}.webp`),plaene:[["1 Tag",4.67],["7 Tage",15.79,1],["30 Tage",30.59]],
   chips:["Unterstützt Windows 10/11","Unterstützt Intel & AMD","Undetected & sicher","Unterstützt Steam"],
   features:{
    "Aimbot":["Vectored Aim","Silent Aim","Movement Prediction","Spread Prediction","No Spread (Silent Aim)","At Shoot","Visible Only","Enemy Only","Vertical Aim Speed","Horizontal Aim Speed","FOV","Target Switch Delay","Nearest Coefficient","Maximum Distance","Ignore Knocked","Include NPCs","Aim Keys","Toggle Key","Hitbox Priority Key","Hitbox Priorities","Hand Aim Point"],
