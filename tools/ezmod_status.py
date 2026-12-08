@@ -57,11 +57,13 @@ def main():
     if not ergebnis:
         print("Keine Rob-Run-Produkte gefunden – nichts geschrieben.")
         return 1
+    # Alle Spiele: Status jeder ezMod-SKU (fuer neue Produkte wie Fortnite, Apex ...)
+    alle = {k: UMSETZUNG.get(str(v).lower(), str(v).lower()) for k, v in sorted(karte.items())}
     alt = json.loads(ZIEL.read_text(encoding="utf-8")) if ZIEL.exists() else {}
-    if alt.get("produkte") == ergebnis:
+    if alt.get("produkte") == ergebnis and alt.get("alle") == alle:
         print("Unveraendert.")
         return 0
-    neu = {"geprueft": time.strftime("%d.%m.%Y %H:%M"), "produkte": ergebnis}
+    neu = {"geprueft": time.strftime("%d.%m.%Y %H:%M"), "produkte": ergebnis, "alle": alle}
     ZIEL.write_text(json.dumps(neu, ensure_ascii=False, indent=1), encoding="utf-8")
     for n, s in ergebnis.items():
         if alt.get("produkte", {}).get(n) != s:
