@@ -83,6 +83,7 @@ a{color:inherit;text-decoration:none}
 .k .art{position:absolute;left:28%;bottom:0;height:100%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
 .k .marke{position:absolute;right:12px;top:8px;font-size:11px;font-weight:900;letter-spacing:.5px}
 .k .marke b{color:var(--gelb)}
+.k.bn{background-size:cover;background-position:center}.k.bn .art,.k.bn .titel,.k.bn .marke{display:none}
 .k .titel{position:absolute;right:18px;top:50%;transform:translateY(-40%);font-size:30px;font-weight:900;text-transform:uppercase;font-style:italic;text-align:right;line-height:.95;max-width:62%;text-shadow:0 3px 10px rgba(0,0,0,.5)}
 .k .tools{position:absolute;left:14px;top:30px;display:flex;flex-direction:column;gap:5px}
 .k .tools span{font-size:10px;font-weight:700;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:10px;width:max-content}
@@ -214,6 +215,7 @@ const SPIELE=[
  ["Rob Run","#3a1e5a","#ff3d7f",1,[B,V,C]],
 ].sort((a,b)=>a[0].localeCompare(b[0]));
 
+const BANNER={"Rob Run":"bilder/robrun.webp"};
 const ART={"Rob Run":`<svg class="art" viewBox="0 0 220 150" aria-hidden="true">
  <defs><linearGradient id="rr-g" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient>
  <radialGradient id="rr-l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3d7f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3d7f" stop-opacity="0"/></radialGradient></defs>
@@ -368,7 +370,7 @@ function zeigen(){
   [...filter.children].forEach(x=>x.classList.toggle("akt",!such&&x.dataset.b===aktiv));
   const liste=SPIELE.filter(s=>such?s[0].toLowerCase().includes(such):aktiv==="beliebt"?s[3]:s[0][0].toUpperCase()===aktiv);
   raster.innerHTML=liste.length?liste.map(([n,c1,c2,,t])=>
-    `<a class="k" style="--c1:${c1};--c2:${c2}" href="#" onclick="produkte('${n}');return false">
+    `<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="#" onclick="produkte('${n}');return false">
       ${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div>
       <div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div>
       <div class="titel">${n}</div><div class="name">${n}</div></a>`).join("")
@@ -379,7 +381,7 @@ fetch("status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
   const w=Object.entries(j.produkte).filter(([,v])=>v!=="online").map(([k])=>k.split(" ")[0]);
   if(w.length){const p=document.getElementById("st-pill");p.classList.add("upd");p.lastChild.textContent=(w.length===1?w[0]+" wird aktualisiert":w.length+" Produkte im Update")}
 }).catch(()=>{});
-const kachel=([n,c1,c2,,t])=>`<a class="k" style="--c1:${c1};--c2:${c2}" href="#" onclick="produkte('${n}');return false">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
+const kachel=([n,c1,c2,,t])=>`<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="#" onclick="produkte('${n}');return false">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
 document.getElementById("alle").innerHTML=SPIELE.map(kachel).join("");
 document.getElementById("fliste").innerHTML=SPIELE.map(s=>`<li>${s[0]} Booster</li>`).join("");
 // Online-Zahl: zufaellig-stabil pro Stunde nur als Platzhalter, bis echte Zahl angebunden ist
