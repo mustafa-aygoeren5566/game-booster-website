@@ -156,14 +156,16 @@ function bestellen(name,plan,menge,w){
   const nr=`GB-${prod}-${menge>1?menge+"X":""}${dauer}-${(plan[1]*menge).toFixed(2)}-${r.slice(0,4)}`;
   const m=document.createElement("div");m.className="best";
   m.innerHTML=`<div class="best-box"><button class="best-zu" aria-label="Schließen">×</button>
-   <h3>Jetzt bezahlen</h3>
-   <p class="best-was">${name} · ${plan[0]}${menge>1?" · "+menge+"×":""} · <b>${geld(plan[1]*menge,w)}</b></p>
-   <button class="btn-dc best-whop" style="width:100%;margin:6px 0 4px">Sofort bezahlen (Karte, PayPal, Apple Pay …)</button>
-   <p style="font-size:.85em;opacity:.75;margin:0 0 14px">Nach der Zahlung bekommst du den Discord-Link, dort erhältst du deinen Key.</p>
-   <h3 style="margin-top:6px">Oder per Überweisung über Discord</h3>
-   <div class="best-nr"><b>${nr}</b><button class="best-kopie">Kopieren</button></div>
-   <ol><li>Kopiere die Bestellnummer.</li><li>Tritt unserem Discord bei und klicke im Kanal <a class="dc-kanal" href="https://discord.com/channels/1569664961469358201/1579785579946582087" target="_blank" rel="noopener">🛒┃𝗕𝗲𝘀𝘁𝗲𝗹𝗹𝗲𝗻</a> auf <b>Bestellung aufgeben</b>.</li><li>Gib die Nummer ein. Der Bot schickt dir die Zahlungsdaten.</li><li>Überweise per <b>Echtzeitüberweisung</b>. Sobald das Geld da ist, bekommst du deinen Key.</li></ol>
-   <a class="btn-dc" href="${DC}" target="_blank" rel="noopener">Discord öffnen</a></div>`;
+   <div class="bz-kopf"><div><small>Deine Bestellung</small><h3>${name}</h3><span>${plan[0]}${menge>1?" · "+menge+"×":""}</span></div><b>${geld(plan[1]*menge,w)}</b></div>
+   <div class="bz-opt bz-top"><div class="bz-titel"><b>Sofort bezahlen</b><em>Empfohlen</em></div>
+    <div class="bz-chips"><i>Karte</i><i>PayPal</i><i>Apple Pay</i><i>Google Pay</i><i>Klarna</i></div>
+    <button class="kaufen best-whop">Jetzt bezahlen · ${geld(plan[1]*menge,w)}</button>
+    <p class="bz-info">🔒 Sichere Zahlung über Whop · Danach bekommst du den Discord-Link für deinen Key</p></div>
+   <div class="bz-oder"><span>oder</span></div>
+   <details class="bz-opt"><summary><b>Per Echtzeitüberweisung</b><span>über Discord</span></summary>
+    <div class="best-nr"><b>${nr}</b><button class="best-kopie">Kopieren</button></div>
+    <ol><li>Bestellnummer kopieren.</li><li>Im Discord-Kanal <a class="dc-kanal" href="https://discord.com/channels/1569664961469358201/1579785579946582087" target="_blank" rel="noopener">🛒┃𝗕𝗲𝘀𝘁𝗲𝗹𝗹𝗲𝗻</a> auf <b>Bestellung aufgeben</b> klicken.</li><li>Nummer eingeben – der Bot schickt dir die Zahlungsdaten.</li><li>Sobald das Geld da ist, bekommst du deinen Key.</li></ol>
+    <a class="btn-dc" href="${DC}" target="_blank" rel="noopener">Discord öffnen</a></details></div>`;
   m.onclick=e=>{if(e.target===m||e.target.closest(".best-zu"))m.remove();
     if(e.target.closest(".best-kopie")){navigator.clipboard.writeText(nr);e.target.textContent="Kopiert ✓"}
     const wb=e.target.closest(".best-whop");if(wb&&!wb.disabled){wb.disabled=true;wb.textContent="Weiterleitung …";
