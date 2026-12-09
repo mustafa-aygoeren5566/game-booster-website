@@ -4,7 +4,7 @@
 const PRODUKT = "prod_f5x2CFNvE3o1B"; // unsichtbares Whop-Produkt "Bestellung Gamebooster"
 
 async function plaene(ctx, name) {
-  const r = await ctx.env.ASSETS.fetch(new URL("/services/store.js", ctx.request.url));
+  const r = await fetch("https://gamebooster-services.de/store.js?v=" + Date.now().toString().slice(0, 7));
   const js = await r.text();
   const key = JSON.stringify(name) + ":{";
   const i = js.indexOf(key);
