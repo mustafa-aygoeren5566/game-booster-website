@@ -149,6 +149,21 @@ const kurz=n=>n.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"");
 // Bestellnummer: GB-<PRODUKT>-<[Menge X]DAUER>-<PREIS>-<Zufall>, z. B. GB-PUSSYCAT-30TAGE-27.59-K7Q9. Der Discord-Bot liest sie aus
 // und nimmt Preis und Laufzeit aus seiner eigenen Preisliste (bot/preise.json), nicht von hier.
 const CODE={"Fecurity – Rob Run":"FEC","Ancient – Rob Run":"ANC","Dullwave – Rob Run":"DUL","Pussycat – Rob Run":"PUS","Arcane – Rob Run":"ARC","Ghost – Rob Run":"GHO"};
+// Whop-Checkout im Fenster (Whop Elements); faellt auf Weiterleitung zurueck
+function whopLaden(){return window.WhopElements?Promise.resolve():new Promise((ok,nein)=>{const sc=document.createElement("script");
+  sc.src="https://cdn.whop.com/elements/amber/elements.js";sc.setAttribute("data-whop-elements","");sc.onload=ok;sc.onerror=nein;document.head.appendChild(sc)})}
+function whopPopup(m,d,name,plan,menge,w,nr){
+  const box=m.querySelector(".best-box");box.classList.add("bz-pay");
+  box.innerHTML=`<button class="best-zu" aria-label="Schließen">×</button>
+   <div class="bz-kopf"><div><small>Sichere Zahlung</small><h3>${name}</h3><span>${plan[0]}${menge>1?" · "+menge+"×":""} · inkl. MwSt.</span></div><b>${geld(plan[1]*menge,w)}</b></div>
+   <div id="whop-co"><div class="bz-lade"><i></i>Zahlung wird geladen …</div></div>
+   <p class="bz-info">🔒 Verschlüsselt über Whop · Bestellnummer ${nr}</p>`;
+  whopLaden().then(()=>{const co=window.WhopElements().checkout.create({checkoutConfiguration:d.id,
+     returnUrl:location.origin+"/?bezahlt="+encodeURIComponent(nr),
+     onComplete:()=>{location.href=location.origin+"/?bezahlt="+encodeURIComponent(nr)}});
+    co.create("checkout").mount("#whop-co")}).catch(()=>{location.href=d.url});
+  setTimeout(()=>{const c=document.getElementById("whop-co");if(c&&c.querySelector(".bz-lade"))location.href=d.url},12000);
+}
 function bestellen(name,plan,menge,w){
   const z="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=[...crypto.getRandomValues(new Uint8Array(5))].map(x=>z[x%z.length]).join("");
   const d=DETAILS[name]||{},pl=d.plaene||[plan],i=Math.max(0,pl.findIndex(x=>x[0]===plan[0]));
@@ -170,7 +185,7 @@ function bestellen(name,plan,menge,w){
     if(e.target.closest(".best-kopie")){navigator.clipboard.writeText(nr);e.target.textContent="Kopiert ✓"}
     const wb=e.target.closest(".best-whop");if(wb&&!wb.disabled){wb.disabled=true;wb.textContent="Weiterleitung …";
       fetch("/api/whop",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:encodeURIComponent(name),plan:encodeURIComponent(plan[0]),menge,nr})})
-       .then(r=>r.json()).then(d=>{if(d.url)location.href=d.url;else throw 0})
+       .then(r=>r.json()).then(d=>{if(!d.url)throw 0;whopPopup(m,d,name,plan,menge,w,nr)})
        .catch(()=>{wb.textContent="Gerade nicht möglich – bitte Überweisung nutzen";})}};
   document.body.appendChild(m);
 }

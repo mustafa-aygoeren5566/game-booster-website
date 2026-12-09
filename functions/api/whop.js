@@ -49,12 +49,12 @@ export async function onRequestPost(ctx) {
     method: "POST",
     headers: { "Authorization": "Bearer " + ctx.env.WHOP_API_KEY, "Api-Version-Date": "2026-11-04-1", "Content-Type": "application/json" },
     body: JSON.stringify({
-      variant: { product_id: PRODUKT, title: titel(name, dauer, menge), billing_type: "one_time", initial_price: preis, currency: "eur" },
+      variant: { product_id: PRODUKT, title: titel(name, dauer, menge), billing_type: "one_time", initial_price: preis, currency: "eur", override_tax_type: "inclusive" },
       redirect_url: `${host}/?bezahlt=${encodeURIComponent(nr)}`,
       metadata: { nr, name, plan: dauer, menge: String(menge) }
     })
   });
   const d = await r.json().catch(() => ({}));
   if (!r.ok || !d.purchase_url) return antwort({ fehler: "whop" }, 502);
-  return antwort({ url: d.purchase_url });
+  return antwort({ url: d.purchase_url, id: d.id });
 }
