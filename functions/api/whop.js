@@ -8,11 +8,19 @@ async function plaene(ctx, name) {
   const js = await r.text();
   const key = JSON.stringify(name) + ":{";
   const i = js.indexOf(key);
-  if (i < 0) return null;
-  const ende = js.indexOf("\n", i);
-  const zeile = js.slice(i, ende < 0 ? undefined : ende);
-  const m = zeile.match(/plaene:(\[\[.*?\]\])\}/);
-  if (!m) return null;
+  // Eintrag geht bis zum naechsten Produkt-Schluessel (kann mehrzeilig sein)
+  const rest = i < 0 ? "" : js.slice(i + key.length);
+  const n = rest.search(/\n\s*"[^"\n]+":\{/);
+  const eintrag = n < 0 ? rest : rest.slice(0, n);
+  const m = eintrag.match(/plaene:(\[\[[^\n]*?\]\])\}/);
+  if (!m) {
+    // ohne Planliste: Grundpreis aus PRODUKTE (["Name",preis,"€"]) als Plan "Ab"
+    const k = "[" + JSON.stringify(name) + ",";
+    const g = js.indexOf(k);
+    if (g < 0) return null;
+    const p = parseFloat(js.slice(g + k.length, g + k.length + 12));
+    return p > 0 ? [["Ab", p]] : null;
+  }
   try { return JSON.parse(m[1]); } catch { return null; }
 }
 
