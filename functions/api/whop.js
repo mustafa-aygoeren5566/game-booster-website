@@ -12,7 +12,7 @@ async function plaene(ctx, name) {
   const rest = i < 0 ? "" : js.slice(i + key.length);
   const n = rest.search(/\n\s*"[^"\n]+":\{/);
   const eintrag = n < 0 ? rest : rest.slice(0, n);
-  const m = eintrag.match(/plaene:(\[\[[^\n]*?\]\])\}/);
+  const m = eintrag.match(/plaene:(\[\[[^\n]*?\]\])/);
   if (!m) {
     // ohne Planliste: Grundpreis aus PRODUKTE (["Name",preis,"€"]) als Plan "Ab"
     const k = "[" + JSON.stringify(name) + ",";
