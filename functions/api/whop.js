@@ -16,6 +16,13 @@ async function plaene(ctx, name) {
   try { return JSON.parse(m[1]); } catch { return null; }
 }
 
+// Whop erlaubt nur kurze Titel (~30 Zeichen): Spielname weg, dann kuerzen.
+function titel(name, dauer, menge) {
+  const kurz = name.replace(/\s*[–-]\s*(Rob Run|Fortnite)$/i, "");
+  const rest = " " + dauer + (menge > 1 ? " x" + menge : "");
+  return (kurz.slice(0, Math.max(5, 30 - rest.length)).trim() + rest).slice(0, 30);
+}
+
 export async function onRequestPost(ctx) {
   const antwort = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
   if (!ctx.env.WHOP_API_KEY) return antwort({ fehler: "nicht eingerichtet" }, 503);
@@ -34,7 +41,7 @@ export async function onRequestPost(ctx) {
     method: "POST",
     headers: { "Authorization": "Bearer " + ctx.env.WHOP_API_KEY, "Api-Version-Date": "2026-11-04-1", "Content-Type": "application/json" },
     body: JSON.stringify({
-      variant: { product_id: PRODUKT, title: `${name} · ${dauer}${menge > 1 ? " · " + menge + "x" : ""}`.slice(0, 80), billing_type: "one_time", initial_price: preis, currency: "eur" },
+      variant: { product_id: PRODUKT, title: titel(name, dauer, menge), billing_type: "one_time", initial_price: preis, currency: "eur" },
       redirect_url: `${host}/?bezahlt=${encodeURIComponent(nr)}`,
       metadata: { nr, name, plan: dauer, menge: String(menge) }
     })
