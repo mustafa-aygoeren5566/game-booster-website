@@ -167,7 +167,7 @@ function bestellen(name,plan,menge,w){
   m.onclick=e=>{if(e.target===m||e.target.closest(".best-zu"))m.remove();
     if(e.target.closest(".best-kopie")){navigator.clipboard.writeText(nr);e.target.textContent="Kopiert ✓"}
     const wb=e.target.closest(".best-whop");if(wb&&!wb.disabled){wb.disabled=true;wb.textContent="Weiterleitung …";
-      fetch("/api/whop",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,plan:plan[0],menge,nr})})
+      fetch("/api/whop",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:encodeURIComponent(name),plan:encodeURIComponent(plan[0]),menge,nr})})
        .then(r=>r.json()).then(d=>{if(d.url)location.href=d.url;else throw 0})
        .catch(()=>{wb.textContent="Gerade nicht möglich – bitte Überweisung nutzen";})}};
   document.body.appendChild(m);

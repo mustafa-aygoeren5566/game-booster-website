@@ -6,7 +6,6 @@ const PRODUKT = "prod_f5x2CFNvE3o1B"; // unsichtbares Whop-Produkt "Bestellung G
 async function plaene(ctx, name) {
   const r = await fetch("https://gamebooster-services.de/store.js?v=" + Date.now().toString().slice(0, 7));
   const js = await r.text();
-  ctx.dbg = r.status + " " + js.length;
   const key = JSON.stringify(name) + ":{";
   const i = js.indexOf(key);
   if (i < 0) return null;
@@ -22,12 +21,13 @@ export async function onRequestPost(ctx) {
   if (!ctx.env.WHOP_API_KEY) return antwort({ fehler: "nicht eingerichtet" }, 503);
   let b;
   try { b = await ctx.request.json(); } catch { return antwort({ fehler: "ungueltig" }, 400); }
-  const name = String(b.name || "").slice(0, 120), dauer = String(b.plan || "").slice(0, 60);
+  const dek = v => { try { return decodeURIComponent(String(v || "")); } catch { return ""; } };
+  const name = dek(b.name).slice(0, 120), dauer = dek(b.plan).slice(0, 60);
   const menge = Math.min(10, Math.max(1, parseInt(b.menge) || 1));
   const nr = String(b.nr || "").replace(/[^A-Z0-9.\-]/gi, "").slice(0, 60);
   const pl = await plaene(ctx, name);
   const p = pl && pl.find(x => x[0] === dauer);
-  if (!p) return antwort({ fehler: "produkt", dbg: ctx.dbg, name }, 404);
+  if (!p) return antwort({ fehler: "produkt" }, 404);
   const preis = Math.round(p[1] * menge * 100) / 100;
   const host = "https://gamebooster-services.de";
   const r = await fetch("https://api.whop.com/api/v1/checkout_configurations", {
