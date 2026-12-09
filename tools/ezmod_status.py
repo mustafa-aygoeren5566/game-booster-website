@@ -19,6 +19,8 @@ PRODUKTE = {
     "Pussycat – Rob Run": ["PUSSROB"],
     "Arcane – Rob Run": ["ARCROBRN"],
     "Ghost – Rob Run": ["GHTROBRNF1D", "GHTROBRNE1D"],
+    "Phoenix Internal – Rob Run": ["PHOERBI"],
+    "Phoenix External – Rob Run": ["PHOERBE"],
 }
 # ezMod-Status -> unser Status (online/update/offline)
 UMSETZUNG = {

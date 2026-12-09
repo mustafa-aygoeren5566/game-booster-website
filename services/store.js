@@ -55,10 +55,11 @@ const PRODUKTE={"Rob Run":[
  ["Reported Spoofer",29.49,"€"],
 ]};
 // Fortnite: Status live vom Waechter (status.json "alle")
-const FNSKU={"Fecurity – Fortnite":"FECFN","Ancient – Fortnite":"ANCFN","Dullwave – Fortnite":"DWFN","Arcane – Fortnite":"ARCFNITE","Ghost – Fortnite":"GHSFNE1D"};
+const FNSKU={"Fecurity – Fortnite":"FECFN","Ancient – Fortnite":"ANCFN","Dullwave – Fortnite":"DWFN","Arcane – Fortnite":"ARCFNITE","Ghost – Fortnite":"GHSFNE1D","Fecurity – Rob Run":"FECROBRUN","Ancient – Rob Run":"ANCROBRNN","Dullwave – Rob Run":"DWROBRUN","Pussycat – Rob Run":"PUSSROB","Arcane – Rob Run":"ARCROBRN","Ghost – Rob Run":"GHTROBRNF1D","Phoenix Internal – Rob Run":"PHOERBI","Phoenix External – Rob Run":"PHOERBE"};
 let ALLE={};try{ALLE=JSON.parse(localStorage.gbSt).alle||{}}catch(e){}
 const fnSt=n=>FNSKU[n]?(ALLE[FNSKU[n]]||"update"):null;
-const ROT=n=>{const t=fnSt(n);return t&&t!=="online"?t:null};
+const ST=n=>{const t=fnSt(n);return t&&t!=="online"?t:null};
+const ROT=n=>{const t=ST(n);return t&&t!=="test"?t:null};
 const ICO_U='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>',ICO_T='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M22.7 19 13.6 9.9a6 6 0 0 0-7.9-7.6l3.9 3.9-2.8 2.8-4-3.9a6 6 0 0 0 7.7 7.9l9.1 9.1a1 1 0 0 0 1.4 0l1.7-1.7a1 1 0 0 0 0-1.4z"/></svg>';
 const ROTTXT={update:ICO_U+"UPDATING",test:ICO_T+"TESTING",offline:"● OFFLINE"};
 const DC="https://discord.gg/rfyZmTQSS7";
@@ -245,7 +246,7 @@ function karten(){
   document.getElementById("sort-menu").innerHTML=SORT.map(([k,t])=>`<button data-k="${k}" class="${k===sortArt?"akt":""}"><i></i>${t}</button>`).join("");
   document.getElementById("pk-raster").innerHTML=pr.map(([name,preis,w])=>
    `<a class="pc" href="${prodUrl(name)}"><div class="pc-bild${(DETAILS[name]||{}).karte?" foto":""}" style="--c2:${sp[2]}55">${(DETAILS[name]||{}).karte?`<img class="fb" data-p="${name}" data-u="${DETAILS[name].karte}" src="${DETAILS[name].karte.replace(/\.webp$/,"-k.webp")}" decoding="async" fetchpriority="high" style="${fbStil(name,DETAILS[name].karte)}" alt="">`:""}<b>${name.split(" – ")[0]}<i>${katAkt}</i></b></div>
-    <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3>${ROT(name)?`<span class="pc-ok rot ${ROT(name)}">${ROTTXT[ROT(name)]||"● NICHT VERFÜGBAR"}</span>`:`<span class="pc-ok"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#0d2e1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span>`}</div>
+    <div class="pc-info"><div class="pc-zeile"><h3 title="${name}">${name}</h3>${ST(name)?`<span class="pc-ok rot ${ST(name)}">${ROTTXT[ST(name)]||"● NICHT VERFÜGBAR"}</span>`:`<span class="pc-ok"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#0d2e1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>UNDETECTED</span>`}</div>
     <div class="pc-unten"><div class="pc-preis">AB <span>${w==="$"?"$"+preis.toFixed(2):preis.toFixed(2).replace(".",",")+" €"}</span></div>
     <span class="pc-kauf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Buy Now</span></div></div></a>`).join("");
 }

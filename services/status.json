@@ -1,12 +1,14 @@
 {
- "geprueft": "09.12.2026 11:13",
+ "geprueft": "09.12.2026 13:25",
  "produkte": {
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "online",
   "Dullwave – Rob Run": "online",
   "Pussycat – Rob Run": "online",
   "Arcane – Rob Run": "test",
-  "Ghost – Rob Run": "online"
+  "Ghost – Rob Run": "online",
+  "Phoenix Internal – Rob Run": "online",
+  "Phoenix External – Rob Run": "online"
  },
  "alle": {
   "0XFIVEM": "update",
