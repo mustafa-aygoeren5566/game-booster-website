@@ -156,13 +156,15 @@ function whopPopup(m,d,name,plan,menge,w,nr){
   const box=m.querySelector(".best-box");box.classList.add("bz-pay");
   box.innerHTML=`<button class="best-zu" aria-label="Schließen">×</button>
    <div class="bz-kopf"><div><small>Sichere Zahlung</small><h3>${name}</h3><span>${plan[0]}${menge>1?" · "+menge+"×":""} · inkl. MwSt.</span></div><b>${geld(plan[1]*menge,w)}</b></div>
-   <div id="whop-co"><div class="bz-lade"><i></i>Zahlung wird geladen …</div></div>
+   <div class="bz-co"><div class="bz-lade"><i></i>Zahlung wird geladen …</div><div id="whop-co"></div></div>
    <p class="bz-info">🔒 Verschlüsselt über Whop · Bestellnummer ${nr}</p>`;
-  whopLaden().then(()=>{const co=window.WhopElements().checkout.create({checkoutConfiguration:d.id,
+  whopLaden().then(()=>{const co=window.WhopElements().checkout.create({checkoutConfiguration:d.id,appearance:{theme:"dark"},locale:"de",
      returnUrl:location.origin+"/?bezahlt="+encodeURIComponent(nr),
      onComplete:()=>{location.href=location.origin+"/?bezahlt="+encodeURIComponent(nr)}});
-    co.create("checkout").mount("#whop-co")}).catch(()=>{location.href=d.url});
-  setTimeout(()=>{const c=document.getElementById("whop-co");if(c&&c.querySelector(".bz-lade"))location.href=d.url},12000);
+    co.create("checkout").mount("#whop-co");
+    const fertig=()=>{const l=box.querySelector(".bz-lade");if(l)l.remove()};
+    const f=box.querySelector("#whop-co iframe");if(f)f.addEventListener("load",fertig);setTimeout(fertig,2500)}).catch(()=>{location.href=d.url});
+  setTimeout(()=>{if(document.body.contains(box)&&!box.querySelector("#whop-co iframe"))location.href=d.url},12000);
 }
 function bestellen(name,plan,menge,w){
   const z="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=[...crypto.getRandomValues(new Uint8Array(5))].map(x=>z[x%z.length]).join("");
