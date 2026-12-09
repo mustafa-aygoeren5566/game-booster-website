@@ -155,10 +155,10 @@ function whopLaden(){return window.WhopElements?Promise.resolve():new Promise((o
 function whopPopup(m,d,name,plan,menge,w,nr){
   const box=m.querySelector(".best-box");box.classList.add("bz-pay");
   box.innerHTML=`<button class="best-zu" aria-label="Schließen">×</button>
-   <div class="bz-kopf"><div><small>Sichere Zahlung</small><h3>${name}</h3><span>${plan[0]}${menge>1?" · "+menge+"×":""} · inkl. MwSt.</span></div><b>${geld(plan[1]*menge,w)}</b></div>
+   <div class="bz-kopf"><div><small><span class="bz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Sichere Zahlung</small><h3>${name}</h3><span>${plan[0]}${menge>1?" · "+menge+"×":""} · inkl. MwSt.</span></div><b>${geld(plan[1]*menge,w)}</b></div>
    <div class="bz-co"><div class="bz-lade"><i></i>Zahlung wird geladen …</div><div id="whop-co"></div></div>
-   <p class="bz-info">🔒 Verschlüsselt über Whop · Bestellnummer ${nr}</p>`;
-  whopLaden().then(()=>{const co=window.WhopElements().checkout.create({checkoutConfiguration:d.id,appearance:{theme:"dark"},locale:"de",
+   <div class="bz-fuss"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>SSL-verschlüsselt</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Käuferschutz</span><span>#${nr.split("-").pop()}</span></div>`;
+  whopLaden().then(()=>{const co=window.WhopElements().checkout.create({checkoutConfiguration:d.id,appearance:{theme:"light"},locale:"de",
      returnUrl:location.origin+"/?bezahlt="+encodeURIComponent(nr),
      onComplete:()=>{location.href=location.origin+"/?bezahlt="+encodeURIComponent(nr)}});
     co.create("checkout").mount("#whop-co");
@@ -174,15 +174,15 @@ function bestellen(name,plan,menge,w){
   const m=document.createElement("div");m.className="best";
   m.innerHTML=`<div class="best-box"><button class="best-zu" aria-label="Schließen">×</button>
    <div class="bz-kopf"><div><small>Deine Bestellung</small><h3>${name}</h3><span>${plan[0]}${menge>1?" · "+menge+"×":""}</span></div><b>${geld(plan[1]*menge,w)}</b></div>
-   <div class="bz-opt bz-top"><div class="bz-titel"><b>Sofort bezahlen</b><em>Empfohlen</em></div>
-    <div class="bz-chips"><i>Karte</i><i>PayPal</i><i>Apple Pay</i><i>Google Pay</i><i>Klarna</i></div>
+   <div class="bz-opt bz-top"><div class="bz-titel"><b><span class="bz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Sofort bezahlen</b><em>Empfohlen</em></div>
+    <div class="bz-chips"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>Karte</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h.01"/></svg>PayPal</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h.01"/></svg>Apple Pay</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h.01"/></svg>Google Pay</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>Klarna</i></div>
     <button class="kaufen best-whop">Jetzt bezahlen · ${geld(plan[1]*menge,w)}</button>
-    <p class="bz-info">🔒 Sichere Zahlung über Whop · Danach bekommst du den Discord-Link für deinen Key</p></div>
+    <p class="bz-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Verschlüsselt über Whop · Key danach per Discord</p></div>
    <div class="bz-oder"><span>oder</span></div>
-   <details class="bz-opt"><summary><b>Per Echtzeitüberweisung</b><span>über Discord</span></summary>
+   <details class="bz-opt"><summary><b><span class="bz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span>Per Echtzeitüberweisung</b><span>über Discord</span></summary>
     <div class="best-nr"><b>${nr}</b><button class="best-kopie">Kopieren</button></div>
     <ol><li>Bestellnummer kopieren.</li><li>Im Discord-Kanal <a class="dc-kanal" href="https://discord.com/channels/1569664961469358201/1579785579946582087" target="_blank" rel="noopener">🛒┃𝗕𝗲𝘀𝘁𝗲𝗹𝗹𝗲𝗻</a> auf <b>Bestellung aufgeben</b> klicken.</li><li>Nummer eingeben – der Bot schickt dir die Zahlungsdaten.</li><li>Sobald das Geld da ist, bekommst du deinen Key.</li></ol>
-    <a class="btn-dc" href="${DC}" target="_blank" rel="noopener">Discord öffnen</a></details></div>`;
+    <a class="btn-dc" href="${DC}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.3A17 17 0 0 0 15 4l-.5 1.1a15.6 15.6 0 0 0-5 0L9 4a17 17 0 0 0-4.3 1.3C2 9.4 1.3 13.3 1.6 17.2A17 17 0 0 0 6.9 20l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 10.6 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.3-2.7c.4-4.5-.7-8.4-3.1-11.9zM8.7 14.8c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>Discord öffnen</a></details></div>`;
   m.onclick=e=>{if(e.target===m||e.target.closest(".best-zu"))m.remove();
     if(e.target.closest(".best-kopie")){navigator.clipboard.writeText(nr);e.target.textContent="Kopiert ✓"}
     const wb=e.target.closest(".best-whop");if(wb&&!wb.disabled){wb.disabled=true;wb.textContent="Weiterleitung …";
