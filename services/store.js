@@ -156,13 +156,20 @@ function bestellen(name,plan,menge,w){
   const nr=`GB-${prod}-${menge>1?menge+"X":""}${dauer}-${(plan[1]*menge).toFixed(2)}-${r.slice(0,4)}`;
   const m=document.createElement("div");m.className="best";
   m.innerHTML=`<div class="best-box"><button class="best-zu" aria-label="Schließen">×</button>
-   <h3>Deine Bestellnummer</h3>
-   <div class="best-nr"><b>${nr}</b><button class="best-kopie">Kopieren</button></div>
+   <h3>Jetzt bezahlen</h3>
    <p class="best-was">${name} · ${plan[0]}${menge>1?" · "+menge+"×":""} · <b>${geld(plan[1]*menge,w)}</b></p>
+   <button class="btn-dc best-whop" style="width:100%;margin:6px 0 4px">Sofort bezahlen (Karte, PayPal, Apple Pay …)</button>
+   <p style="font-size:.85em;opacity:.75;margin:0 0 14px">Nach der Zahlung bekommst du den Discord-Link, dort erhältst du deinen Key.</p>
+   <h3 style="margin-top:6px">Oder per Überweisung über Discord</h3>
+   <div class="best-nr"><b>${nr}</b><button class="best-kopie">Kopieren</button></div>
    <ol><li>Kopiere die Bestellnummer.</li><li>Tritt unserem Discord bei und klicke im Kanal <a class="dc-kanal" href="https://discord.com/channels/1569664961469358201/1579785579946582087" target="_blank" rel="noopener">🛒┃𝗕𝗲𝘀𝘁𝗲𝗹𝗹𝗲𝗻</a> auf <b>Bestellung aufgeben</b>.</li><li>Gib die Nummer ein. Der Bot schickt dir die Zahlungsdaten.</li><li>Überweise per <b>Echtzeitüberweisung</b>. Sobald das Geld da ist, bekommst du deinen Key.</li></ol>
    <a class="btn-dc" href="${DC}" target="_blank" rel="noopener">Discord öffnen</a></div>`;
   m.onclick=e=>{if(e.target===m||e.target.closest(".best-zu"))m.remove();
-    if(e.target.closest(".best-kopie")){navigator.clipboard.writeText(nr);e.target.textContent="Kopiert ✓"}};
+    if(e.target.closest(".best-kopie")){navigator.clipboard.writeText(nr);e.target.textContent="Kopiert ✓"}
+    const wb=e.target.closest(".best-whop");if(wb&&!wb.disabled){wb.disabled=true;wb.textContent="Weiterleitung …";
+      fetch("/api/whop",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,plan:plan[0],menge,nr})})
+       .then(r=>r.json()).then(d=>{if(d.url)location.href=d.url;else throw 0})
+       .catch(()=>{wb.textContent="Gerade nicht möglich – bitte Überweisung nutzen";})}};
   document.body.appendChild(m);
 }
 function detail(kat,name){
@@ -292,3 +299,12 @@ fetch("/status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{localStorage
 const kachel=([n,c1,c2,,t])=>`<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="${katUrl(n)}">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
 document.getElementById("alle").innerHTML=SPIELE.map(kachel).join("");
 document.getElementById("fliste").innerHTML=SPIELE.map(s=>`<li>${s[0]}</li>`).join("");
+
+(()=>{const q=new URLSearchParams(location.search).get("bezahlt");if(q===null)return;
+ const m=document.createElement("div");m.className="best";
+ m.innerHTML=`<div class="best-box"><button class="best-zu" aria-label="Schließen">×</button><h3>Danke für deinen Kauf! ✓</h3>
+  ${q?`<div class="best-nr"><b>${q.replace(/[^A-Z0-9.\-]/gi,"")}</b></div>`:""}
+  <ol><li>Tritt unserem Discord bei.</li><li>Öffne ein Ticket und schick deine Bestellnummer und die Whop-Quittung (E-Mail).</li><li>Du bekommst deinen Key.</li></ol>
+  <a class="btn-dc" href="${DC}" target="_blank" rel="noopener">Discord beitreten</a></div>`;
+ m.onclick=e=>{if(e.target===m||e.target.closest(".best-zu"))m.remove()};document.body.appendChild(m);
+ history.replaceState(null,"",location.pathname)})();
