@@ -4,8 +4,9 @@
 const PRODUKT = "prod_f5x2CFNvE3o1B"; // unsichtbares Whop-Produkt "Bestellung Gamebooster"
 
 async function plaene(ctx, name) {
-  const r = await fetch("https://gamebooster-services.de/store.js?v=" + Date.now().toString().slice(0, 7));
+  const r = await ctx.env.ASSETS.fetch(new URL("/services/store.js", ctx.request.url));
   const js = await r.text();
+  ctx.dbg = r.status + " " + js.length + " " + js.slice(0, 40);
   const key = JSON.stringify(name) + ":{";
   const i = js.indexOf(key);
   if (i < 0) return null;
@@ -27,7 +28,7 @@ export async function onRequestPost(ctx) {
   const nr = String(b.nr || "").replace(/[^A-Z0-9.\-]/gi, "").slice(0, 60);
   const pl = await plaene(ctx, name);
   const p = pl && pl.find(x => x[0] === dauer);
-  if (!p) return antwort({ fehler: "produkt" }, 404);
+  if (!p) return antwort({ fehler: "produkt", dbg: ctx.dbg }, 404);
   const preis = Math.round(p[1] * menge * 100) / 100;
   const host = "https://gamebooster-services.de";
   const r = await fetch("https://api.whop.com/api/v1/checkout_configurations", {
