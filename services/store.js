@@ -149,15 +149,38 @@ const kurz=n=>n.replace(/ ?[–-] ?Rob Run|Rob Run ?/i,"");
 // Bestellnummer: GB-<PRODUKT>-<[Menge X]DAUER>-<PREIS>-<Zufall>, z. B. GB-PUSSYCAT-30TAGE-27.59-K7Q9. Der Discord-Bot liest sie aus
 // und nimmt Preis und Laufzeit aus seiner eigenen Preisliste (bot/preise.json), nicht von hier.
 const CODE={"Fecurity – Rob Run":"FEC","Ancient – Rob Run":"ANC","Dullwave – Rob Run":"DUL","Pussycat – Rob Run":"PUS","Arcane – Rob Run":"ARC","Ghost – Rob Run":"GHO"};
+// WebGL-Shader hinter Element (Popup-Hintergrund bzw. Bezahl-Knopf); stoppt, sobald das Element weg ist.
+function bzShader(el,knopf){
+  const cv=document.createElement("canvas");cv.className="bz-gl";const gl=cv.getContext("webgl",{premultipliedAlpha:false,alpha:true});if(!gl)return;
+  const fs=`precision mediump float;uniform vec2 r;uniform float t;
+float n(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
+float s(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(n(i),n(i+vec2(1,0)),f.x),mix(n(i+vec2(0,1)),n(i+1.),f.x),f.y);}
+void main(){vec2 u=gl_FragCoord.xy/r;vec2 q=u*vec2(r.x/r.y,1.)*${knopf?"3.":"2."};
+float f=s(q+vec2(t*.25,-t*.18))*.6+s(q*2.-vec2(t*.4,t*.12))*.4;
+${knopf?`vec3 c=mix(vec3(1.,.8,.22),vec3(1.,.46,.13),u.x*.7+f*.45);c+=vec3(1.,.92,.65)*pow(f,3.)*.55;
+float g=smoothstep(.07,0.,abs(u.x-fract(t*.3)*1.6+.3-u.y*.25));c+=g*.45;gl_FragColor=vec4(c,1.);`
+:`float top=smoothstep(.35,1.,u.y);float a=(f*.55+.25)*top*.55+pow(f,4.)*.12;
+vec3 c=mix(vec3(1.,.55,.15),vec3(1.,.82,.25),f);gl_FragColor=vec4(c*a,a);`}}`;
+  const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const pl=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
+  const ur=gl.getUniformLocation(pr,"r"),ut=gl.getUniformLocation(pr,"t");el.prepend(cv);const t0=performance.now();
+  const lauf=()=>{if(!document.body.contains(cv))return;const d=Math.min(devicePixelRatio,2),w=el.clientWidth*d|0,h=(knopf?el.clientHeight:Math.min(el.clientHeight,260))*d|0;
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.uniform2f(ur,w,h);gl.uniform1f(ut,(performance.now()-t0)/1000);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(lauf)};lauf();
+}
 // Whop-Checkout im Fenster (Whop Elements); faellt auf Weiterleitung zurueck
 function whopLaden(){return window.WhopElements?Promise.resolve():new Promise((ok,nein)=>{const sc=document.createElement("script");
   sc.src="https://cdn.whop.com/elements/amber/elements.js";sc.setAttribute("data-whop-elements","");sc.onload=ok;sc.onerror=nein;document.head.appendChild(sc)})}
 function whopPopup(m,d,name,plan,menge,w,nr){
   const box=m.querySelector(".best-box");box.classList.add("bz-pay");
   box.innerHTML=`<button class="best-zu" aria-label="Schließen">×</button>
-   <div class="bz-mitte"><div class="bz-schild"><svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="bzg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M24 4l16 6v11c0 10.5-6.8 18.6-16 23-9.2-4.4-16-12.5-16-23V10z" fill="url(#bzg)"/><path d="M24 9.5l11 4.1V21c0 7.6-4.6 13.6-11 17.2C17.6 34.6 13 28.6 13 21v-7.4z" fill="#1c1d26" opacity=".18"/><rect x="17.5" y="21" width="13" height="10" rx="2.2" fill="#1c1d26"/><path d="M20 21v-2.5a4 4 0 0 1 8 0V21" stroke="#1c1d26" stroke-width="2.4" fill="none"/><circle cx="24" cy="25.6" r="1.6" fill="#ffd23f"/><path d="M24 27v1.8" stroke="#ffd23f" stroke-width="1.6" stroke-linecap="round"/></svg></div><small>Sichere Zahlung</small><h3>${name}</h3><span>${plan[0]}${menge>1?" · "+menge+"×":""} · inkl. MwSt.</span><b>${geld(plan[1]*menge,w)}</b></div>
+   <div class="bz-sicher"><span class="bz-schild"><svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="bzg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M24 4l16 6v11c0 10.5-6.8 18.6-16 23-9.2-4.4-16-12.5-16-23V10z" fill="url(#bzg)"/><path d="M24 9.5l11 4.1V21c0 7.6-4.6 13.6-11 17.2C17.6 34.6 13 28.6 13 21v-7.4z" fill="#1c1d26" opacity=".18"/><rect x="17.5" y="21" width="13" height="10" rx="2.2" fill="#1c1d26"/><path d="M20 21v-2.5a4 4 0 0 1 8 0V21" stroke="#1c1d26" stroke-width="2.4" fill="none"/><circle cx="24" cy="25.6" r="1.6" fill="#ffd23f"/><path d="M24 27v1.8" stroke="#ffd23f" stroke-width="1.6" stroke-linecap="round"/></svg></span>Sichere Zahlung</div><div class="bz-kopf"><div><h3>${name}</h3><span>${plan[0]}${menge>1?" · "+menge+"×":""} · inkl. MwSt.</span></div><b>${geld(plan[1]*menge,w)}</b></div>
    <div class="bz-co"><div class="bz-lade"><i></i>Zahlung wird geladen …</div><div id="whop-co"></div></div>
    <p class="bz-agb">Es gelten die <a href="/agb.html" target="_blank" rel="noopener">AGB von gamebooster-services.de</a>. Die Zahlung wickelt unser Partner Whop ab.</p><div class="bz-fuss"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>SSL-verschlüsselt</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Käuferschutz</span><span>#${nr.split("-").pop()}</span></div>`;
+  bzShader(box);
   whopLaden().then(()=>{const co=window.WhopElements().checkout.create({checkoutConfiguration:d.id,appearance:{theme:"light"},locale:"de",
      returnUrl:location.origin+"/?bezahlt="+encodeURIComponent(nr),
      onComplete:()=>{location.href=location.origin+"/?bezahlt="+encodeURIComponent(nr)}});
@@ -173,7 +196,7 @@ function bestellen(name,plan,menge,w){
   const nr=`GB-${prod}-${menge>1?menge+"X":""}${dauer}-${(plan[1]*menge).toFixed(2)}-${r.slice(0,4)}`;
   const m=document.createElement("div");m.className="best";
   m.innerHTML=`<div class="best-box"><button class="best-zu" aria-label="Schließen">×</button>
-   <div class="bz-kopf"><div><small>Deine Bestellung</small><h3>${name}</h3><span>${plan[0]}${menge>1?" · "+menge+"×":""}</span></div><b>${geld(plan[1]*menge,w)}</b></div>
+   <div class="bz-sicher"><span class="bz-schild"><svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="bzg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M24 4l16 6v11c0 10.5-6.8 18.6-16 23-9.2-4.4-16-12.5-16-23V10z" fill="url(#bzg2)"/><path d="M24 9.5l11 4.1V21c0 7.6-4.6 13.6-11 17.2C17.6 34.6 13 28.6 13 21v-7.4z" fill="#1c1d26" opacity=".18"/><rect x="17.5" y="21" width="13" height="10" rx="2.2" fill="#1c1d26"/><path d="M20 21v-2.5a4 4 0 0 1 8 0V21" stroke="#1c1d26" stroke-width="2.4" fill="none"/><circle cx="24" cy="25.6" r="1.6" fill="#ffd23f"/><path d="M24 27v1.8" stroke="#ffd23f" stroke-width="1.6" stroke-linecap="round"/></svg></span>Sichere Zahlung</div><div class="bz-kopf"><div><small>Deine Bestellung</small><h3>${name}</h3><span>${plan[0]}${menge>1?" · "+menge+"×":""}</span></div><b>${geld(plan[1]*menge,w)}</b></div>
    <div class="bz-opt bz-top"><div class="bz-titel"><b><span class="bz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Sofort bezahlen</b><em>Empfohlen</em></div>
     <div class="bz-chips"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>Karte</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h.01"/></svg>PayPal</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h.01"/></svg>Apple Pay</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h.01"/></svg>Google Pay</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>Klarna</i></div>
     <button class="kaufen best-whop">Jetzt bezahlen · ${geld(plan[1]*menge,w)}</button>
@@ -189,7 +212,7 @@ function bestellen(name,plan,menge,w){
       fetch("/api/whop",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:encodeURIComponent(name),plan:encodeURIComponent(plan[0]),menge,nr})})
        .then(r=>r.json()).then(d=>{if(!d.url)throw 0;whopPopup(m,d,name,plan,menge,w,nr)})
        .catch(()=>{wb.textContent="Gerade nicht möglich – bitte Überweisung nutzen";})}};
-  document.body.appendChild(m);
+  document.body.appendChild(m);bzShader(m.querySelector(".best-box"));bzShader(m.querySelector(".best-whop"),1);
 }
 function detail(kat,name){
   const sp=SPIELE.find(s=>s[0]===kat), pr=(PRODUKTE[kat]||[]).find(x=>x[0]===name);
