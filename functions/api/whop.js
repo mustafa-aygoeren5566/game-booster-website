@@ -28,7 +28,7 @@ export async function onRequestPost(ctx) {
   const p = pl && pl.find(x => x[0] === dauer);
   if (!p) return antwort({ fehler: "produkt" }, 404);
   const preis = Math.round(p[1] * menge * 100) / 100;
-  const host = new URL(ctx.request.url).origin;
+  const host = "https://gamebooster-services.de";
   const r = await fetch("https://api.whop.com/api/v1/checkout_configurations", {
     method: "POST",
     headers: { "Authorization": "Bearer " + ctx.env.WHOP_API_KEY, "Api-Version-Date": "2026-11-04-1", "Content-Type": "application/json" },
