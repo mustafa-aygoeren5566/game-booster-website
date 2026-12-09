@@ -61,7 +61,7 @@ const fnSt=n=>FNSKU[n]?(ALLE[FNSKU[n]]||"update"):null;
 const ST=n=>{const t=fnSt(n);return t&&t!=="online"?t:null};
 const ROT=n=>{const t=ST(n);return t&&t!=="test"?t:null};
 const ICO_U='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>',ICO_T='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M22.7 19 13.6 9.9a6 6 0 0 0-7.9-7.6l3.9 3.9-2.8 2.8-4-3.9a6 6 0 0 0 7.7 7.9l9.1 9.1a1 1 0 0 0 1.4 0l1.7-1.7a1 1 0 0 0 0-1.4z"/></svg>';
-const ROTTXT={update:ICO_U+"UPDATING",test:ICO_T+"TESTING",offline:"● OFFLINE"};
+const ROTTXT={update:ICO_U+"UPDATING",test:ICO_T+"WORKING / TESTING",offline:"● OFFLINE"};
 const DC="https://discord.gg/rfyZmTQSS7";
 // echte Mitgliederzahl vom Discord-Server (oeffentliche Einladungs-Abfrage)
 const dcZeig=d=>{
