@@ -1,11 +1,11 @@
 {
- "geprueft": "08.12.2026 21:20",
+ "geprueft": "09.12.2026 11:13",
  "produkte": {
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "online",
   "Dullwave – Rob Run": "online",
   "Pussycat – Rob Run": "online",
-  "Arcane – Rob Run": "online",
+  "Arcane – Rob Run": "test",
   "Ghost – Rob Run": "online"
  },
  "alle": {
@@ -72,7 +72,7 @@
   "ARCPUL1D": "online",
   "ARCPUL3D": "test",
   "ARCR6S": "test",
-  "ARCROBRN": "online",
+  "ARCROBRN": "test",
   "ARCRUST": "update",
   "ARCSCUM": "online",
   "ARCSQD": "online",
@@ -135,7 +135,7 @@
   "DWHLL": "online",
   "DWMV": "online",
   "DWROBRUN": "online",
-  "DWRUST": "online",
+  "DWRUST": "update",
   "DWSQ": "online",
   "DWTFN": "online",
   "DWW2L": "online",
