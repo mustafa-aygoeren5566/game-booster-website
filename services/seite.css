@@ -25,3 +25,5 @@ h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif
 .unten .marke-f{color:#fff;font-weight:900;letter-spacing:.3px;display:flex;align-items:center;gap:6px}.marke-f .c{color:#ff8a3d;font-size:15px}
 html{scrollbar-width:thin;scrollbar-color:#ff8a3d transparent}::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#ff8a3d;border-radius:3px}
 .glogo{filter:drop-shadow(0 0 6px rgba(255,138,61,.45))}
+
+@media(max-width:620px){html,body{overflow-x:hidden}.text h1,main h1{font-size:26px!important;line-height:1.25;overflow-wrap:break-word;hyphens:auto}}
