@@ -1,4 +1,4 @@
-fetch("status.json?"+Date.now()).then(r=>r.json()).then(j=>{const v=j.verlauf||[];if(!v.length)return;
+fetch("status.json?"+Date.now()).then(r=>r.json()).then(j=>{const g=new Set(),v=(j.verlauf||[]).filter(e=>!g.has(e[1])&&g.add(e[1]));if(!v.length)return;
 const I={online:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.9 8.2l2 2 4.2-4.3" fill="none" stroke="#173d28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  offline:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="#3d1a20" stroke-width="1.8" stroke-linecap="round"/></svg>',
  update:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 5.2A2.8 2.8 0 1 0 8 10.8 2.8 2.8 0 0 0 8 5.2zm6.3 3.7-1.4.4a5 5 0 0 1-.5 1.2l.7 1.3-1.4 1.4-1.3-.7a5 5 0 0 1-1.2.5l-.4 1.4H7.2l-.4-1.4a5 5 0 0 1-1.2-.5l-1.3.7-1.4-1.4.7-1.3a5 5 0 0 1-.5-1.2L1.7 8.9V7.1l1.4-.4a5 5 0 0 1 .5-1.2l-.7-1.3 1.4-1.4 1.3.7a5 5 0 0 1 1.2-.5l.4-1.4h1.6l.4 1.4a5 5 0 0 1 1.2.5l1.3-.7 1.4 1.4-.7 1.3a5 5 0 0 1 .5 1.2l1.4.4z"/></svg>',
