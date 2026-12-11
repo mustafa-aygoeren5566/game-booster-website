@@ -1,13 +1,13 @@
 """Preis-Waechter fuer den Reported Spoofer (shop.reported.lol, WooCommerce).
 
 Liest die Einkaufspreise ueber die oeffentliche WooCommerce-Store-API und passt unsere
-Verkaufspreise an, wenn sich dort etwas aendert (auch Sale-Preise / automatische Rabatte).
+Verkaufspreise an, wenn sich dort etwas aendert (auch Sale-Preise / automatische Rabatte und gueltige Codes aus tools/reported_coupons.json).
 Unser Aufschlag bleibt dabei je Laufzeit gleich (Verhaeltnis aus tools/reported_ek.json),
 gerundet nach oben auf x,49 / x,99.
 
 Aufruf: python tools/reported_preise.py   (Exit 0 = ok/unveraendert, 1 = Abruf fehlgeschlagen)
 """
-import json, math, re, sys, urllib.request
+import json, math, re, sys, urllib.error, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,6 +40,50 @@ def abrufen():
     return ek
 
 
+CART = "https://shop.reported.lol/?rest_route=/wc/store/v1/cart"
+COUPONS = ROOT / "tools" / "reported_coupons.json"
+
+
+def _post(url, daten=None, token=None):
+    kopf = {"User-Agent": "GameBooster-PreisWaechter/1.0 (Reseller)", "Content-Type": "application/json"}
+    if token:
+        kopf["Cart-Token"] = token
+    req = urllib.request.Request(url, data=None if daten is None else json.dumps(daten).encode(),
+                                 headers=kopf, method="GET" if daten is None else "POST")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status, r.headers.get("Cart-Token"), json.load(r)
+    except urllib.error.HTTPError as e:
+        return e.code, None, {}
+
+
+def mit_coupons(ek):
+    """Prueft bekannte Codes in einem Test-Warenkorb (keine Bestellung) und nimmt je Laufzeit den besten Preis."""
+    if not COUPONS.exists():
+        return ek
+    codes = [c for c in json.loads(COUPONS.read_text(encoding="utf-8")).get("codes", []) if c.strip()]
+    beste = dict(ek)
+    for code in codes:
+        try:
+            _, tok, _ = _post(CART)
+            for pid in LAUFZEIT:
+                _post(CART + "/add-item", {"id": pid, "quantity": 1}, tok)
+            st, _, warenkorb = _post(CART + "/apply-coupon", {"code": code}, tok)
+            if st != 200:
+                print(f"Coupon {code}: ungueltig/abgelaufen")
+                continue
+            for it in warenkorb.get("items", []):
+                lz = LAUFZEIT.get(it["id"])
+                t = it["totals"]
+                preis = int(t["line_total"]) / 10 ** int(t.get("currency_minor_unit", 0))
+                if lz and preis < beste[lz]:
+                    beste[lz] = preis
+            print(f"Coupon {code}: gueltig")
+        except Exception as e:
+            print(f"Coupon {code}: Pruefung fehlgeschlagen ({e})")
+    return beste
+
+
 def runden(x):
     """nach oben auf x,49 oder x,99"""
     g = math.floor(x)
@@ -54,7 +98,7 @@ def de(x):
 
 def main():
     try:
-        ek = abrufen()
+        ek = mit_coupons(abrufen())
     except Exception as e:
         print(f"Abruf fehlgeschlagen ({e}) – nichts geaendert.")
         return 1
