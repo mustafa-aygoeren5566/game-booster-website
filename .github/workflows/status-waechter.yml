@@ -2,7 +2,7 @@ name: Status-Waechter (ezMod Rob Run)
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # alle 3 Stunden
+    - cron: "*/10 * * * *"   # alle 10 Minuten
   workflow_dispatch: {}       # zusaetzlich per Hand startbar
 
 permissions:

@@ -6,6 +6,11 @@ Optional: Umgebungsvariable EZMOD_TOKEN, falls ezMod einen Schluessel vergibt.
 Exit 0 = geschrieben/unveraendert, 1 = Abruf fehlgeschlagen (alte Datei bleibt).
 """
 import json, os, sys, time, urllib.request
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+def jetzt_de():
+    return datetime.now(ZoneInfo("Europe/Berlin")).strftime("%d.%m.%Y %H:%M")
 from pathlib import Path
 
 QUELLE = "https://ezmod.vip/wp-json/cps/v1/map"
@@ -74,12 +79,12 @@ def main():
     vorher = alt.get("stand", {})
     for name, st in jetzt.items():
         if vorher.get(name) != st:
-            verlauf.insert(0, [time.strftime("%d.%m.%Y %H:%M"), name, st])
+            verlauf.insert(0, [jetzt_de(), name, st])
     verlauf = verlauf[:80]
     if alt.get("produkte") == ergebnis and alt.get("alle") == alle and alt.get("stand") == jetzt:
         print("Unveraendert.")
         return 0
-    neu = {"geprueft": time.strftime("%d.%m.%Y %H:%M"), "produkte": ergebnis, "alle": alle,
+    neu = {"geprueft": jetzt_de(), "produkte": ergebnis, "alle": alle,
            "stand": jetzt, "verlauf": verlauf}
     ZIEL.write_text(json.dumps(neu, ensure_ascii=False, indent=1), encoding="utf-8")
     for n, s in ergebnis.items():
