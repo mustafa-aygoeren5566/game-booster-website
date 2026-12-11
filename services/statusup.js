@@ -1,0 +1,3 @@
+fetch("status.json?"+Date.now()).then(r=>r.json()).then(j=>{const v=j.verlauf||[];if(!v.length)return;
+const T={online:["#22c55e","Undetected","läuft und ist kaufbar."],test:["#facc15","Working / Testing","läuft, wird aber noch getestet – Kauf möglich."],update:["#f97316","Updating","wird gerade nach einem Spiel-Update angepasst."],offline:["#ef4444","Offline","ist vorübergehend nicht verfügbar."]};
+document.getElementById("statusup").innerHTML="<h2>Produkt-Status</h2>"+v.slice(0,30).map(([d,n,s])=>{const t=T[s]||T.update;return`<div class="sup" style="--f:${t[0]}"><time>${d}</time><p><strong>${n}</strong> ist jetzt <b>${t[1]}</b> – ${t[2]}</p></div>`}).join("")}).catch(()=>{});
