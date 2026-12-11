@@ -1,4 +1,5 @@
-"""Status-Waechter: liest den Status der Rob-Run-Produkte bei ezMod (mit deren Erlaubnis)
+"""Status-Waechter: liest den Status bei den offiziellen Herstellerquellen (offiziell_status.py),
+ezMod nur als Ersatz,
 und schreibt services/status.json fuer die Status-Seite und das Feld oben im Store.
 
 Aufruf:  python tools/ezmod_status.py
@@ -54,7 +55,17 @@ def main():
     try:
         karte = abrufen()
     except Exception as e:
-        print(f"Abruf fehlgeschlagen ({e}) – status.json bleibt wie sie ist.")
+        print(f"ezMod nicht lesbar ({e}) – nur offizielle Quellen.")
+        karte = {}
+    # Offizielle Hersteller-Quellen haben Vorrang, ezMod nur als Ersatz
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import offiziell_status
+    off = offiziell_status.alle()
+    if "GHTROBRNF1D" in off:
+        off["GHTROBRNE1D"] = off["GHTROBRNF1D"]
+    karte.update(off)
+    if not karte:
+        print("Keine Quelle lesbar – status.json bleibt wie sie ist.")
         return 1
     ergebnis = {}
     for name, skus in PRODUKTE.items():
