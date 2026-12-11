@@ -30,6 +30,9 @@ UMSETZUNG = {
     "updating": "update",
     "major outage": "offline",
 }
+# Fuer die Updates-Seite: Statuswechsel aller Shop-Produkte (Rob Run + Fortnite)
+VERLAUF = {**PRODUKTE, "Fecurity – Fortnite": ["FECFN"], "Ancient – Fortnite": ["ANCFN"],
+           "Dullwave – Fortnite": ["DWFN"], "Arcane – Fortnite": ["ARCFNITE"], "Ghost – Fortnite": ["GHSFNE1D"]}
 RANG = {"online": 0, "test": 1, "update": 2, "offline": 3}
 
 
@@ -62,10 +65,22 @@ def main():
     # Alle Spiele: Status jeder ezMod-SKU (fuer neue Produkte wie Fortnite, Apex ...)
     alle = {k: UMSETZUNG.get(str(v).lower(), str(v).lower()) for k, v in sorted(karte.items())}
     alt = json.loads(ZIEL.read_text(encoding="utf-8")) if ZIEL.exists() else {}
-    if alt.get("produkte") == ergebnis and alt.get("alle") == alle:
+    jetzt = {}
+    for name, skus in VERLAUF.items():
+        w = [alle.get(k) for k in skus if alle.get(k) in RANG]
+        if w:
+            jetzt[name] = max(w, key=RANG.get)
+    verlauf = alt.get("verlauf", [])
+    vorher = alt.get("stand", {})
+    for name, st in jetzt.items():
+        if vorher.get(name) != st:
+            verlauf.insert(0, [time.strftime("%d.%m.%Y %H:%M"), name, st])
+    verlauf = verlauf[:80]
+    if alt.get("produkte") == ergebnis and alt.get("alle") == alle and alt.get("stand") == jetzt:
         print("Unveraendert.")
         return 0
-    neu = {"geprueft": time.strftime("%d.%m.%Y %H:%M"), "produkte": ergebnis, "alle": alle}
+    neu = {"geprueft": time.strftime("%d.%m.%Y %H:%M"), "produkte": ergebnis, "alle": alle,
+           "stand": jetzt, "verlauf": verlauf}
     ZIEL.write_text(json.dumps(neu, ensure_ascii=False, indent=1), encoding="utf-8")
     for n, s in ergebnis.items():
         if alt.get("produkte", {}).get(n) != s:

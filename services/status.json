@@ -1,5 +1,5 @@
 {
- "geprueft": "11.12.2026 07:34",
+ "geprueft": "11.12.2026 09:52",
  "produkte": {
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "test",
@@ -347,5 +347,87 @@
   "TZP5M": "online",
   "VLCLRBOT": "online",
   "XFORCEGTA": "online"
- }
+ },
+ "stand": {
+  "Fecurity – Rob Run": "online",
+  "Ancient – Rob Run": "test",
+  "Dullwave – Rob Run": "update",
+  "Pussycat – Rob Run": "online",
+  "Arcane – Rob Run": "test",
+  "Ghost – Rob Run": "online",
+  "Phoenix Internal – Rob Run": "online",
+  "Phoenix External – Rob Run": "online",
+  "Fecurity – Fortnite": "online",
+  "Ancient – Fortnite": "update",
+  "Dullwave – Fortnite": "update",
+  "Arcane – Fortnite": "test",
+  "Ghost – Fortnite": "online"
+ },
+ "verlauf": [
+  [
+   "11.12.2026 09:52",
+   "Ghost – Fortnite",
+   "online"
+  ],
+  [
+   "11.12.2026 09:52",
+   "Arcane – Fortnite",
+   "test"
+  ],
+  [
+   "11.12.2026 09:52",
+   "Dullwave – Fortnite",
+   "update"
+  ],
+  [
+   "11.12.2026 09:52",
+   "Ancient – Fortnite",
+   "update"
+  ],
+  [
+   "11.12.2026 09:52",
+   "Fecurity – Fortnite",
+   "online"
+  ],
+  [
+   "11.12.2026 09:52",
+   "Phoenix External – Rob Run",
+   "online"
+  ],
+  [
+   "11.12.2026 09:52",
+   "Phoenix Internal – Rob Run",
+   "online"
+  ],
+  [
+   "11.12.2026 09:52",
+   "Ghost – Rob Run",
+   "online"
+  ],
+  [
+   "11.12.2026 09:52",
+   "Arcane – Rob Run",
+   "test"
+  ],
+  [
+   "11.12.2026 09:52",
+   "Pussycat – Rob Run",
+   "online"
+  ],
+  [
+   "11.12.2026 09:52",
+   "Dullwave – Rob Run",
+   "update"
+  ],
+  [
+   "11.12.2026 09:52",
+   "Ancient – Rob Run",
+   "test"
+  ],
+  [
+   "11.12.2026 09:52",
+   "Fecurity – Rob Run",
+   "online"
+  ]
+ ]
 }
