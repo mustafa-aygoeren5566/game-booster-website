@@ -7,6 +7,7 @@ const SPIELE=[
  ["Spoofer","#0d0b06","#f5b400",1,[]],
 ].sort((a,b)=>a[0].localeCompare(b[0]));
 
+const KFARBE={"Rob Run": "#e55f04", "Fortnite": "#ea0001", "Spoofer": "#f1b60f"};
 const BANNER={"Rob Run":"bilder/robrun.webp","Fortnite":"bilder/fortnite.webp","Spoofer":"bilder/spoofer-kat5.webp"};
 const ART={"Rob Run":`<svg class="art" viewBox="0 0 220 150" aria-hidden="true">
  <defs><linearGradient id="rr-g" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient>
@@ -314,7 +315,7 @@ function zeigen(){
   [...filter.children].forEach(x=>x.classList.toggle("akt",x.dataset.b===aktiv));
   const liste=SPIELE.filter(s=>such?s[0].toLowerCase().includes(such):aktiv==="beliebt"?s[3]:s[0][0].toUpperCase()===aktiv);
   raster.innerHTML=liste.length?liste.map(([n,c1,c2,,t])=>
-    `<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="${katUrl(n)}">
+    `<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2};--hc:${KFARBE[n]||"var(--orange)"}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="${katUrl(n)}">
       ${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div>
       <div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div>
       <div class="titel">${n}</div><div class="name">${n}</div></a>`).join("")
@@ -341,7 +342,7 @@ const stZeig=j=>{
 };
 try{stZeig(JSON.parse(localStorage.gbSt))}catch(e){}
 fetch("/status.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{localStorage.gbSt=JSON.stringify({produkte:j.produkte,alle:j.alle});const neu=JSON.stringify(j.alle||{})!==JSON.stringify(ALLE);ALLE=j.alle||{};stZeig(j);if(neu&&katAkt)karten()}).catch(()=>{});
-const kachel=([n,c1,c2,,t])=>`<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="${katUrl(n)}">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
+const kachel=([n,c1,c2,,t])=>`<a class="k${BANNER[n]?" bn":""}" style="--c1:${c1};--c2:${c2};--hc:${KFARBE[n]||"var(--orange)"}${BANNER[n]?`;background-image:url(${BANNER[n]})`:""}" href="${katUrl(n)}">${ART[n]||""}<div class="marke">GAME<b>BOOSTER</b></div><div class="tools">${t.map(x=>`<span>${x}</span>`).join("")}</div><div class="titel">${n}</div><div class="name">${n}</div></a>`;
 document.getElementById("alle").innerHTML=SPIELE.map(kachel).join("");
 document.getElementById("fliste").innerHTML=SPIELE.map(s=>`<li>${s[0]}</li>`).join("");
 
