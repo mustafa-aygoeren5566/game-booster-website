@@ -1,9 +1,9 @@
 {
- "geprueft": "11.12.2026 11:33",
+ "geprueft": "12.12.2026 03:25",
  "produkte": {
   "Fecurity – Rob Run": "online",
-  "Ancient – Rob Run": "update",
-  "Dullwave – Rob Run": "update",
+  "Ancient – Rob Run": "test",
+  "Dullwave – Rob Run": "online",
   "Pussycat – Rob Run": "online",
   "Arcane – Rob Run": "test",
   "Ghost – Rob Run": "online",
@@ -36,7 +36,7 @@
   "ANCPUBGR1D": "online",
   "ANCPUGRD1D": "online",
   "ANCR6S": "update",
-  "ANCROBRNN": "update",
+  "ANCROBRNN": "test",
   "ANCRUST": "update",
   "ANCUNT": "update",
   "ANCWARDG": "online",
@@ -136,10 +136,10 @@
   "DWFRG": "online",
   "DWHLL": "online",
   "DWMV": "online",
-  "DWROBRUN": "update",
+  "DWROBRUN": "online",
   "DWRUST": "online",
   "DWSQ": "online",
-  "DWTFN": "update",
+  "DWTFN": "online",
   "DWW2L": "online",
   "DWWRDG": "online",
   "EUL5M": "online",
@@ -223,7 +223,7 @@
   "KLRDAYZ": "online",
   "KLRDBD": "online",
   "KLREFT": "online",
-  "KLRFN": "online",
+  "KLRFN": "update",
   "KLRHLL": "online",
   "KLRHUNT": "online",
   "KLRMARV": "online",
@@ -350,8 +350,8 @@
  },
  "stand": {
   "Fecurity – Rob Run": "online",
-  "Ancient – Rob Run": "update",
-  "Dullwave – Rob Run": "update",
+  "Ancient – Rob Run": "test",
+  "Dullwave – Rob Run": "online",
   "Pussycat – Rob Run": "online",
   "Arcane – Rob Run": "test",
   "Ghost – Rob Run": "online",
@@ -364,6 +364,16 @@
   "Ghost – Fortnite": "online"
  },
  "verlauf": [
+  [
+   "12.12.2026 03:25",
+   "Dullwave – Rob Run",
+   "online"
+  ],
+  [
+   "12.12.2026 03:25",
+   "Ancient – Rob Run",
+   "test"
+  ],
   [
    "11.12.2026 11:33",
    "Ancient – Rob Run",
