@@ -1,5 +1,5 @@
 {
- "geprueft": "12.12.2026 03:25",
+ "geprueft": "12.12.2026 18:13",
  "produkte": {
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "test",
@@ -132,7 +132,7 @@
   "DWDAYZ": "online",
   "DWDELTA": "update",
   "DWDUN": "online",
-  "DWFN": "update",
+  "DWFN": "online",
   "DWFRG": "online",
   "DWHLL": "online",
   "DWMV": "online",
@@ -186,7 +186,7 @@
   "FECWT": "online",
   "FORTITUDEMENU": "online",
   "FTMEN5992": "online",
-  "GHDELCH1D": "online",
+  "GHDELCH1D": "update",
   "GHOSROBS": "online",
   "GHOSTEFT": "online",
   "GHSFNE1D": "online",
@@ -197,7 +197,7 @@
   "GHSTBDCM": "online",
   "GHSTCS2": "online",
   "GHSTDBD": "online",
-  "GHSTDELTA": "online",
+  "GHSTDELTA": "update",
   "GHSTDELTA1D": "online",
   "GHSTFNF1D": "online",
   "GHSTSQUD": "online",
@@ -359,11 +359,16 @@
   "Phoenix External – Rob Run": "online",
   "Fecurity – Fortnite": "online",
   "Ancient – Fortnite": "update",
-  "Dullwave – Fortnite": "update",
+  "Dullwave – Fortnite": "online",
   "Arcane – Fortnite": "test",
   "Ghost – Fortnite": "online"
  },
  "verlauf": [
+  [
+   "12.12.2026 18:13",
+   "Dullwave – Fortnite",
+   "online"
+  ],
   [
    "12.12.2026 03:25",
    "Dullwave – Rob Run",
