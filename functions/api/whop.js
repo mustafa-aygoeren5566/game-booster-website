@@ -1,6 +1,7 @@
 // Whop-Checkout fuer gamebooster-services.de.
 // Der Preis kommt NUR aus store.js auf dem Server (DETAILS[...].plaene), nie vom Browser.
 // Secret in Cloudflare Pages: WHOP_API_KEY (Einstellungen -> Variablen und Geheimnisse).
+import { discordAusToken } from "./discord.js";
 const PRODUKT = "prod_f5x2CFNvE3o1B"; // unsichtbares Whop-Produkt "Bestellung Gamebooster"
 
 async function plaene(ctx, name) {
@@ -40,6 +41,9 @@ export async function onRequestPost(ctx) {
   const name = dek(b.name).slice(0, 120), dauer = dek(b.plan).slice(0, 60);
   const menge = Math.min(10, Math.max(1, parseInt(b.menge) || 1));
   const nr = String(b.nr || "").replace(/[^A-Z0-9.\-]/gi, "").slice(0, 60);
+  // Discord-Pflicht, sobald die Discord-Secrets eingetragen sind
+  const discord = await discordAusToken(ctx.env, b.dc);
+  if (ctx.env.DISCORD_CLIENT_SECRET && !discord) return antwort({ fehler: "discord" }, 401);
   const pl = await plaene(ctx, name);
   const p = pl && pl.find(x => x[0] === dauer);
   if (!p) return antwort({ fehler: "produkt" }, 404);
@@ -51,7 +55,7 @@ export async function onRequestPost(ctx) {
     body: JSON.stringify({
       variant: { product_id: PRODUKT, title: titel(name, dauer, menge), billing_type: "one_time", initial_price: preis, currency: "eur", override_tax_type: "inclusive" },
       redirect_url: `${host}/?bezahlt=${encodeURIComponent(nr)}`,
-      metadata: { nr, name, plan: dauer, menge: String(menge) }
+      metadata: { nr, discord, name, plan: dauer, menge: String(menge) }
     })
   });
   const d = await r.json().catch(() => ({}));

@@ -212,10 +212,13 @@ function bestellen(name,plan,menge,w){
     <a class="btn-dc" href="${DC}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.3A17 17 0 0 0 15 4l-.5 1.1a15.6 15.6 0 0 0-5 0L9 4a17 17 0 0 0-4.3 1.3C2 9.4 1.3 13.3 1.6 17.2A17 17 0 0 0 6.9 20l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 10.6 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.3-2.7c.4-4.5-.7-8.4-3.1-11.9zM8.7 14.8c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>Discord öffnen</a></details></div>`;
   m.onclick=e=>{if(e.target===m||e.target.closest(".best-zu"))m.remove();
     if(e.target.closest(".best-kopie")){navigator.clipboard.writeText(nr);e.target.textContent="Kopiert ✓"}
-    const wb=e.target.closest(".best-whop");if(wb&&!wb.disabled){wb.disabled=true;wb.textContent="Weiterleitung …";
-      fetch("/api/whop",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:encodeURIComponent(name),plan:encodeURIComponent(plan[0]),menge,nr})})
-       .then(r=>r.json()).then(d=>{if(!d.url)throw 0;whopPopup(m,d,name,plan,menge,w,nr)})
-       .catch(()=>{wb.textContent="Gerade nicht möglich – bitte Überweisung nutzen";})}};
+    const wb=e.target.closest(".best-whop");if(wb&&!wb.disabled){wb.disabled=true;
+      const dc=sessionStorage.getItem("gbdc");
+      if(!dc){wb.textContent="Mit Discord anmelden …";sessionStorage.setItem("gbkauf",JSON.stringify([name,plan,menge,w]));location.href="/api/discord";return}
+      wb.textContent="Weiterleitung …";
+      fetch("/api/whop",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:encodeURIComponent(name),plan:encodeURIComponent(plan[0]),menge,nr,dc})})
+       .then(r=>{if(r.status===401){sessionStorage.removeItem("gbdc");sessionStorage.setItem("gbkauf",JSON.stringify([name,plan,menge,w]));location.href="/api/discord";throw 1}return r.json()}).then(d=>{if(!d.url)throw 0;whopPopup(m,d,name,plan,menge,w,nr)})
+       .catch(x=>{if(x===1)return;wb.textContent="Gerade nicht möglich – bitte Überweisung nutzen";})}};
   document.body.appendChild(m);bzShader(m.querySelector(".best-box"));bzShader(m.querySelector(".best-whop"),1);
 }
 function detail(kat,name){
@@ -354,3 +357,10 @@ document.getElementById("fliste").innerHTML=SPIELE.map(s=>`<li>${s[0]}</li>`).jo
   <a class="btn-dc" href="${DC}" target="_blank" rel="noopener">Discord beitreten</a></div>`;
  m.onclick=e=>{if(e.target===m||e.target.closest(".best-zu"))m.remove()};document.body.appendChild(m);
  history.replaceState(null,"",location.pathname)})();
+
+// Rueckkehr vom Discord-Login: Token merken, Kauf-Fenster wieder oeffnen (Kaeufer-Rolle im Discord)
+(()=>{const u=new URL(location.href),dc=u.searchParams.get("dc");if(dc===null)return;
+  u.searchParams.delete("dc");history.replaceState(null,"",u.pathname+u.search+u.hash);
+  if(dc!=="fehler")sessionStorage.setItem("gbdc",dc);
+  const k=sessionStorage.getItem("gbkauf");sessionStorage.removeItem("gbkauf");
+  if(k&&dc!=="fehler")try{const[n,p,m,w]=JSON.parse(k);bestellen(n,p,m,w)}catch{}})();
