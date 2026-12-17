@@ -1,8 +1,8 @@
 {
- "geprueft": "16.12.2026 23:22",
+ "geprueft": "17.12.2026 16:42",
  "produkte": {
   "Fecurity – Rob Run": "online",
-  "Ancient – Rob Run": "test",
+  "Ancient – Rob Run": "online",
   "Dullwave – Rob Run": "online",
   "Pussycat – Rob Run": "online",
   "Arcane – Rob Run": "test",
@@ -36,7 +36,7 @@
   "ANCPUBGR1D": "online",
   "ANCPUGRD1D": "online",
   "ANCR6S": "update",
-  "ANCROBRNN": "test",
+  "ANCROBRNN": "online",
   "ANCRUST": "update",
   "ANCUNT": "update",
   "ANCWARDG": "online",
@@ -56,7 +56,7 @@
   "ARCDUNE": "online",
   "ARCFARLI": "online",
   "ARCFINL": "online",
-  "ARCFNITE": "test",
+  "ARCFNITE": "update",
   "ARCFRSTDEC": "online",
   "ARCGTA": "online",
   "ARCHLL": "online",
@@ -80,8 +80,8 @@
   "ARCSQD": "online",
   "ARCUNTUN": "online",
   "ARCWDG": "online",
-  "ARCWT1D": "online",
-  "ARCWT1DE": "online",
+  "ARCWT1D": "update",
+  "ARCWT1DE": "update",
   "ARCWTHU": "online",
   "ARHLOWNG": "online",
   "ARPUF1D": "update",
@@ -350,7 +350,7 @@
  },
  "stand": {
   "Fecurity – Rob Run": "online",
-  "Ancient – Rob Run": "test",
+  "Ancient – Rob Run": "online",
   "Dullwave – Rob Run": "online",
   "Pussycat – Rob Run": "online",
   "Arcane – Rob Run": "test",
@@ -360,10 +360,20 @@
   "Fecurity – Fortnite": "online",
   "Ancient – Fortnite": "update",
   "Dullwave – Fortnite": "online",
-  "Arcane – Fortnite": "test",
+  "Arcane – Fortnite": "update",
   "Ghost – Fortnite": "online"
  },
  "verlauf": [
+  [
+   "17.12.2026 16:42",
+   "Arcane – Fortnite",
+   "update"
+  ],
+  [
+   "17.12.2026 16:42",
+   "Ancient – Rob Run",
+   "online"
+  ],
   [
    "12.12.2026 18:13",
    "Dullwave – Fortnite",
