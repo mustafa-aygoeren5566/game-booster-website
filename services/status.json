@@ -1,11 +1,11 @@
 {
- "geprueft": "17.12.2026 16:42",
+ "geprueft": "17.12.2026 21:03",
  "produkte": {
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "online",
   "Dullwave – Rob Run": "online",
   "Pussycat – Rob Run": "online",
-  "Arcane – Rob Run": "test",
+  "Arcane – Rob Run": "online",
   "Ghost – Rob Run": "online",
   "Phoenix Internal – Rob Run": "online",
   "Phoenix External – Rob Run": "online"
@@ -74,7 +74,7 @@
   "ARCPUL1D": "online",
   "ARCPUL3D": "test",
   "ARCR6S": "test",
-  "ARCROBRN": "test",
+  "ARCROBRN": "online",
   "ARCRUST": "update",
   "ARCSCUM": "online",
   "ARCSQD": "online",
@@ -137,7 +137,7 @@
   "DWHLL": "online",
   "DWMV": "online",
   "DWROBRUN": "online",
-  "DWRUST": "online",
+  "DWRUST": "update",
   "DWSQ": "online",
   "DWTFN": "online",
   "DWW2L": "online",
@@ -223,7 +223,7 @@
   "KLRDAYZ": "online",
   "KLRDBD": "online",
   "KLREFT": "online",
-  "KLRFN": "online",
+  "KLRFN": "update",
   "KLRHLL": "online",
   "KLRHUNT": "online",
   "KLRMARV": "online",
@@ -353,7 +353,7 @@
   "Ancient – Rob Run": "online",
   "Dullwave – Rob Run": "online",
   "Pussycat – Rob Run": "online",
-  "Arcane – Rob Run": "test",
+  "Arcane – Rob Run": "online",
   "Ghost – Rob Run": "online",
   "Phoenix Internal – Rob Run": "online",
   "Phoenix External – Rob Run": "online",
@@ -364,6 +364,11 @@
   "Ghost – Fortnite": "online"
  },
  "verlauf": [
+  [
+   "17.12.2026 21:03",
+   "Arcane – Rob Run",
+   "online"
+  ],
   [
    "17.12.2026 16:42",
    "Arcane – Fortnite",
