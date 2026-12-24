@@ -1,12 +1,12 @@
 {
- "geprueft": "24.12.2026 16:06",
+ "geprueft": "24.12.2026 21:37",
  "produkte": {
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "online",
-  "Dullwave – Rob Run": "online",
-  "Pussycat – Rob Run": "update",
-  "Arcane – Rob Run": "update",
-  "Ghost – Rob Run": "update",
+  "Dullwave – Rob Run": "update",
+  "Pussycat – Rob Run": "online",
+  "Arcane – Rob Run": "online",
+  "Ghost – Rob Run": "online",
   "Phoenix Internal – Rob Run": "online",
   "Phoenix External – Rob Run": "online"
  },
@@ -25,7 +25,7 @@
   "ANCCOD": "online",
   "ANCDBD": "online",
   "ANCDELF": "online",
-  "ANCDELF1D": "online",
+  "ANCDELF1D": "test",
   "ANCEFT": "online",
   "ANCEFT1D": "online",
   "ANCEFTCHM1D": "online",
@@ -77,7 +77,7 @@
   "ARCPUL1D": "online",
   "ARCPUL3D": "test",
   "ARCR6S": "test",
-  "ARCROBRN": "update",
+  "ARCROBRN": "online",
   "ARCRUST": "update",
   "ARCSCUM": "online",
   "ARCSQD": "online",
@@ -139,7 +139,7 @@
   "DWFRG": "online",
   "DWHLL": "online",
   "DWMV": "online",
-  "DWROBRUN": "online",
+  "DWROBRUN": "update",
   "DWRUST": "update",
   "DWSQ": "online",
   "DWTFN": "online",
@@ -209,8 +209,8 @@
   "GHSTWDES1D": "online",
   "GHSTWRDG": "online",
   "GHSWARDG1D": "online",
-  "GHTROBRNE1D": "update",
-  "GHTROBRNF1D": "update",
+  "GHTROBRNE1D": "online",
+  "GHTROBRNF1D": "online",
   "GSTABIESP1D": "update",
   "HWIDSPDELTA": "online",
   "HXFIVEM": "offline",
@@ -296,7 +296,7 @@
   "PUSSONC": "online",
   "PUSSOTG": "online",
   "PUSSPAY": "online",
-  "PUSSROB": "update",
+  "PUSSROB": "online",
   "PUSSRUS": "online",
   "PUSSSQU": "online",
   "PUSSTCS": "online",
@@ -356,10 +356,10 @@
  "stand": {
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "online",
-  "Dullwave – Rob Run": "online",
-  "Pussycat – Rob Run": "update",
-  "Arcane – Rob Run": "update",
-  "Ghost – Rob Run": "update",
+  "Dullwave – Rob Run": "update",
+  "Pussycat – Rob Run": "online",
+  "Arcane – Rob Run": "online",
+  "Ghost – Rob Run": "online",
   "Phoenix Internal – Rob Run": "online",
   "Phoenix External – Rob Run": "online",
   "Fecurity – Fortnite": "online",
@@ -369,6 +369,26 @@
   "Ghost – Fortnite": "online"
  },
  "verlauf": [
+  [
+   "24.12.2026 21:37",
+   "Ghost – Rob Run",
+   "online"
+  ],
+  [
+   "24.12.2026 21:37",
+   "Arcane – Rob Run",
+   "online"
+  ],
+  [
+   "24.12.2026 21:37",
+   "Pussycat – Rob Run",
+   "online"
+  ],
+  [
+   "24.12.2026 21:37",
+   "Dullwave – Rob Run",
+   "update"
+  ],
   [
    "24.12.2026 16:06",
    "Ghost – Rob Run",
