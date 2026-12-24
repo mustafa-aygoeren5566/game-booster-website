@@ -1,12 +1,12 @@
 {
- "geprueft": "24.12.2026 08:30",
+ "geprueft": "24.12.2026 16:06",
  "produkte": {
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "online",
   "Dullwave – Rob Run": "online",
-  "Pussycat – Rob Run": "online",
-  "Arcane – Rob Run": "online",
-  "Ghost – Rob Run": "online",
+  "Pussycat – Rob Run": "update",
+  "Arcane – Rob Run": "update",
+  "Ghost – Rob Run": "update",
   "Phoenix Internal – Rob Run": "online",
   "Phoenix External – Rob Run": "online"
  },
@@ -37,6 +37,8 @@
   "ANCPUBGR1D": "online",
   "ANCPUGRD1D": "online",
   "ANCR6S": "update",
+  "ANCR6S1D": "update",
+  "ANCR6S1DL": "online",
   "ANCROBRNN": "online",
   "ANCRUST": "update",
   "ANCUNT": "update",
@@ -75,7 +77,7 @@
   "ARCPUL1D": "online",
   "ARCPUL3D": "test",
   "ARCR6S": "test",
-  "ARCROBRN": "online",
+  "ARCROBRN": "update",
   "ARCRUST": "update",
   "ARCSCUM": "online",
   "ARCSQD": "online",
@@ -207,8 +209,8 @@
   "GHSTWDES1D": "online",
   "GHSTWRDG": "online",
   "GHSWARDG1D": "online",
-  "GHTROBRNE1D": "online",
-  "GHTROBRNF1D": "online",
+  "GHTROBRNE1D": "update",
+  "GHTROBRNF1D": "update",
   "GSTABIESP1D": "update",
   "HWIDSPDELTA": "online",
   "HXFIVEM": "offline",
@@ -294,7 +296,7 @@
   "PUSSONC": "online",
   "PUSSOTG": "online",
   "PUSSPAY": "online",
-  "PUSSROB": "online",
+  "PUSSROB": "update",
   "PUSSRUS": "online",
   "PUSSSQU": "online",
   "PUSSTCS": "online",
@@ -355,9 +357,9 @@
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "online",
   "Dullwave – Rob Run": "online",
-  "Pussycat – Rob Run": "online",
-  "Arcane – Rob Run": "online",
-  "Ghost – Rob Run": "online",
+  "Pussycat – Rob Run": "update",
+  "Arcane – Rob Run": "update",
+  "Ghost – Rob Run": "update",
   "Phoenix Internal – Rob Run": "online",
   "Phoenix External – Rob Run": "online",
   "Fecurity – Fortnite": "online",
@@ -367,6 +369,21 @@
   "Ghost – Fortnite": "online"
  },
  "verlauf": [
+  [
+   "24.12.2026 16:06",
+   "Ghost – Rob Run",
+   "update"
+  ],
+  [
+   "24.12.2026 16:06",
+   "Arcane – Rob Run",
+   "update"
+  ],
+  [
+   "24.12.2026 16:06",
+   "Pussycat – Rob Run",
+   "update"
+  ],
   [
    "23.12.2026 08:55",
    "Dullwave – Rob Run",
