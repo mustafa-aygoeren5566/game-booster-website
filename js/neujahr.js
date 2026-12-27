@@ -46,7 +46,7 @@
   var pics = null;
   function laden() {   // Bilder erst kurz vor der Show holen
     if (pics) return;
-    pics = ["img/nj-rakete.webp?v=1"].map(function (u) { var i = new Image(); i.src = u; return i; });
+    pics = ["img/nj-rakete.webp"].map(function (u) { var i = new Image(); i.src = u; return i; });
   }
   function raketen() {
     laden();
