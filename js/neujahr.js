@@ -32,10 +32,10 @@
     try { if (promoOn()) p = PROMO; b = BALD; } catch (e) { }
     if (p) {
       ziel = new Date(p.bis + "T23:59:59");
-      setz(kopf, "Jetzt aktiv · endet in"); setz(fuss, "Code " + p.code + " · automatisch im Warenkorb");
+      setz(kopf, "Jetzt aktiv"); setz(fuss, "Code " + p.code + " · endet am " + datum(p.bis));
     } else if (b && new Date(b.ab + "T00:00:00") > jetzt) {
       ziel = new Date(b.ab + "T00:00:00");
-      setz(kopf, "auf alle Abos · startet in"); setz(fuss, "Start: " + datum(b.ab) + " · 00:00 Uhr");
+      setz(kopf, "auf alle Abos"); setz(fuss, "Startet am " + datum(b.ab).slice(0, 6) + " um 00:00 Uhr");
     } else { box.hidden = true; return; }
     setz(pct, "−" + (+(p || b).pct) + " %");
     var s = Math.max(0, Math.floor((ziel - jetzt) / 1000));
