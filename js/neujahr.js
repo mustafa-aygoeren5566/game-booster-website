@@ -10,7 +10,21 @@
     '<span class="nj" hidden><span class="nj-k"><b></b><i></i></span><span class="nj-z" role="timer">' +
     ["Tage", "Std", "Min", "Sek"].map(function (n) { return "<span><u></u><small>" + n + "</small></span>"; }).join("") +
     '</span><span class="nj-t"></span></span>';
-  el.parentNode.insertBefore(a, el);
+  // Silvester-Rahmen: Lichterkette per CSS (.nj-r), Feuerwerk an den vier Ecken
+  function feuerwerk(k, f1, f2) {
+    var l = "";
+    for (var i = 0; i < 16; i++) {
+      var w = i * Math.PI / 8, r = i % 2 ? 34 : 46, x = Math.cos(w), y = Math.sin(w), f = i % 2 ? f2 : f1;
+      l += '<path d="M' + (50 + x * 11).toFixed(1) + " " + (50 + y * 11).toFixed(1) + "L" + (50 + x * (r - 6)).toFixed(1) + " " + (50 + y * (r - 6)).toFixed(1) + '" stroke="' + f + '" stroke-width="1.7" stroke-linecap="round"/>' +
+        '<circle cx="' + (50 + x * r).toFixed(1) + '" cy="' + (50 + y * r).toFixed(1) + '" r="1.9" fill="' + f + '"/>';
+    }
+    return '<svg class="nj-f ' + k + '" viewBox="0 0 100 100" fill="none" aria-hidden="true">' + l + '<circle cx="50" cy="50" r="4" fill="#fff3cf"/></svg>';
+  }
+  var rahmen = document.createElement("div");
+  rahmen.className = "nj-r";
+  rahmen.innerHTML = feuerwerk("a", "#ffc64d", "#ffe9b0") + feuerwerk("b", "#ff4a38", "#ffc64d") + feuerwerk("c", "#ff4a38", "#ffc64d") + feuerwerk("d", "#ffc64d", "#ffe9b0");
+  rahmen.insertBefore(a, rahmen.firstChild);
+  el.parentNode.insertBefore(rahmen, el);
   var box = a.querySelector(".nj"), pct = a.querySelector("b"), kopf = a.querySelector("i"), fuss = a.querySelector(".nj-t"), u = a.querySelectorAll("u");
   function datum(s) { return s.split("-").reverse().join("."); }
   function setz(e, t) { if (e.textContent !== t) e.textContent = t; }
