@@ -5,7 +5,7 @@
   var el = document.getElementById("promo");
   if (!el || document.getElementById("njBild")) return;
   var a = document.createElement("a");
-  a.id = "njBild"; a.href = "#preise"; a.className = "pbild gsk-pb";
+  a.id = "njBild"; a.href = "/preise"; a.className = "pbild gsk-pb";
   a.innerHTML = '<img src="img/aktion-neujahr.webp?v=1" alt="Frohes neues Jahr 2027" width="1983" height="793" decoding="sync">' +
     '<span class="nj" hidden><span class="nj-k"><b></b><i></i></span><span class="nj-z" role="timer">' +
     ["Tage", "Std", "Min", "Sek"].map(function (n) { return "<span><u></u><small>" + n + "</small></span>"; }).join("") +

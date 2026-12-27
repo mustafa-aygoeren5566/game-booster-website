@@ -1,10 +1,9 @@
-/so-gehts /#so-gehts 301
-/preise /#preise 301
-/faq /#faq 301
-/bewertungen /#bewertungen 301
-/features /#features 301
-/ergebnisse /#ergebnisse 301
-/sicher /#sicher 301
 /übersetzer /uebersetzer 200
 /%C3%BCbersetzer /uebersetzer 200
 /ubersetzer /übersetzer 301
+/agb /recht 200
+/widerruf /recht 200
+/impressum /recht 200
+/datenschutz /recht 200
+/partner /recht 200
+/status /updates 200

@@ -40,7 +40,7 @@
       '<h2 class="gsk-ti">' + pk + '<span>Das Geschenk für jeden CoD-Spieler</span>' + pk + '</h2>' +
       '<div class="gsk-lk" aria-hidden="true"></div>' +
       '<div class="gsk-bb">' +
-      '<a id="prBild" href="#preise" class="pbild gsk-pb"><img src="img/aktion-geschenk.webp?v=2" alt="Game-VPN verschenken: 15 % mit Code GESCHENK15" width="1983" height="793" decoding="async"></a></div>';
+      '<a id="prBild" href="/preise" class="pbild gsk-pb"><img src="img/aktion-geschenk.webp?v=2" alt="Game-VPN verschenken: 15 % mit Code GESCHENK15" width="1983" height="793" decoding="async"></a></div>';
     el.parentNode.insertBefore(w, el);
   }
   leiste(); banner();

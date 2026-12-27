@@ -66,7 +66,7 @@
 
   root.innerHTML =
     '<div class="vd-hint"><span class="vd-dot"></span>Vorschau zum Ausprobieren – schalte Game-VPN und Geo-Fence unten an</div>' +
-    '<div class="vd-zg"><div><small class="vd-lab">Dein Zugang</small><b>Das hier ist nur die Vorschau</b><small>In der App schaltest du den Game-VPN mit deinem Zugang genauso ein – für PC, PS5 und Xbox.</small></div><a class="vd-go" href="index.html#preise">Zugang holen</a></div>' +
+    '<div class="vd-zg"><div><small class="vd-lab">Dein Zugang</small><b>Das hier ist nur die Vorschau</b><small>In der App schaltest du den Game-VPN mit deinem Zugang genauso ein – für PC, PS5 und Xbox.</small></div><a class="vd-go" href="/preise">Zugang holen</a></div>' +
     '<div class="vd-top">' +
       '<div class="vd-card vd-st">' +
         '<div class="vd-orb"><i></i></div><div class="vd-ht"><b class="vd-t1"></b><small class="vd-t2"></small></div>' +
@@ -109,7 +109,7 @@
       '</tbody></table></div></div>' +
     '<div class="vd-card vd-mt"><b class="vd-h3">VPN-Zugang freischalten</b><small class="vd-sub">Dein Schlüssel bleibt verschlüsselt auf diesem PC.</small>' +
       '<div class="vd-step"><span class="vd-num">1</span><div><b>Code eingeben</b><small>Tester-Code, Bestell-Nr. aus der Kaufbestätigung oder Freischalt-Code (GBZ1:) – der Server prüft ihn und schaltet diesen PC frei.</small>' +
-      '<div class="vd-code"><span>Tester-Code, Bestell-Nr. oder GBZ1:…</span><a class="vd-fs" href="index.html#preise">Freischalten</a></div></div></div>' +
+      '<div class="vd-code"><span>Tester-Code, Bestell-Nr. oder GBZ1:…</span><a class="vd-fs" href="/preise">Freischalten</a></div></div></div>' +
       '<small class="vd-sub vd-imp">Hier gibst du in der App nach dem Kauf deine Bestell-Nr. ein – fertig.</small></div>';
 
   var paths = {};

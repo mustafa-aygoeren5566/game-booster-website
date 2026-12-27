@@ -109,7 +109,7 @@ const SHOP = [["vpn", "Game-VPN", "Lobby", "Game-VPN", 1]];
 const shield = '<svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/></svg>';
 // fertige Thumbnails (Bild ersetzt die gezeichnete Karte)
 const IMG = { "Game-VPN": "img/game-vpn.webp?v=3" };
-document.getElementById("shopGrid").innerHTML = SHOP.map(([a, t, s, p, on]) => IMG[t] ? `<div class="sp-w"><a class="sc" href="#preise"><img class="bgx" src="${IMG[t]}" alt="${p}" style="object-fit:cover"><span class="st2" style="top:10px;bottom:auto">Verfügbar</span></a><div class="sp-t">Game-VPN Lobby Control <em>MW4 / BO7 / Warzone etc.</em></div></div>` : `<a class="sc ${on ? "" : "soon2"}" href="${on ? "#preise" : "#shop"}">
+document.getElementById("shopGrid").innerHTML = SHOP.map(([a, t, s, p, on]) => IMG[t] ? `<div class="sp-w"><a class="sc" href="/preise"><img class="bgx" src="${IMG[t]}" alt="${p}" style="object-fit:cover"><span class="st2" style="top:10px;bottom:auto">Verfügbar</span></a><div class="sp-t">Game-VPN Lobby Control <em>MW4 / BO7 / Warzone etc.</em></div></div>` : `<a class="sc ${on ? "" : "soon2"}" href="${on ? "#preise" : "#shop"}">
   <svg class="bgx" viewBox="0 0 320 200" preserveAspectRatio="none"><path d="M0 200L120 0h40L40 200z" fill="#1e3a8a" opacity=".35"/><path d="M60 200L180 0h18L78 200z" fill="#3b82f6" opacity=".25"/><path d="M0 170l60 30H0z" fill="#3b82f6" opacity=".7"/><path d="M320 0v26L290 0z" fill="#3b82f6" opacity=".6"/></svg>
   <svg class="art" viewBox="0 0 160 170" fill="none">${ART[a]}</svg>
   <div class="brand">${shield}GAME BOOSTER</div>
@@ -202,8 +202,8 @@ document.getElementById("shopGrid").insertAdjacentHTML("beforeend", `<div class=
         m.textContent = j.msg || (j.ok ? "Gesendet." : "Fehler."); if (j.ok) { f.reset(); m.classList.add("ok"); } }
       catch { m.textContent = "Senden hat nicht geklappt, bitte später nochmal."; }
       s.disabled = false; }; } }
-// Links auf #preise oeffnen jetzt das Game-VPN-Popup
-window.addEventListener("click", e => { const a = e.target.closest('a[href="#preise"]'); if (!a || a.closest(".kat-m, .kat")) return; const b = document.querySelector("#kat-game-vpn .kat-b"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); b.click(); window.gbVpnZeig && window.gbVpnZeig(); }, true);
+// Links auf /preise oeffnen jetzt das Game-VPN-Popup
+window.addEventListener("click", e => { const a = e.target.closest('a[href="/preise"]'); if (!a || a.closest(".kat-m, .kat")) return; const b = document.querySelector("#kat-game-vpn .kat-b"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); b.click(); window.gbVpnZeig && window.gbVpnZeig(); }, true);
 const wfPreis = (v, pct) => (Math.floor(+v * (100 - pct) + 1e-7 + 0.5) / 100).toFixed(2);
 // Werbefrei: Laufzeiten wie bei Game-VPN + "Gut zu wissen"
 { const k = [...document.querySelectorAll(".kat-g > .sp-w")].find(e => e.innerHTML.includes("werbefrei-karte")), l = k?.querySelector(".kat-l");
@@ -315,7 +315,8 @@ function openRdm() {
   rMsg.textContent = SHOP_API ? "" : "Die automatische Einlösung ist noch nicht aktiv – schick Bestell-Nr. und Code an kontakt@lobbycontrolvpn.de.";
 }
 window.addEventListener("hashchange", () => { if (location.hash === "#einloesen") { openRdm(); history.replaceState(null, "", location.pathname) } });
-if (location.hash === "#einloesen") openRdm();
+if (location.hash === "#einloesen" || location.pathname === "/einloesen") { openRdm(); history.replaceState(null, "", "/" + location.search) }
+document.addEventListener("click", e => { if (e.target.closest('a[href="/einloesen"]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openRdm() } });
 document.getElementById("bRd").onclick = openRdm;
 document.getElementById("rX").onclick = () => rdm.classList.remove("on");
 rdm.onclick = e => { if (e.target === rdm) rdm.classList.remove("on") };
@@ -412,7 +413,7 @@ function zeigePromo() {
   document.getElementById("prTxt2").textContent = PROMO.code;
   document.getElementById("prCode").onclick = kop; document.getElementById("prCode2").onclick = kop;
   { const BILD = { BLACKWEEK: "img/aktion-blackweek.webp?v=5", BLACKFRIDAY: "img/aktion-blackfriday.webp?v=4" }, src = BILD[(PROMO.code || "").toUpperCase()]; let a = document.getElementById("prBild");
-    if (src) { if (!a) { a = document.createElement("a"); a.id = "prBild"; a.href = "#preise"; a.className = "pbild"; a.innerHTML = '<img alt="" width="1983" height="793" decoding="async">'; el.parentNode.insertBefore(a, el); }
+    if (src) { if (!a) { a = document.createElement("a"); a.id = "prBild"; a.href = "/preise"; a.className = "pbild"; a.innerHTML = '<img alt="" width="1983" height="793" decoding="async">'; el.parentNode.insertBefore(a, el); }
       a.querySelector("img").src = src; a.querySelector("img").alt = PROMO.titel + ": " + PROMO.pct + " % mit Code " + PROMO.code; el.style.display = "none"; const bd = document.getElementById("prBald"); if (bd) bd.style.display = "none"; }
     else if (a) { a.remove(); el.style.display = ""; const bd = document.getElementById("prBald"); if (bd) bd.style.display = ""; } }
 }
@@ -521,7 +522,7 @@ document.getElementById("rvGo").onclick = async () => {
   const c = new URLSearchParams(location.search).get("code");
   if (!c || !/^GB-[A-Za-z0-9+/=_-]{6,}$/.test(c)) return;
   bCode.value = c; document.querySelector('[data-hv="1"]').click(); document.querySelector(".hv").hidden = false;
-  history.replaceState(null, "", location.pathname + "#preise");
+  history.replaceState(null, "", "/preise");
   setTimeout(() => document.getElementById("preise").scrollIntoView({ behavior: "smooth" }), 150);
 })();
 // gespeicherte Aktion sofort zeigen (kein Warten auf den Server beim Neuladen)

@@ -18,7 +18,7 @@
 .gkopf .btn.pr:hover{filter:brightness(1.12);transform:translateY(-1px)}
 @media(max-width:1480px){.gkopf nav svg{display:none}}
 @media(max-width:1300px){.gkopf nav a[href="/einblick"]:not(.an),.gkopf nav a[href="/updates"]:not(.an){display:none}}
-@media(max-width:1120px){.gkopf nav a[href="/#so-gehts"],.gkopf nav a[href="/creator"]:not(.an){display:none}}
+@media(max-width:1120px){.gkopf nav a[href="/so-gehts"],.gkopf nav a[href="/creator"]:not(.an){display:none}}
 @media(max-width:980px){.gkopf nav{display:none}}
 @media(max-width:600px){.gkopf .hd{padding:0 16px;gap:10px}.gkopf .logo span{display:none}.gkopf .btn.dc span{display:none}.gkopf .btn.dc{padding:10px 12px}}
 
