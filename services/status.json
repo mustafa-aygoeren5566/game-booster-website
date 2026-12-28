@@ -1,5 +1,5 @@
 {
- "geprueft": "28.12.2026 00:11",
+ "geprueft": "28.12.2026 22:28",
  "produkte": {
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "online",
@@ -59,7 +59,7 @@
   "ARCDUNE": "online",
   "ARCFARLI": "online",
   "ARCFINL": "online",
-  "ARCFNITE": "update",
+  "ARCFNITE": "test",
   "ARCFRSTDEC": "online",
   "ARCGTA": "online",
   "ARCHLL": "online",
@@ -371,10 +371,15 @@
   "Fecurity – Fortnite": "online",
   "Ancient – Fortnite": "update",
   "Dullwave – Fortnite": "online",
-  "Arcane – Fortnite": "update",
+  "Arcane – Fortnite": "test",
   "Ghost – Fortnite": "online"
  },
  "verlauf": [
+  [
+   "28.12.2026 22:28",
+   "Arcane – Fortnite",
+   "test"
+  ],
   [
    "26.12.2026 07:13",
    "Dullwave – Rob Run",
