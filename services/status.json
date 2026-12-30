@@ -1,12 +1,12 @@
 {
- "geprueft": "29.12.2026 21:10",
+ "geprueft": "30.12.2026 02:21",
  "produkte": {
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "online",
-  "Dullwave – Rob Run": "update",
+  "Dullwave – Rob Run": "online",
   "Pussycat – Rob Run": "online",
   "Arcane – Rob Run": "online",
-  "Ghost – Rob Run": "update",
+  "Ghost – Rob Run": "online",
   "Phoenix Internal – Rob Run": "online",
   "Phoenix External – Rob Run": "online"
  },
@@ -25,7 +25,7 @@
   "ANCCOD": "online",
   "ANCDBD": "online",
   "ANCDELF": "online",
-  "ANCDELF1D": "online",
+  "ANCDELF1D": "test",
   "ANCEFT": "online",
   "ANCEFT1D": "online",
   "ANCEFTCHM1D": "online",
@@ -139,7 +139,7 @@
   "DWFRG": "online",
   "DWHLL": "online",
   "DWMV": "online",
-  "DWROBRUN": "update",
+  "DWROBRUN": "online",
   "DWRUST": "update",
   "DWSQ": "online",
   "DWTFN": "online",
@@ -182,6 +182,7 @@
   "FECPUBG": "online",
   "FECROBRUN": "online",
   "FECROGUE": "online",
+  "FECSPOF": "online",
   "FECSQUAD": "online",
   "FECUNT": "online",
   "FECVALO": "offline",
@@ -209,8 +210,8 @@
   "GHSTWDES1D": "online",
   "GHSTWRDG": "online",
   "GHSWARDG1D": "online",
-  "GHTROBRNE1D": "update",
-  "GHTROBRNF1D": "update",
+  "GHTROBRNE1D": "online",
+  "GHTROBRNF1D": "online",
   "GSTABIESP1D": "update",
   "HWIDSPDELTA": "online",
   "HXFIVEM": "offline",
@@ -362,10 +363,10 @@
  "stand": {
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "online",
-  "Dullwave – Rob Run": "update",
+  "Dullwave – Rob Run": "online",
   "Pussycat – Rob Run": "online",
   "Arcane – Rob Run": "online",
-  "Ghost – Rob Run": "update",
+  "Ghost – Rob Run": "online",
   "Phoenix Internal – Rob Run": "online",
   "Phoenix External – Rob Run": "online",
   "Fecurity – Fortnite": "online",
@@ -375,6 +376,16 @@
   "Ghost – Fortnite": "online"
  },
  "verlauf": [
+  [
+   "30.12.2026 02:21",
+   "Ghost – Rob Run",
+   "online"
+  ],
+  [
+   "30.12.2026 02:21",
+   "Dullwave – Rob Run",
+   "online"
+  ],
   [
    "29.12.2026 21:10",
    "Arcane – Rob Run",
