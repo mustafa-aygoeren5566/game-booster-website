@@ -1,5 +1,5 @@
 {
- "geprueft": "30.12.2026 02:21",
+ "geprueft": "30.12.2026 17:25",
  "produkte": {
   "Fecurity – Rob Run": "online",
   "Ancient – Rob Run": "online",
@@ -27,8 +27,8 @@
   "ANCDELF": "online",
   "ANCDELF1D": "test",
   "ANCEFT": "online",
-  "ANCEFT1D": "online",
-  "ANCEFTCHM1D": "online",
+  "ANCEFT1D": "update",
+  "ANCEFTCHM1D": "update",
   "ANCFN": "update",
   "ANCHUNT": "update",
   "ANCIOVW": "online",
@@ -39,6 +39,7 @@
   "ANCR6S": "update",
   "ANCR6S1D": "update",
   "ANCR6S1DL": "online",
+  "ANCRBRE": "online",
   "ANCROBRNN": "online",
   "ANCRUST": "update",
   "ANCUNT": "update",
@@ -77,6 +78,7 @@
   "ARCPUL1D": "online",
   "ARCPUL3D": "test",
   "ARCR6S": "test",
+  "ARCRBRE": "online",
   "ARCROBRN": "online",
   "ARCRUST": "update",
   "ARCSCUM": "online",
